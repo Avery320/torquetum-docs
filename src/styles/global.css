@@ -277,6 +277,12 @@
   .prose > :where(:last-child):not(:where(.not-prose, .not-prose *)) {
     margin-bottom: 0;
   }
+
+  .guide-section > h2 {
+    @apply text-foreground mb-5 text-2xl leading-snug font-medium tracking-tight md:text-4xl;
+    text-wrap: balance;
+  }
+  .guide-section.prose > h2:not(:first-child) { @apply mt-20 lg:mt-28; }
 }
 
 @layer components {
@@ -290,10 +296,6 @@
   /* Home and tutorials use the same reading and section hierarchy. */
   .guide-section {
     @apply py-10 lg:py-14;
-    & > h2 {
-      @apply mb-5 text-2xl leading-snug font-medium tracking-tight md:text-4xl;
-      text-wrap: balance;
-    }
     & h3 { @apply text-heading text-xl font-medium tracking-tight md:text-2xl; }
     & > .marketing-copy { @apply max-w-3xl; }
   }

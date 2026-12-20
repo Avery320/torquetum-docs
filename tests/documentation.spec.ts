@@ -115,6 +115,25 @@ test("keeps ROS2 sections linked by the sticky navigation", async ({ page }) => 
   expect((await page.request.get(removedCatalog)).status()).toBe(404);
 });
 
+test("opens the torquetum-ros guide sections", async ({ page }) => {
+  await page.goto(pageUrl("torquetum-ros"));
+  const sections = ["01 / Getting Started", "02 / Geometry Specification", "03 / Message Conversion", "04 / Planning Scene"];
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(sections);
+  const navigation = page.getByRole("navigation", { name: "本篇指南目錄" });
+  await expect(navigation).toHaveCSS("position", "sticky");
+  await expect(navigation.getByRole("link")).toHaveText(sections);
+
+  const examples = page.locator("article pre");
+  await expect(examples.first()).toContainText("toPointStamped");
+  await navigation.getByRole("link", { name: sections[2], exact: true }).click();
+  await expect(page.locator("h2:target")).toHaveText(sections[2]);
+  await expect(page.getByText("readPointCloud2", { exact: true })).toBeVisible();
+
+  await navigation.getByRole("link", { name: sections[3], exact: true }).click();
+  await expect(page.locator("h2:target")).toHaveText(sections[3]);
+  await expect(examples.last()).toContainText("toPlanningSceneDiff");
+});
+
 test("opens a Semaphore component and returns to the catalog", async ({ page }) => {
   await page.goto(semaphoreComponentUrl());
   await page.getByRole("link", { name: "ROS2 Connector (ros2_connector)", exact: true }).click();
