@@ -144,7 +144,7 @@ test("keeps ROS2 sections linked by the sticky navigation", async ({ page }) => 
 
 test("opens the torquetum-ros guide sections", async ({ page }) => {
   await page.goto(pageUrl("torquetum-ros"));
-  const sections = ["01 / Getting Started", "02 / Geometry Specification", "03 / Message Conversion", "04 / Planning Scene"];
+  const sections = ["01 / Getting Started", "02 / Geometry Specification", "03 / Standard Messages & Conversion", "04 / Planning Scene"];
   await expect(page.getByRole("heading", { level: 2 })).toHaveText(sections);
   const navigation = page.getByRole("navigation", { name: "本篇指南目錄" });
   await expect(navigation).toHaveCSS("position", "sticky");
