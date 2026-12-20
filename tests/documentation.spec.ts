@@ -72,17 +72,22 @@ test("opens the IK, ROS2 and reserved Flow catalogs", async ({ page }) => {
 });
 
 test("lists manual BRep tools in the Torquetum Modeling guide", async ({ page }) => {
-  const manualTools = ["Tangent Chain", "Push/Pull Faces", "Remove Faces", "Draft", "Shell", "Hole",
-    "Counterbore", "Countersink", "Boss", "Pocket"];
+  const manualTools = ["Tangent Chain", "Push/Pull Faces", "Remove Faces", "Draft", "Shell",
+    "Fillet Edges", "Chamfer Edges", "Variable Fillet", "Hole", "Counterbore", "Countersink", "Boss", "Pocket"];
 
   await page.goto(nodeGroupUrl("brep"));
-  await expect(page.locator(".catalog-content details")).toHaveCount(28);
+  await expect(page.locator(".catalog-content details")).toHaveCount(26);
   for (const title of manualTools) {
     await expect(page.locator(`.catalog-content summary[aria-label="${title}"]`)).toHaveCount(0);
   }
-  await expect(page.locator("#fillet-edges")).toBeVisible();
-  await expect(page.locator("#variable-fillet")).toBeVisible();
-  await expect(page.locator("#chamfer-edges")).toBeVisible();
+  const fillet = page.locator("#fillet-edges");
+  await expect(fillet.locator("summary")).toHaveAttribute("aria-label", "Fillet Edge");
+  await fillet.locator("summary").click();
+  await expect(fillet.getByText("Blend", { exact: true })).toBeVisible();
+  await expect(fillet.getByText("Fillet / Chamfer。接線值為 fillet / chamfer。", { exact: true })).toBeVisible();
+  await expect(fillet.getByText("Radius / Distance", { exact: true })).toBeVisible();
+  await expect(fillet.getByText("Edge Radii / Distances", { exact: true })).toBeVisible();
+  await expect(fillet.getByText("Topology History", { exact: true })).toBeVisible();
   await expect(page.locator("#brep-topology")).toBeVisible();
 
   await page.goto(pageUrl("torquetum"));

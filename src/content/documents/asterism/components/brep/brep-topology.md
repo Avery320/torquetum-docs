@@ -59,4 +59,4 @@ outputs:
 
 ## 相關 Node
 
-[Deconstruct BRep](deconstruct-brep.md)、[Fillet Edges](fillet-edges.md)、[Chamfer Edges](chamfer-edges.md)。
+[Deconstruct BRep](deconstruct-brep.md)、[Fillet Edge](fillet-edges.md)。
