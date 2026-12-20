@@ -25,11 +25,18 @@ export const rosTopicUrl = (topic = "") =>
 export const semaphoreComponentUrl = (id = "", suffix = "") =>
   pageUrl("semaphore", id, suffix);
 
+export const documentLink = {
+  href: pageUrl("integrations"),
+  label: documentationNavigation.integrations.label,
+};
+
 export const ROUTES = {
-  integrations: pageUrl("integrations"),
+  integrations: documentLink.href,
   torquetum: pageUrl("torquetum"),
   asterism: nodeGroupUrl(),
   ros2: pageUrl("ros2"),
   semaphore: semaphoreComponentUrl(),
+  torApi: pageUrl("torApi"),
+  torquetumRos: pageUrl("torquetumRos"),
   blog: blogPostUrl(),
 };

@@ -2,7 +2,7 @@
 
 Torquetum 的操作指南、整合功能及版本說明。
 
-## Integrations
+## Document
 
 [Torquetum](src/pages/integrations/torquetum/index.astro) 說明可視化、機器人整合與幾何建構功能。
 
@@ -11,6 +11,10 @@ Torquetum 的操作指南、整合功能及版本說明。
 [ROS2 指南](src/pages/integrations/ros2/index.astro) 說明 ROS 2 可視化流程與 [Topic 規格](src/content/integrations/ros2/topics/)。
 
 [Semaphore 元件指南](src/content/integrations/semaphore/components/) 說明在 Grasshopper 中訂閱與發布 ROS 2 資料的操作方式、輸入與輸出。
+
+[tor-api](src/pages/integrations/tor-api/index.astro)
+
+[torquetum-ros](src/pages/integrations/torquetum-ros/index.astro)
 
 ## Blog
 

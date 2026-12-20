@@ -3,13 +3,13 @@ import { ArrowRight } from "@lucide/astro";
 
 import GuideSection from "@/components/GuideSection.astro";
 import GuideLandingLayout from "@/layouts/GuideLandingLayout.astro";
-import { ROUTES } from "@/lib/urls.mjs";
+import { documentLink, ROUTES } from "@/lib/urls.mjs";
 ---
 
 <GuideLandingLayout
-  title="Integrations — Torquetum"
+  title={`${documentLink.label} — Torquetum`}
   description="探索 Torquetum 的整合專案，透過 ROS 2 串接設計與機器人工作流程。"
-  heading="Integrations"
+  heading={documentLink.label}
   subtitle="連接設計與機器人的工作流程。"
 >
   <GuideSection id="torquetum" number="01" title="Torquetum">
@@ -64,6 +64,26 @@ import { ROUTES } from "@/lib/urls.mjs";
             查看 Semaphore <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
+      </article>
+    </div>
+  </GuideSection>
+
+  <GuideSection id="tor-api" number="05" title="tor-api">
+    <div class="editorial-list">
+      <article>
+        <a href={ROUTES.torApi} class="marketing-text-link">
+          查看 tor-api <ArrowRight size={16} aria-hidden="true" />
+        </a>
+      </article>
+    </div>
+  </GuideSection>
+
+  <GuideSection id="torquetum-ros" number="06" title="torquetum-ros">
+    <div class="editorial-list">
+      <article>
+        <a href={ROUTES.torquetumRos} class="marketing-text-link">
+          查看 torquetum-ros <ArrowRight size={16} aria-hidden="true" />
+        </a>
       </article>
     </div>
   </GuideSection>

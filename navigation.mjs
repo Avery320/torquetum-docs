@@ -1,7 +1,7 @@
 export const documentationNavigation = /** @type {const} */ ({
   integrations: {
-    label: "Integrations",
-    icon: "Integrations",
+    label: "Document",
+    icon: "ProjectFile",
     directory: "integrations/",
   },
   torquetum: {
@@ -26,6 +26,18 @@ export const documentationNavigation = /** @type {const} */ ({
     label: "Semaphore",
     icon: "Semaphore",
     directory: "integrations/semaphore/components/",
+    parent: "integrations",
+  },
+  torApi: {
+    label: "tor-api",
+    icon: "RequestConnection",
+    directory: "integrations/tor-api/",
+    parent: "integrations",
+  },
+  torquetumRos: {
+    label: "torquetum-ros",
+    icon: "RosConnect",
+    directory: "integrations/torquetum-ros/",
     parent: "integrations",
   },
   blog: {

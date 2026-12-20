@@ -6,7 +6,7 @@ import CatalogNavigation from "@/components/CatalogNavigation.astro";
 import NodeCard from "@/components/NodeCard.astro";
 import FeatureLayout from "@/layouts/FeatureLayout.astro";
 import { groupBy, withDefaultPage } from "@/lib/collections.mjs";
-import { nodeGroupUrl, ROUTES } from "@/lib/urls.mjs";
+import { documentLink, nodeGroupUrl } from "@/lib/urls.mjs";
 
 export async function getStaticPaths() {
   const entries = await getCollection("asterismNodes");
@@ -32,7 +32,7 @@ const { group, groups } = Astro.props;
   title={`${group.title} Nodes | Asterism | Torquetum`}
   description={`查看 Asterism 的 ${group.title} 節點功能、Input、Output 與 Control 說明。`}
   heading="Asterism"
-  back={{ href: ROUTES.integrations, label: "Integrations" }}
+  back={documentLink}
 >
   <div class="catalog-layout">
     <CatalogNavigation label="Node 群組" items={groups} selectedId={group.id} />

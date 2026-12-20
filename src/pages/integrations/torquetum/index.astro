@@ -2,18 +2,7 @@
 import GuideColumns from "@/components/GuideColumns.astro";
 import GuideSection from "@/components/GuideSection.astro";
 import GuideLandingLayout from "@/layouts/GuideLandingLayout.astro";
-import { ROUTES } from "@/lib/urls.mjs";
-
-const capabilities = [
-  {
-    id: "visualization",
-    name: "顯示平台",
-  },
-  {
-    id: "robot",
-    name: "機器人",
-  },
-];
+import { documentLink } from "@/lib/urls.mjs";
 
 const audiences = [
   {
@@ -31,7 +20,7 @@ const audiences = [
   heading="Torquetum"
   subtitle="可視化、幾何建構與計算，整合在同個平台。"
   meta="Visualization / Robot / ROS 2 / Geometry"
-  back={{ href: ROUTES.integrations, label: "Integrations" }}
+  back={documentLink}
   navigationLabel="Torquetum 頁面導覽"
 >
   <Fragment slot="navigation">
@@ -46,13 +35,9 @@ const audiences = [
       檢查它們與機器人的空間關係。
     </p>
     <div class="editorial-list mt-8">
-      {
-        capabilities.map((item) => (
-          <article id={item.id}>
-            <h3>{item.name}</h3>
-          </article>
-        ))
-      }
+      <article id="robot">
+        <h3>機器人</h3>
+      </article>
     </div>
   </GuideSection>
 

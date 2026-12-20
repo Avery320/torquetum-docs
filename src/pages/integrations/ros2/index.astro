@@ -1,12 +1,12 @@
 ---
 import GuideSection from "@/components/GuideSection.astro";
 import FeatureLayout from "@/layouts/FeatureLayout.astro";
-import { ROUTES } from "@/lib/urls.mjs";
+import { documentLink } from "@/lib/urls.mjs";
 
 const sections = ["01", "02", "03", "04"];
 ---
 
-<FeatureLayout title="ROS2 | Torquetum" description="ROS2" heading="ROS2" back={{ href: ROUTES.integrations, label: "Integrations" }}>
+<FeatureLayout title="ROS2 | Torquetum" description="ROS2" heading="ROS2" back={documentLink}>
   <article>
     <nav class="marketing-product-nav" aria-label="本篇指南目錄">
       {sections.map((number) => <a href={`#section-${number}`}>{number} /</a>)}
