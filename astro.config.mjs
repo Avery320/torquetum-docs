@@ -10,8 +10,8 @@ export default defineConfig({
   build: { assets: "_docs" },
   markdown: {
     remarkPlugins: [[remarkDocumentLinks, [
-      { prefix: "/src/content/integrations/asterism/nodes/", href: nodeDocumentUrl },
-      { prefix: "/src/content/integrations/semaphore/components/", href: semaphoreComponentUrl },
+      { prefix: "/src/content/documents/asterism/components/", href: nodeDocumentUrl },
+      { prefix: "/src/content/documents/semaphore/components/", href: semaphoreComponentUrl },
     ]]],
   },
   vite: {

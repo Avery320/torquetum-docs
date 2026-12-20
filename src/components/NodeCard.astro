@@ -27,7 +27,7 @@ const sections = [
     class="hover:bg-accent/40 focus-visible:ring-ring/50 flex w-full cursor-pointer list-none items-start gap-2 rounded-lg p-3.5 text-left font-normal transition-colors outline-none focus-visible:ring-3 [&::-webkit-details-marker]:hidden"
   >
     <span class="flex min-w-0 grow flex-col gap-2">
-      <span class="text-muted-foreground text-[11px] leading-relaxed">{node.group} / {node.category}</span>
+      <span class="text-muted-foreground text-[11px] leading-relaxed">{node.group}{node.category && ` / ${node.category}`}</span>
       <span class="flex items-start gap-2">
         <span class="text-foreground mt-0.5 size-4 shrink-0" aria-hidden="true" set:html={icon ?? ""} />
         <span class="text-heading min-w-0 grow text-sm leading-snug font-medium break-words">{node.title}</span>

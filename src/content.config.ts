@@ -6,7 +6,7 @@ import { guideFieldSchema } from "./lib/guide-field-schema";
 
 const asterismNodes = defineCollection({
   loader: glob({
-    base: new URL("content/integrations/asterism/nodes/", import.meta.url),
+    base: new URL("content/documents/asterism/components/", import.meta.url),
     pattern: "*/*.md",
     generateId: ({ entry }) => entry.replace(/\.md$/, ""),
   }),
@@ -33,7 +33,7 @@ const rosTopicField = guideFieldSchema.extend({
 
 const rosTopics = defineCollection({
   loader: glob({
-    base: new URL("content/integrations/ros2/topics/", import.meta.url),
+    base: new URL("content/documents/ros2/topics/", import.meta.url),
     pattern: "*.md",
     generateId: ({ entry }) => entry.replace(/\.md$/, ""),
   }),
@@ -59,7 +59,7 @@ const grasshopperPort = guideFieldSchema.extend({
 
 const semaphoreComponents = defineCollection({
   loader: glob({
-    base: new URL("content/integrations/semaphore/components/", import.meta.url),
+    base: new URL("content/documents/semaphore/components/", import.meta.url),
     pattern: "*/*.md",
     generateId: ({ entry }) => entry.replace(/\.md$/, ""),
   }),
