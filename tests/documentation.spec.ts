@@ -24,10 +24,33 @@ test("lists the configured document sections and opens their pages", async ({ pa
   }
 });
 
-test("keeps the Torquetum overview limited to its own sections", async ({ page }) => {
+test("opens the six Torquetum guide chapters from the sticky navigation", async ({ page }) => {
   await page.goto(pageUrl("torquetum"));
-  await expect(page.locator("article#visualization, article#geometry, article#ros2, section#guides")).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "查閱 Asterism" })).toHaveCount(0);
+  await expect(page.locator("main article > header p")).toHaveCount(0);
+  const chapters = [
+    "01 / Project & Workspace", "02 / Robot & Frames", "03 / Geometry & Modeling",
+    "04 / IK & OLP", "05 / ROS2 Integration", "06 / Collaboration & Extensions",
+  ];
+  const navigation = page.getByRole("navigation", { name: "Torquetum 頁面導覽" });
+  await expect(navigation).toHaveCSS("position", "sticky");
+  await expect(navigation.getByRole("link")).toHaveText(chapters);
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(chapters);
+
+  for (const title of chapters) {
+    await navigation.getByRole("link", { name: title, exact: true }).click();
+    await expect(page.locator("section:target > h2")).toHaveText(title);
+  }
+
+  const guideLinks = [
+    { label: "Asterism 元件指南 →", href: pageUrl("asterism") },
+    { label: "ROS2 操作指南 →", href: pageUrl("ros2") },
+    { label: "Semaphore 元件指南 →", href: pageUrl("semaphore") },
+  ];
+  for (const { label, href } of guideLinks) {
+    await page.getByRole("link", { name: label, exact: true }).click();
+    await expect(page).toHaveURL(href);
+    await page.goto(pageUrl("torquetum"));
+  }
 });
 
 test("shows Asterism node icons and links", async ({ page }) => {
@@ -71,7 +94,7 @@ test("opens the IK, ROS2 and reserved Flow catalogs", async ({ page }) => {
   await expect(page.locator(".catalog-content details")).toHaveCount(0);
 });
 
-test("lists manual BRep tools in the Torquetum Modeling guide", async ({ page }) => {
+test("keeps the consolidated Asterism BRep node catalog", async ({ page }) => {
   const manualTools = ["Tangent Chain", "Push/Pull Faces", "Remove Faces", "Draft", "Shell",
     "Fillet Edges", "Chamfer Edges", "Variable Fillet", "Hole", "Counterbore", "Countersink", "Boss", "Pocket"];
 
@@ -91,10 +114,9 @@ test("lists manual BRep tools in the Torquetum Modeling guide", async ({ page })
   await expect(page.locator("#brep-topology")).toBeVisible();
 
   await page.goto(pageUrl("torquetum"));
-  await page.getByRole("link", { name: "BRep 工具指南 →" }).click();
-  await expect(page).toHaveURL(pageUrl("torquetum", "modeling/brep"));
-  await expect(page.getByRole("navigation", { name: "BRep 工具目錄" }).getByRole("link")).toHaveText(manualTools);
-  await expect(page.getByRole("heading", { level: 2 })).toHaveText(manualTools);
+  const removedGuide = pageUrl("torquetum", "modeling/brep");
+  await expect(page.locator('a[href*="modeling/brep/"]')).toHaveCount(0);
+  expect((await page.request.get(removedGuide)).status()).toBe(404);
 });
 
 test("keeps ROS2 sections linked by the sticky navigation", async ({ page }) => {

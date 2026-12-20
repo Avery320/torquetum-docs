@@ -21,7 +21,7 @@ export const documentationNavigation = {
     icon: "StationWorkspace",
     directory: "integrations/torquetum/",
     parent: "integrations",
-    overview: { note: "Visualization / Robot / ROS 2 / Geometry" },
+    overview: { note: "Geometry / Robot / IK / OLP / ROS 2" },
   },
   asterism: {
     label: "Asterism",
