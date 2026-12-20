@@ -24,32 +24,6 @@ const asterismNodes = defineCollection({
   }),
 });
 
-const rosTopicField = guideFieldSchema.extend({
-  key: z.string(),
-  readOnly: z.boolean().optional(),
-  value: z.string().optional(),
-  exampleValue: z.string().optional(),
-});
-
-const rosTopics = defineCollection({
-  loader: glob({
-    base: new URL("content/documents/ros2/topics/", import.meta.url),
-    pattern: "*.md",
-    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
-  }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    order: z.number().int().nonnegative(),
-    sections: z.array(z.object({
-      id: z.string(),
-      title: z.string(),
-      description: z.string().optional(),
-      fields: z.array(rosTopicField).default([]),
-    })).default([]),
-  }),
-});
-
 const grasshopperPort = guideFieldSchema.extend({
   nickname: z.string().min(1),
   access: z.enum(["item", "list", "tree"]),
@@ -100,4 +74,4 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { asterismNodes, rosTopics, semaphoreComponents, blog };
+export const collections = { asterismNodes, semaphoreComponents, blog };

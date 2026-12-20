@@ -5,8 +5,6 @@ interface GuideField {
   description: string;
   defaultValue?: string;
   options?: string;
-  value?: string;
-  exampleValue?: string;
   nickname?: string;
   access?: string;
   optional?: boolean;
@@ -24,9 +22,7 @@ const { fields, compact = false } = Astro.props;
 <dl class:list={["guide-fields", compact && "guide-fields--compact"]}>
   {fields.map((field) => {
     const badges = [field.type, field.access, field.optional && "選填", field.dynamic && "動態"];
-    const values = compact
-      ? [["預設值", field.defaultValue], ["選項", field.options]]
-      : [["值", field.value], ["預設值", field.defaultValue], ["範例", field.exampleValue]];
+    const values = [["預設值", field.defaultValue], ["選項", compact ? field.options : undefined]];
     return (
       <div class="min-w-0">
         <dt class="flex flex-wrap items-baseline justify-between gap-2">

@@ -1,16 +1,35 @@
 ---
 import GuideSection from "@/components/GuideSection.astro";
 import FeatureLayout from "@/layouts/FeatureLayout.astro";
-import { documentLink } from "@/lib/urls.mjs";
+import { Content as Connection } from "@/content/documents/ros2/connection.md";
+import { Content as TopicsAndDisplay } from "@/content/documents/ros2/topics-and-display.md";
+import { Content as Publish } from "@/content/documents/ros2/publish.md";
+import { Content as ServicesAndActions } from "@/content/documents/ros2/services-and-actions.md";
+import { documentLink, nodeGroupUrl } from "@/lib/urls.mjs";
 
-const sections = ["01", "02", "03", "04"];
+const sections = [
+  { number: "01", title: "Connection", Content: Connection },
+  { number: "02", title: "Topics & Display", Content: TopicsAndDisplay },
+  {
+    number: "03", title: "Publish", Content: Publish,
+    link: { href: nodeGroupUrl("ros"), label: "Asterism ROS2 元件" },
+  },
+  { number: "04", title: "Services & Actions", Content: ServicesAndActions },
+];
 ---
 
-<FeatureLayout title="ROS2 | Torquetum" description="ROS2" heading="ROS2" back={documentLink}>
+<FeatureLayout title="ROS2 | Torquetum" description="ROS2 連線、Topic 顯示、發布與 Service、Action 操作指南。" heading="ROS2" back={documentLink}>
   <article>
     <nav class="marketing-product-nav" aria-label="本篇指南目錄">
-      {sections.map((number) => <a href={`#section-${number}`}>{number} /</a>)}
+      {sections.map(({ number, title }) => <a href={`#section-${number}`}>{number} / {title}</a>)}
     </nav>
-    {sections.map((number) => <GuideSection id={`section-${number}`} number={number} title="" />)}
+    {sections.map(({ number, title, Content, link }) => (
+      <GuideSection id={`section-${number}`} number={number} title={title}>
+        <div class="prose prose-sm dark:prose-invert max-w-none min-w-0 wrap-anywhere md:prose-base">
+          <Content />
+        </div>
+        {link && <a href={link.href} class="marketing-text-link mt-4">{link.label} →</a>}
+      </GuideSection>
+    ))}
   </article>
 </FeatureLayout>

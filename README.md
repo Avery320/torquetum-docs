@@ -8,7 +8,7 @@ Torquetum 的操作指南、整合功能及版本說明。
 
 [Asterism 節點指南](src/content/documents/asterism/components/) 說明節點功能、輸入、輸出及操作方式。
 
-[ROS2 指南](src/pages/integrations/ros2/index.astro) 說明 ROS 2 可視化流程與 [Topic 規格](src/content/documents/ros2/topics/)。
+[ROS2 指南](src/pages/integrations/ros2/index.astro) 說明 ROS 2 連線、Topic 顯示、發布與 Service、Action 操作。
 
 [Semaphore 元件指南](src/content/documents/semaphore/components/) 說明在 Grasshopper 中訂閱與發布 ROS 2 資料的操作方式、輸入與輸出。
 

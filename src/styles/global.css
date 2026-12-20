@@ -354,17 +354,6 @@
   .guide-field-badge {
     @apply text-foreground inline-flex w-fit shrink items-center justify-center overflow-hidden rounded-md border px-2 py-0.5 text-right text-xs font-medium whitespace-normal;
   }
-  .ros-topic-panels-viewport { @apply min-w-0 overflow-x-auto pb-2; }
-  .ros-topic-panels-track {
-    @apply grid w-max min-w-full grid-flow-col items-stretch justify-center gap-4;
-    grid-auto-columns: 300px;
-  }
-  .ros-topic-panel {
-    @apply min-w-0 overflow-hidden;
-    height: 34rem;
-    & > header { @apply shrink-0; }
-    & > div { @apply min-h-0 flex-1 overflow-y-auto; }
-  }
   .guide-field-description { @apply text-muted-foreground mt-2 leading-relaxed whitespace-pre-line; }
   .guide-field-value {
     @apply mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1;

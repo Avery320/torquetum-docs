@@ -99,11 +99,20 @@ test("lists manual BRep tools in the Torquetum Modeling guide", async ({ page })
 
 test("keeps ROS2 sections linked by the sticky navigation", async ({ page }) => {
   await page.goto(pageUrl("ros2"));
-  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["01 /", "02 /", "03 /", "04 /"]);
+  const sections = ["01 / Connection", "02 / Topics & Display", "03 / Publish", "04 / Services & Actions"];
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(sections);
   const navigation = page.getByRole("navigation", { name: "本篇指南目錄" });
   await expect(navigation).toHaveCSS("position", "sticky");
-  await navigation.getByRole("link", { name: "04 /", exact: true }).click();
+  await expect(navigation.getByRole("link")).toHaveText(sections);
+  await navigation.getByRole("link", { name: sections[3], exact: true }).click();
   await expect(page.locator("#section-04:target")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Asterism ROS2 元件 →" })).toHaveAttribute("href", nodeGroupUrl("ros"));
+
+  await navigation.getByRole("link", { name: sections[1], exact: true }).click();
+  await expect(page.locator("#section-02:target")).toBeVisible();
+  const removedCatalog = pageUrl("ros2", "topics");
+  await expect(page.locator(`a[href="${removedCatalog}"]`)).toHaveCount(0);
+  expect((await page.request.get(removedCatalog)).status()).toBe(404);
 });
 
 test("opens a Semaphore component and returns to the catalog", async ({ page }) => {

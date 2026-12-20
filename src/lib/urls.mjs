@@ -19,9 +19,6 @@ export function nodeDocumentUrl(id) {
   return `${nodeGroupUrl(group)}#${anchor}`;
 }
 
-export const rosTopicUrl = (topic = "") =>
-  pageUrl("ros2", topic ? `topics/${topic}` : "topics");
-
 export const semaphoreComponentUrl = (id = "", suffix = "") =>
   pageUrl("semaphore", id, suffix);
 
