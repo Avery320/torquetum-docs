@@ -104,15 +104,20 @@ test("keeps ROS2 sections linked by the sticky navigation", async ({ page }) => 
   const navigation = page.getByRole("navigation", { name: "本篇指南目錄" });
   await expect(navigation).toHaveCSS("position", "sticky");
   await expect(navigation.getByRole("link")).toHaveText(sections);
+
+  await page.goto(pageUrl("ros2", "", "#section-04"));
+  await expect(page.locator("h2:has(#section-04:target)")).toHaveText(sections[3]);
   await navigation.getByRole("link", { name: sections[3], exact: true }).click();
-  await expect(page.locator("#section-04:target")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Asterism ROS2 元件 →" })).toHaveAttribute("href", nodeGroupUrl("ros"));
+  await expect(page.locator("h2:target")).toHaveText(sections[3]);
 
   await navigation.getByRole("link", { name: sections[1], exact: true }).click();
-  await expect(page.locator("#section-02:target")).toBeVisible();
+  await expect(page.locator("h2:target")).toHaveText(sections[1]);
   const removedCatalog = pageUrl("ros2", "topics");
   await expect(page.locator(`a[href="${removedCatalog}"]`)).toHaveCount(0);
   expect((await page.request.get(removedCatalog)).status()).toBe(404);
+
+  await page.getByRole("link", { name: "Asterism ROS2 元件 →", exact: true }).click();
+  await expect(page).toHaveURL(nodeGroupUrl("ros"));
 });
 
 test("opens the torquetum-ros guide sections", async ({ page }) => {
