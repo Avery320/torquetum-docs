@@ -7,7 +7,7 @@ import CatalogNavigation from "@/components/CatalogNavigation.astro";
 import GuideFieldPanel from "@/components/GuideFieldPanel.astro";
 import FeatureLayout from "@/layouts/FeatureLayout.astro";
 import { withDefaultPage } from "@/lib/collections.mjs";
-import { rosTopicUrl, ROUTES } from "@/lib/urls.mjs";
+import { pageUrl, rosTopicUrl } from "@/lib/urls.mjs";
 
 export async function getStaticPaths() {
   const entries = (await getCollection("rosTopics")).sort((a, b) => a.data.order - b.data.order);
@@ -33,7 +33,7 @@ const panels = entry.data.sections.filter(({ fields }) => fields.length > 0);
   title={`${entry.data.title} | ROS 2 | Torquetum`}
   description={entry.data.description}
   heading="ROS 2 Topic"
-  back={{ href: ROUTES.ros2, label: "ROS2" }}
+  back={{ href: pageUrl("ros2"), label: "ROS2" }}
 >
   <div class="catalog-layout">
     <CatalogNavigation label="ROS 2 Topics" items={topics} selectedId={entry.id} />

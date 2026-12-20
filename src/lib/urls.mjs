@@ -6,7 +6,7 @@ import { documentationNavigation } from "../../navigation.mjs";
 export const guideBase = `${(process.env.TORQUETUM_DOCS_BASE || "/").replace(/\/+$/u, "")}/`;
 
 /** @param {keyof typeof documentationNavigation} section */
-const pageUrl = (section, id = "", suffix = "") =>
+export const pageUrl = (section, id = "", suffix = "") =>
   `${guideBase}${documentationNavigation[section].directory}${id ? `${id}/` : ""}index.html${suffix}`;
 
 export const blogPostUrl = (id = "") => pageUrl("blog", id);
@@ -28,15 +28,4 @@ export const semaphoreComponentUrl = (id = "", suffix = "") =>
 export const documentLink = {
   href: pageUrl("integrations"),
   label: documentationNavigation.integrations.label,
-};
-
-export const ROUTES = {
-  integrations: documentLink.href,
-  torquetum: pageUrl("torquetum"),
-  asterism: nodeGroupUrl(),
-  ros2: pageUrl("ros2"),
-  semaphore: semaphoreComponentUrl(),
-  torApi: pageUrl("torApi"),
-  torquetumRos: pageUrl("torquetumRos"),
-  blog: blogPostUrl(),
 };

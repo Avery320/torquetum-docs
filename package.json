@@ -16,10 +16,12 @@
     "build": "astro build --force",
     "build:studio": "node scripts/build-studio.mjs",
     "preview": "astro preview",
+    "test": "playwright test",
     "typecheck": "astro sync && tsc --noEmit"
   },
   "devDependencies": {
     "@lucide/astro": "0.545.0",
+    "@playwright/test": "1.62.1",
     "@tailwindcss/typography": "0.5.19",
     "@tailwindcss/vite": "4.1.14",
     "@types/node": "20.19.43",

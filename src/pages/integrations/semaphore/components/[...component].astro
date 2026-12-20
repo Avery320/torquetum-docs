@@ -6,7 +6,7 @@ import GrasshopperRibbon from "@/components/GrasshopperRibbon.astro";
 import GuideFieldPanel from "@/components/GuideFieldPanel.astro";
 import FeatureLayout from "@/layouts/FeatureLayout.astro";
 import { groupBy } from "@/lib/collections.mjs";
-import { documentLink, ROUTES, semaphoreComponentUrl } from "@/lib/urls.mjs";
+import { documentLink, semaphoreComponentUrl } from "@/lib/urls.mjs";
 
 export async function getStaticPaths() {
   const entries = (await getCollection("semaphoreComponents")).sort((a, b) =>
@@ -57,7 +57,7 @@ const description = entry?.data.description
     <GrasshopperRibbon groups={groups} selectedId={entry?.id} />
     <header class="catalog-heading">
       {entry && (
-        <a href={ROUTES.semaphore} class="text-muted-foreground hover:text-foreground basis-full text-sm">
+        <a href={semaphoreComponentUrl()} class="text-muted-foreground hover:text-foreground basis-full text-sm">
           全部元件 / {entry.data.group}
         </a>
       )}

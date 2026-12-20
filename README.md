@@ -31,8 +31,10 @@ pnpm dev
 
 使用 `pnpm build` 產生靜態網站至 `dist/`。
 
+使用 `pnpm exec playwright install chromium webkit` 安裝測試瀏覽器，再以 `pnpm test` 建置並驗證文件網站。
+
 ## Studio 整合
 
-`pnpm build:studio <輸出目錄>` 產生供 Studio 載入的靜態文件。頁面路徑與導覽順序由 [navigation.mjs](navigation.mjs) 定義。
+`pnpm build:studio <輸出目錄>` 產生供 Studio 載入的靜態文件。Document 總覽與 Studio 側欄共用 [navigation.mjs](navigation.mjs) 中的頁面名稱、順序、路徑及分類。
 
 圖示、字型及共用樣式的快照存放於 `src/assets/torquetum-ui/`，隨文件網站獨立建置。

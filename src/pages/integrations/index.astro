@@ -3,7 +3,11 @@ import { ArrowRight } from "@lucide/astro";
 
 import GuideSection from "@/components/GuideSection.astro";
 import GuideLandingLayout from "@/layouts/GuideLandingLayout.astro";
-import { documentLink, ROUTES } from "@/lib/urls.mjs";
+import { documentLink, pageUrl } from "@/lib/urls.mjs";
+import { documentationNavigation } from "../../../navigation.mjs";
+
+const sections = Object.entries(documentationNavigation)
+  .filter(([, section]) => section.parent === "integrations");
 ---
 
 <GuideLandingLayout
@@ -12,79 +16,19 @@ import { documentLink, ROUTES } from "@/lib/urls.mjs";
   heading={documentLink.label}
   subtitle="連接設計與機器人的工作流程。"
 >
-  <GuideSection id="torquetum" number="01" title="Torquetum">
-    <div class="editorial-list">
-      <article>
-        <p class="marketing-note">Visualization / Robot / ROS 2 / Geometry</p>
-        <div>
-          <a href={ROUTES.torquetum} class="marketing-text-link">
-            查看 Torquetum <ArrowRight size={16} aria-hidden="true" />
-          </a>
-        </div>
-      </article>
-    </div>
-  </GuideSection>
-
-  <GuideSection id="asterism" number="02" title="Asterism">
-    <div class="editorial-list">
-      <article>
-        <p class="marketing-note">Node Graph / Data Tree / Preview / Bake</p>
-        <div>
-          <a href={ROUTES.asterism} class="marketing-text-link">
-            查閱 Asterism <ArrowRight size={16} aria-hidden="true" />
-          </a>
-        </div>
-      </article>
-    </div>
-  </GuideSection>
-
-  <GuideSection id="ros2" number="03" title="ROS2">
-    <div class="editorial-list">
-      <article>
-        <p class="marketing-note">ROS 2 / TF / Camera / Marker / PlanningScene</p>
-        <div>
-          <a href={ROUTES.ros2} class="marketing-text-link">
-            查看 ROS2 <ArrowRight size={16} aria-hidden="true" />
-          </a>
-        </div>
-      </article>
-    </div>
-  </GuideSection>
-
-  <GuideSection id="semaphore" number="04" title="Semaphore">
-    <div class="editorial-list">
-      <article data-product="semaphore">
-        <p class="marketing-note">Rhino 8 / Grasshopper / ROS 2</p>
-        <div>
-          <p class="marketing-copy max-w-xl">
-            在 Grasshopper 訂閱機器人與感測資料，並透過 ROS 2 發布設計幾何，讓 Torquetum
-            的 Workspace 可在同一個場景對照模型、資料與座標。
-          </p>
-          <a href={ROUTES.semaphore} class="marketing-text-link mt-4">
-            查看 Semaphore <ArrowRight size={16} aria-hidden="true" />
-          </a>
-        </div>
-      </article>
-    </div>
-  </GuideSection>
-
-  <GuideSection id="tor-api" number="05" title="tor-api">
-    <div class="editorial-list">
-      <article>
-        <a href={ROUTES.torApi} class="marketing-text-link">
-          查看 tor-api <ArrowRight size={16} aria-hidden="true" />
-        </a>
-      </article>
-    </div>
-  </GuideSection>
-
-  <GuideSection id="torquetum-ros" number="06" title="torquetum-ros">
-    <div class="editorial-list">
-      <article>
-        <a href={ROUTES.torquetumRos} class="marketing-text-link">
-          查看 torquetum-ros <ArrowRight size={16} aria-hidden="true" />
-        </a>
-      </article>
-    </div>
-  </GuideSection>
+  {sections.map(([id, { label, overview }], index) => (
+    <GuideSection id={id} number={String(index + 1).padStart(2, "0")} title={label}>
+      <div class="editorial-list">
+        <article data-product={overview?.product}>
+          {overview?.note && <p class="marketing-note">{overview.note}</p>}
+          <div>
+            {overview?.description && <p class="marketing-copy max-w-xl">{overview.description}</p>}
+            <a href={pageUrl(id)} class:list={["marketing-text-link", overview?.description && "mt-4"]}>
+              {overview?.action ?? "查看"} {label} <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+        </article>
+      </div>
+    </GuideSection>
+  ))}
 </GuideLandingLayout>
