@@ -4,7 +4,7 @@ import { getCollection } from "astro:content";
 
 import CatalogNavigation from "@/components/CatalogNavigation.astro";
 import NodeCard from "@/components/NodeCard.astro";
-import FeatureLayout from "@/layouts/FeatureLayout.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
 import { groupBy, withDefaultPage } from "@/lib/collections.mjs";
 import { documentLink, nodeGroupUrl } from "@/lib/urls.mjs";
 
@@ -35,7 +35,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { group, groups } = Astro.props;
 ---
 
-<FeatureLayout
+<PageLayout
   title={`${group.title} Nodes | Asterism | Torquetum`}
   description={`查看 Asterism 的 ${group.title} 節點功能、Input、Output 與 Control 說明。`}
   heading="Asterism"
@@ -58,4 +58,4 @@ const { group, groups } = Astro.props;
       ))}
     </div>
   </div>
-</FeatureLayout>
+</PageLayout>

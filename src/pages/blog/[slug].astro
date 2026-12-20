@@ -2,7 +2,7 @@
 import { getCollection, render, type CollectionEntry } from "astro:content";
 
 import BlogByline from "@/components/BlogByline.astro";
-import DefaultLayout from "@/layouts/DefaultLayout.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
 import { blogPostUrl } from "@/lib/urls.mjs";
 
 export async function getStaticPaths() {
@@ -17,26 +17,28 @@ const post = Astro.props.data;
 const Content = Astro.props.body?.trim() ? (await render(Astro.props)).Content : undefined;
 ---
 
-<DefaultLayout title={`${post.title} | Blog | Torquetum`} description={post.description} product={post.product}>
-  <a href={blogPostUrl()} class="guide-back-link">← Blog</a>
-
-  <article class="mx-auto max-w-3xl">
-    <header class="text-center">
-      <h1 class="page-title text-balance">{post.title}</h1>
-      <p class="marketing-copy mt-4">{post.description}</p>
-      <BlogByline author={post.author} pubDate={post.pubDate} class="mt-4 justify-center gap-x-3 gap-y-1" />
-      <img
-        src={post.cover.src}
-        width={post.cover.width}
-        height={post.cover.height}
-        alt={post.coverAlt}
-        class="mt-6 w-full rounded-lg"
-      />
-    </header>
-    {Content && (
-      <div class="prose prose-sm dark:prose-invert mt-8 max-w-none md:prose-base">
-        <Content />
-      </div>
-    )}
-  </article>
-</DefaultLayout>
+<PageLayout
+  title={`${post.title} | Blog | Torquetum`}
+  description={post.description}
+  product={post.product}
+  heading={post.title}
+  back={{ href: blogPostUrl(), label: "Blog" }}
+  articleClass="mx-auto max-w-3xl"
+>
+  <div slot="intro" class="text-center">
+    <p class="marketing-copy mt-4">{post.description}</p>
+    <BlogByline author={post.author} pubDate={post.pubDate} class="mt-4 justify-center gap-x-3 gap-y-1" />
+    <img
+      src={post.cover.src}
+      width={post.cover.width}
+      height={post.cover.height}
+      alt={post.coverAlt}
+      class="mt-6 w-full rounded-lg"
+    />
+  </div>
+  {Content && (
+    <div class="prose prose-sm dark:prose-invert mt-2 max-w-none md:prose-base">
+      <Content />
+    </div>
+  )}
+</PageLayout>

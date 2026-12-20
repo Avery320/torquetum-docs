@@ -289,8 +289,6 @@
   .skip-link {
     @apply bg-foreground text-background fixed top-3 left-5 z-[100] -translate-y-24 px-5 py-3 text-sm focus:translate-y-0;
   }
-  .feature-header { @apply mb-8 lg:mb-10; }
-  .page-title { @apply mt-5 text-3xl tracking-tight md:text-5xl; }
   .guide-back-link { @apply text-muted-foreground hover:text-foreground inline-block text-sm; }
 
   /* Home and tutorials use the same reading and section hierarchy. */
@@ -308,7 +306,6 @@
     text-wrap: pretty;
   }
   .marketing-note { @apply text-muted-foreground text-xs leading-relaxed; }
-  .guide-actions { @apply flex flex-wrap items-center gap-x-6 gap-y-4; }
   .editorial-kicker {
     @apply text-muted-foreground text-[11px] leading-relaxed font-medium tracking-widest uppercase;
   }

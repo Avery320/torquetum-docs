@@ -1,23 +1,22 @@
 ---
-import FeatureLayout from "@/layouts/FeatureLayout.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
 import { Content, getHeadings } from "@/content/documents/torquetum-ros/index.md";
 import { documentLink } from "@/lib/urls.mjs";
 
 const sections = getHeadings().filter(({ depth }) => depth === 2);
 ---
 
-<FeatureLayout
+<PageLayout
   title="torquetum-ros | Torquetum"
   description="ROS 2 Jazzy 幾何資料、標準訊息與 MoveIt 場景轉換指南。"
   heading="torquetum-ros"
   back={documentLink}
+  navigationLabel="本篇指南目錄"
 >
-  <article>
-    <nav class="marketing-product-nav" aria-label="本篇指南目錄">
-      {sections.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
-    </nav>
-    <div class="guide-section prose prose-sm dark:prose-invert max-w-none min-w-0 wrap-anywhere md:prose-base">
-      <Content />
-    </div>
-  </article>
-</FeatureLayout>
+  <Fragment slot="navigation">
+    {sections.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
+  </Fragment>
+  <div class="guide-section prose prose-sm dark:prose-invert max-w-none min-w-0 wrap-anywhere md:prose-base">
+    <Content />
+  </div>
+</PageLayout>

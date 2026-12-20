@@ -2,7 +2,7 @@
 import type { MarkdownInstance } from "astro";
 
 import GuideSection from "@/components/GuideSection.astro";
-import GuideLandingLayout from "@/layouts/GuideLandingLayout.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
 import { documentLink } from "@/lib/urls.mjs";
 
 interface Chapter {
@@ -20,7 +20,7 @@ const chapters = Object.entries(import.meta.glob<MarkdownInstance<Chapter>>(
 })).sort((a, b) => a.order - b.order);
 ---
 
-<GuideLandingLayout
+<PageLayout
   title="Torquetum"
   description="Torquetum 操作指南。"
   heading="Torquetum"
@@ -38,4 +38,4 @@ const chapters = Object.entries(import.meta.glob<MarkdownInstance<Chapter>>(
       </div>
     </GuideSection>
   ))}
-</GuideLandingLayout>
+</PageLayout>

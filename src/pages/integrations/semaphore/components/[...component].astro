@@ -4,7 +4,7 @@ import { getCollection, render } from "astro:content";
 
 import GrasshopperRibbon from "@/components/GrasshopperRibbon.astro";
 import GuideFieldPanel from "@/components/GuideFieldPanel.astro";
-import FeatureLayout from "@/layouts/FeatureLayout.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
 import { groupBy } from "@/lib/collections.mjs";
 import { documentLink, semaphoreComponentUrl } from "@/lib/urls.mjs";
 
@@ -46,7 +46,7 @@ const description = entry?.data.description
   ?? `${count} 個元件。依 Grasshopper 分組瀏覽，點選圖示或名稱查看端口與使用說明。`;
 ---
 
-<FeatureLayout
+<PageLayout
   title={entry ? `${entry.data.title} | Semaphore` : "元件指南 | Semaphore"}
   description={description}
   heading="Semaphore 元件指南"
@@ -56,16 +56,16 @@ const description = entry?.data.description
   <div class="catalog-content">
     <GrasshopperRibbon groups={groups} selectedId={entry?.id} />
     <header class="catalog-heading">
-      {entry && (
-        <a href={semaphoreComponentUrl()} class="text-muted-foreground hover:text-foreground basis-full text-sm">
-          全部元件 / {entry.data.group}
-        </a>
-      )}
       <h2 id="component-title" class="text-heading flex min-w-0 items-center gap-3 wrap-anywhere">
         {entry && <img src={entry.data.icon.src} width="32" height="32" alt="" class="shrink-0" />}
         {entry?.data.title ?? "Grasshopper Components"}
       </h2>
       {entry && <span class="text-muted-foreground text-sm wrap-anywhere">{entry.data.nickname}</span>}
+      {entry && (
+        <a href={semaphoreComponentUrl()} class="guide-back-link basis-full">
+          全部元件 / {entry.data.group}
+        </a>
+      )}
       <p>{description}</p>
     </header>
     {entry ? (
@@ -105,4 +105,4 @@ const description = entry?.data.description
       </div>
     )}
   </div>
-</FeatureLayout>
+</PageLayout>

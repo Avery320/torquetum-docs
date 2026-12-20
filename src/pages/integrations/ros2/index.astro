@@ -1,18 +1,22 @@
 ---
-import FeatureLayout from "@/layouts/FeatureLayout.astro";
+import PageLayout from "@/layouts/PageLayout.astro";
 import { Content, getHeadings } from "@/content/documents/ros2/index.md";
 import { documentLink } from "@/lib/urls.mjs";
 
 const sections = getHeadings().filter(({ depth }) => depth === 2);
 ---
 
-<FeatureLayout title="ROS2 | Torquetum" description="ROS2 連線、Topic 顯示、發布與 Service、Action 操作指南。" heading="ROS2" back={documentLink}>
-  <article>
-    <nav class="marketing-product-nav" aria-label="本篇指南目錄">
-      {sections.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
-    </nav>
-    <div class="guide-section prose prose-sm dark:prose-invert max-w-none min-w-0 wrap-anywhere md:prose-base">
-      <Content />
-    </div>
-  </article>
-</FeatureLayout>
+<PageLayout
+  title="ROS2 | Torquetum"
+  description="ROS2 連線、Topic 顯示、發布與 Service、Action 操作指南。"
+  heading="ROS2"
+  back={documentLink}
+  navigationLabel="本篇指南目錄"
+>
+  <Fragment slot="navigation">
+    {sections.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
+  </Fragment>
+  <div class="guide-section prose prose-sm dark:prose-invert max-w-none min-w-0 wrap-anywhere md:prose-base">
+    <Content />
+  </div>
+</PageLayout>
