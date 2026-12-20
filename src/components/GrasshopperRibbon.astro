@@ -1,0 +1,44 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import { semaphoreComponentUrl } from "@/lib/urls.mjs";
+
+type ComponentEntry = CollectionEntry<"semaphoreComponents">;
+
+interface Props {
+  groups: readonly { title: string; exposures: ReadonlyMap<string, readonly ComponentEntry[]> }[];
+  selectedId?: string;
+}
+
+const { groups, selectedId } = Astro.props;
+---
+
+<nav aria-label="Semaphore Grasshopper 元件" class="flex min-w-0 gap-2 overflow-x-auto pb-2">
+  {groups.map(({ title, exposures }) => (
+    <div class="bg-muted/50 flex shrink-0 flex-col overflow-hidden rounded-lg border">
+      <div class="flex grow divide-x py-0.5">
+        {[...exposures].map(([exposure, items]) => (
+          <ul aria-label={`${title} ${exposure}`} class="grid shrink-0 auto-cols-[2.25rem] grid-flow-col grid-rows-2 gap-0.5 px-0.5">
+            {items.map(({ id, data }) => {
+              const label = `${data.title} (${data.nickname})`;
+              return (
+                <li>
+                  <a
+                    href={semaphoreComponentUrl(id)}
+                    aria-label={label}
+                    title={label}
+                    aria-current={selectedId === id ? "page" : undefined}
+                    class="hover:bg-muted aria-[current=page]:bg-muted aria-[current=page]:ring-heading grid size-9 place-items-center rounded-sm p-0.5 focus-visible:-outline-offset-2 aria-[current=page]:ring-1 aria-[current=page]:ring-inset"
+                  >
+                    <img src={data.icon.src} width="32" height="32" alt="" />
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        ))}
+      </div>
+      <p class="bg-background border-t px-3 py-1.5 text-center text-xs">{title}</p>
+    </div>
+  ))}
+</nav>

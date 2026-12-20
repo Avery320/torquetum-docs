@@ -1,0 +1,62 @@
+---
+import GuideColumns from "@/components/GuideColumns.astro";
+import GuideSection from "@/components/GuideSection.astro";
+import GuideLandingLayout from "@/layouts/GuideLandingLayout.astro";
+import { ROUTES } from "@/lib/urls.mjs";
+
+const capabilities = [
+  {
+    id: "visualization",
+    name: "顯示平台",
+  },
+  {
+    id: "robot",
+    name: "機器人",
+  },
+];
+
+const audiences = [
+  {
+    title: "機器人研究與系統整合",
+  },
+  {
+    title: "機器人工作站與數位製造",
+  },
+];
+---
+
+<GuideLandingLayout
+  title="Torquetum — 機器人可視化與幾何建構"
+  description="以多個 Workspace 檢視共享 Project，透過 Asterism 建構與計算幾何，整合 Robot、TF、影像與 ROS 2 場景資料，並以 .tor 保存工作內容。"
+  heading="Torquetum"
+  subtitle="可視化、幾何建構與計算，整合在同個平台。"
+  meta="Visualization / Robot / ROS 2 / Geometry"
+  back={{ href: ROUTES.integrations, label: "Integrations" }}
+  navigationLabel="Torquetum 頁面導覽"
+>
+  <Fragment slot="navigation">
+    <a href="#capabilities">產品功能</a>
+    <a href="#applications">使用情境</a>
+  </Fragment>
+
+  <GuideSection id="capabilities" number="01" title="以機器人為核心的可視化平台">
+    <p class="marketing-copy">
+      在同一份 Project 中對照機器人模型、關節姿態與 ROS 2 資料。用 Asterism 編輯幾何節點圖，
+      建立工件、治具與環境模型，並在 Workspace
+      檢查它們與機器人的空間關係。
+    </p>
+    <div class="editorial-list mt-8">
+      {
+        capabilities.map((item) => (
+          <article id={item.id}>
+            <h3>{item.name}</h3>
+          </article>
+        ))
+      }
+    </div>
+  </GuideSection>
+
+  <GuideSection id="applications" number="02" title="機器人研究、工作站設計與教學">
+    <GuideColumns items={audiences} />
+  </GuideSection>
+</GuideLandingLayout>

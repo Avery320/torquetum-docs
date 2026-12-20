@@ -1,0 +1,56 @@
+---
+schemaVersion: 1
+title: "Joint States"
+nickname: "joint_states"
+componentGuid: "a9c99ca1-66c8-45af-a27d-6f86ae35f47f"
+plugin: "Semaphore"
+groupId: "subscribe"
+group: "Subscribe"
+exposure: "primary"
+order: 3
+description: "依 bridge input 訂閱固定的 ROS2 /joint_states topic，將 sensor_msgs/msg/JointState 依 URDF movable joint order 重新排列。此元件使用 ros2_connector 已建立的 session，不需要 Topic Echo 或 payload input。"
+icon: "../../assets/icons/JointStates.png"
+inputs:
+  - name: "bridge"
+    nickname: "bridge"
+    type: "Text"
+    access: "item"
+    description: "Bridge type，支援 foxglove_bridge、rosbridge。"
+    optional: true
+    defaultValue: "foxglove_bridge"
+  - name: "url"
+    nickname: "url"
+    type: "Text"
+    access: "item"
+    description: "用於查找及驗證目前文件 bridge session 的 WebSocket URL。"
+    optional: true
+  - name: "urdf"
+    nickname: "urdf"
+    type: "Text"
+    access: "item"
+    description: "resolved URDF source，用於取得 movable joint order 與 joint type。"
+    optional: true
+  - name: "subscribe"
+    nickname: "subscribe"
+    type: "Boolean"
+    access: "item"
+    description: "是否啟用 /joint_states subscription。"
+    optional: true
+    defaultValue: "false"
+outputs:
+  - name: "joints"
+    nickname: "joints"
+    type: "Number"
+    access: "list"
+    description: "URDF movable joint order 的 joint values。revolute / continuous 使用 degrees；prismatic 使用 Rhino 文件單位。"
+  - name: "joint_names"
+    nickname: "joint_names"
+    type: "Text"
+    access: "list"
+    description: "URDF movable joint order。"
+  - name: "message"
+    nickname: "message"
+    type: "Text"
+    access: "item"
+    description: "訂閱與 JointState 轉換狀態。"
+---

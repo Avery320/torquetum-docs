@@ -1,0 +1,17 @@
+---
+interface Props {
+  items: { title: string; description?: string }[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+---
+
+<div class:list={["grid gap-8 @2xl:grid-cols-2", className]}>
+  {items.map(({ title, description }) => (
+    <article class="border-t pt-5">
+      <h3>{title}</h3>
+      {description && <p class="marketing-copy mt-3">{description}</p>}
+    </article>
+  ))}
+</div>

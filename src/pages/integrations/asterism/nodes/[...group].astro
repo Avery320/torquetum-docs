@@ -1,0 +1,54 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { getCollection } from "astro:content";
+
+import CatalogNavigation from "@/components/CatalogNavigation.astro";
+import NodeCard from "@/components/NodeCard.astro";
+import FeatureLayout from "@/layouts/FeatureLayout.astro";
+import { groupBy, withDefaultPage } from "@/lib/collections.mjs";
+import { nodeGroupUrl, ROUTES } from "@/lib/urls.mjs";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("asterismNodes");
+  const groups = Array.from(groupBy(entries, ({ data }) => data.groupId), ([id, nodes]) => {
+    const { group: title, groupOrder: order } = nodes[0].data;
+    nodes.sort((a, b) => a.data.order - b.data.order || a.id.localeCompare(b.id, "en"));
+    return {
+      id, title, order, href: nodeGroupUrl(id), count: nodes.length,
+      categories: groupBy(nodes, ({ data }) => data.category),
+    };
+  }).sort((a, b) => a.order - b.order);
+  return withDefaultPage(groups.map((group) => ({
+    params: { group: group.id },
+    props: { group, groups },
+  })), "group");
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { group, groups } = Astro.props;
+---
+
+<FeatureLayout
+  title={`${group.title} Nodes | Asterism | Torquetum`}
+  description={`查看 Asterism 的 ${group.title} 節點功能、Input、Output 與 Control 說明。`}
+  heading="Asterism"
+  back={{ href: ROUTES.integrations, label: "Integrations" }}
+>
+  <div class="catalog-layout">
+    <CatalogNavigation label="Node 群組" items={groups} selectedId={group.id} />
+    <div class="catalog-content">
+      <header class="catalog-heading">
+        <h2>{group.title}</h2>
+        <span class="text-muted-foreground text-xs">{group.count} Nodes</span>
+      </header>
+      {[...group.categories].map(([category, nodes]) => (
+        <section>
+          <h3 class="text-foreground mb-4 text-xl font-semibold">{category}</h3>
+          <div class="grid items-start gap-4 sm:grid-cols-2">
+            {nodes.map((entry) => <NodeCard entry={entry} />)}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</FeatureLayout>

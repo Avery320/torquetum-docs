@@ -1,0 +1,55 @@
+---
+interface GuideField {
+  name: string;
+  type: string;
+  description: string;
+  defaultValue?: string;
+  options?: string;
+  value?: string;
+  exampleValue?: string;
+  nickname?: string;
+  access?: string;
+  optional?: boolean;
+  dynamic?: boolean;
+}
+
+interface Props {
+  fields: readonly GuideField[];
+  compact?: boolean;
+}
+
+const { fields, compact = false } = Astro.props;
+---
+
+<dl class:list={["guide-fields", compact && "guide-fields--compact"]}>
+  {fields.map((field) => {
+    const badges = [field.type, field.access, field.optional && "選填", field.dynamic && "動態"];
+    const values = compact
+      ? [["預設值", field.defaultValue], ["選項", field.options]]
+      : [["值", field.value], ["預設值", field.defaultValue], ["範例", field.exampleValue]];
+    return (
+      <div class="min-w-0">
+        <dt class="flex flex-wrap items-baseline justify-between gap-2">
+          <span class="min-w-0 font-medium wrap-anywhere">
+            {field.name}
+            {field.nickname && field.nickname !== field.name && (
+              <span class="text-muted-foreground ml-2 font-normal">({field.nickname})</span>
+            )}
+          </span>
+          <span class="flex flex-wrap justify-end gap-1">
+            {badges.filter(Boolean).map((badge) => <span class="guide-field-badge">{badge}</span>)}
+          </span>
+        </dt>
+        {compact && <dd class="guide-field-description">{field.description}</dd>}
+        {values.map(([label, value]) => value !== undefined && (
+          <dd class="guide-field-value">
+            <span class="text-muted-foreground">{label}</span>
+            <code>{value}</code>
+          </dd>
+        ))}
+        {!compact && <dd class="guide-field-description">{field.description}</dd>}
+        {!compact && field.options && <dd class="guide-field-note">選項／範圍：{field.options}</dd>}
+      </div>
+    );
+  })}
+</dl>

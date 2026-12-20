@@ -1,0 +1,42 @@
+---
+import { getCollection } from "astro:content";
+
+import BlogByline from "@/components/BlogByline.astro";
+import DefaultLayout from "@/layouts/DefaultLayout.astro";
+import { blogPostUrl } from "@/lib/urls.mjs";
+
+const description = "Torquetum 與整合專案的發布消息。";
+const posts = (await getCollection("blog")).sort((a, b) => b.data.pubDate.localeCompare(a.data.pubDate));
+---
+
+<DefaultLayout title="Blog | Torquetum" description={description}>
+  <header>
+    <h1 class="studio-page-title">Blog</h1>
+    <p class="marketing-copy mt-4">{description}</p>
+  </header>
+
+  <div class="@container mt-10">
+    <ul class="grid max-w-3xl gap-4 @2xl:grid-cols-2">
+      {posts.map(({ id, data: post }) => (
+        <li class="max-w-sm" data-product={post.product}>
+          <a
+            href={blogPostUrl(id)}
+            class="bg-card hover:border-heading group block rounded-xl border p-2"
+            aria-labelledby={`blog-${id}`}
+          >
+            <img src={post.cover.src} width={post.cover.width} height={post.cover.height} alt={post.coverAlt} class="w-full rounded-lg" />
+            <div class="px-3 pt-4 pb-3">
+              <h2 id={`blog-${id}`} class="group-hover:text-heading text-lg leading-snug">{post.title}</h2>
+              <p class="marketing-copy mt-2 text-sm">{post.description}</p>
+              <BlogByline
+                author={post.author}
+                pubDate={post.pubDate}
+                class="mt-5 justify-between gap-3 border-t pt-3"
+              />
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</DefaultLayout>

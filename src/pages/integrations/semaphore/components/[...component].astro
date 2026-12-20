@@ -1,0 +1,108 @@
+---
+import type { InferGetStaticPropsType } from "astro";
+import { getCollection, render } from "astro:content";
+
+import GrasshopperRibbon from "@/components/GrasshopperRibbon.astro";
+import GuideFieldPanel from "@/components/GuideFieldPanel.astro";
+import FeatureLayout from "@/layouts/FeatureLayout.astro";
+import { groupBy } from "@/lib/collections.mjs";
+import { ROUTES, semaphoreComponentUrl } from "@/lib/urls.mjs";
+
+export async function getStaticPaths() {
+  const entries = (await getCollection("semaphoreComponents")).sort((a, b) =>
+    a.data.group.localeCompare(b.data.group, "en", { sensitivity: "base" })
+    || a.data.order - b.data.order
+    || a.id.localeCompare(b.id, "en")
+  );
+  const guids = new Set<string>();
+  const exposureOrder = { primary: 0, secondary: 1, tertiary: 2, quarternary: 3 };
+  const groups = Array.from(groupBy(entries, ({ data }) => data.groupId).values(), (components) => {
+    const { plugin, group: title } = components[0].data;
+    for (const { id, data } of components) {
+      if (!id.startsWith(`${data.groupId}/`) || guids.has(data.componentGuid)
+        || data.plugin !== plugin || data.group !== title) {
+        throw new Error(`Semaphore 元件識別或群組資料衝突：${id}`);
+      }
+      guids.add(data.componentGuid);
+    }
+    const ribbon = components.toSorted((a, b) =>
+      exposureOrder[a.data.exposure] - exposureOrder[b.data.exposure]
+      || a.data.title.localeCompare(b.data.title, "en", { sensitivity: "base" })
+      || a.id.localeCompare(b.id)
+    );
+    return { title, components, exposures: groupBy(ribbon, ({ data }) => data.exposure) };
+  });
+  const catalog = { groups, count: entries.length };
+  return [
+    { params: { component: undefined }, props: { ...catalog, entry: undefined } },
+    ...entries.map((entry) => ({ params: { component: entry.id }, props: { ...catalog, entry } })),
+  ];
+}
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { groups, count, entry } = Astro.props;
+const Content = entry?.body?.trim() ? (await render(entry)).Content : undefined;
+const description = entry?.data.description
+  ?? `${count} 個元件。依 Grasshopper 分組瀏覽，點選圖示或名稱查看端口與使用說明。`;
+---
+
+<FeatureLayout
+  title={entry ? `${entry.data.title} | Semaphore` : "元件指南 | Semaphore"}
+  description={description}
+  heading="Semaphore 元件指南"
+  back={{ href: ROUTES.integrations, label: "Integrations" }}
+  product="semaphore"
+>
+  <div class="catalog-content">
+    <GrasshopperRibbon groups={groups} selectedId={entry?.id} />
+    <header class="catalog-heading">
+      {entry && (
+        <a href={ROUTES.semaphore} class="text-muted-foreground hover:text-foreground basis-full text-sm">
+          全部元件 / {entry.data.group}
+        </a>
+      )}
+      <h2 id="component-title" class="text-heading flex min-w-0 items-center gap-3 wrap-anywhere">
+        {entry && <img src={entry.data.icon.src} width="32" height="32" alt="" class="shrink-0" />}
+        {entry?.data.title ?? "Grasshopper Components"}
+      </h2>
+      {entry && <span class="text-muted-foreground text-sm wrap-anywhere">{entry.data.nickname}</span>}
+      <p>{description}</p>
+    </header>
+    {entry ? (
+      <>
+        <div class="grid items-start gap-6 md:grid-cols-2">
+          {([["Inputs", entry.data.inputs], ["Outputs", entry.data.outputs]] as const).map(([title, fields]) => (
+            <GuideFieldPanel title={title} fields={fields} />
+          ))}
+        </div>
+        {Content && (
+          <article class="prose prose-sm max-w-3xl dark:prose-invert" aria-labelledby="component-title"><Content /></article>
+        )}
+      </>
+    ) : (
+      <div class="grid items-start gap-6 md:grid-cols-2 xl:grid-cols-4">
+        {groups.map(({ title, components }) => (
+          <section aria-label={title} class="min-w-0">
+            <h3 class="mb-4 text-lg font-medium">
+              {title}<span class="text-muted-foreground ml-2 text-xs">{components.length}</span>
+            </h3>
+            <ul class="bg-card divide-y rounded-lg border">
+              {components.map(({ id, data }) => (
+                <li>
+                  <a href={semaphoreComponentUrl(id)} class="hover:bg-muted/60 flex items-start gap-3 p-4 transition-colors">
+                    <img src={data.icon.src} width="24" height="24" alt="" class="mt-0.5 shrink-0" loading="lazy" />
+                    <span class="text-muted-foreground min-w-0 space-y-1 text-xs wrap-anywhere">
+                      <span class="text-heading block text-sm font-medium">{data.title}</span>
+                      <span class="block">{data.nickname}</span>
+                      <span class="line-clamp-2 leading-relaxed">{data.description}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    )}
+  </div>
+</FeatureLayout>

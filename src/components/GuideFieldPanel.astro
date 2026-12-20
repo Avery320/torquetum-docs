@@ -1,0 +1,27 @@
+---
+import type { ComponentProps } from "astro/types";
+
+import GuideFields from "./GuideFields.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  fields: ComponentProps<typeof GuideFields>["fields"];
+  scrollHeadingId?: string;
+}
+
+const { title, description, fields, scrollHeadingId } = Astro.props;
+---
+
+<section
+  class:list={["bg-card flex min-w-0 flex-col gap-6 rounded-xl border py-6 shadow-sm", scrollHeadingId && "ros-topic-panel"]}
+  aria-labelledby={scrollHeadingId}
+>
+  <header class="grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6">
+    <h3 id={scrollHeadingId} class:list={["text-lg", scrollHeadingId ? "font-display font-semibold" : "font-medium"]}>{title}</h3>
+    {description && <p class="text-muted-foreground text-sm">{description}</p>}
+  </header>
+  <div class="px-6" tabindex={scrollHeadingId ? 0 : undefined} aria-label={scrollHeadingId ? `${title} 參數` : undefined}>
+    {fields.length ? <GuideFields fields={fields} /> : <p class="text-muted-foreground text-sm">無端口</p>}
+  </div>
+</section>

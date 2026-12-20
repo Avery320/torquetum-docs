@@ -1,0 +1,15 @@
+---
+interface Props {
+  author: string;
+  pubDate: string;
+  class?: string;
+}
+
+const { author, pubDate, class: className } = Astro.props;
+const formatDate = new Intl.DateTimeFormat("zh-TW", { dateStyle: "long", timeZone: "Asia/Taipei" });
+---
+
+<p class:list={["marketing-note flex flex-wrap items-baseline", className]}>
+  <span class="text-foreground text-sm font-medium">{author}</span>
+  <time datetime={pubDate}>{formatDate.format(new Date(pubDate))}</time>
+</p>

@@ -1,0 +1,15 @@
+---
+interface Props {
+  id: string;
+  number: string;
+  title: string;
+  headingId?: string;
+}
+
+const { id, number, title, headingId = `${id}-title` } = Astro.props;
+---
+
+<section id={id} class="guide-section @container" aria-labelledby={headingId}>
+  <h2 id={headingId}>{number} / {title}</h2>
+  <slot />
+</section>

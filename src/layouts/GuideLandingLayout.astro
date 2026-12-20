@@ -1,0 +1,39 @@
+---
+import type { ComponentProps } from "astro/types";
+
+import DefaultLayout from "./DefaultLayout.astro";
+
+type Props = ComponentProps<typeof DefaultLayout> & {
+  heading: string;
+  subtitle: string;
+  meta?: string;
+  back?: { href: string; label: string };
+  navigationLabel?: string;
+};
+
+const { heading, subtitle, meta, back, navigationLabel, ...head } = Astro.props;
+---
+
+<DefaultLayout {...head}>
+  <article>
+    <header class="pb-6">
+      <h1 class="studio-page-title">{heading}</h1>
+      <p class="mt-6 text-xl leading-relaxed font-medium tracking-tight text-balance md:text-3xl">{subtitle}</p>
+      {(meta || back) && (
+        <div class="guide-actions mt-4">
+          {meta && <p class="marketing-note">{meta}</p>}
+          {back && <a href={back.href} class="guide-back-link">← {back.label}</a>}
+        </div>
+      )}
+      <slot name="intro" />
+    </header>
+
+    {navigationLabel && (
+      <nav class="marketing-product-nav" aria-label={navigationLabel}>
+        <slot name="navigation" />
+      </nav>
+    )}
+
+    <slot />
+  </article>
+</DefaultLayout>

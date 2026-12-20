@@ -1,0 +1,75 @@
+---
+schemaVersion: 1
+title: "Marker"
+nickname: "marker"
+componentGuid: "9eed8d5a-9ddc-4c76-86e1-06698de064d0"
+plugin: "Semaphore"
+groupId: "subscribe"
+group: "Subscribe"
+exposure: "secondary"
+order: 7
+description: "依 bridge input 訂閱 visualization_msgs/msg/Marker topic，使用 (namespace, id) 維護 active marker，並處理 ADD/MODIFY、DELETE、DELETEALL 與 lifetime。Marker pose、scale 與 points 由 ROS meters 轉換為目前 Rhino 文件單位；幾何依 ROS header 的 frame_id 分組，同一 frame 的 Mesh 會合併成一個 Rhino Mesh。本元件不執行 TF 查詢。"
+icon: "../../assets/icons/MarkerSubscriber.png"
+inputs:
+  - name: "bridge"
+    nickname: "bridge"
+    type: "Text"
+    access: "item"
+    description: "Bridge type，支援 foxglove_bridge、rosbridge。"
+    optional: true
+    defaultValue: "foxglove_bridge"
+  - name: "url"
+    nickname: "url"
+    type: "Text"
+    access: "item"
+    description: "用於查找及驗證目前文件 bridge session 的 WebSocket URL。"
+    optional: true
+  - name: "topic"
+    nickname: "topic"
+    type: "Text"
+    access: "item"
+    description: "visualization_msgs/msg/Marker topic name。"
+    optional: true
+  - name: "subscribe"
+    nickname: "subscribe"
+    type: "Boolean"
+    access: "item"
+    description: "是否啟用 Marker subscription。"
+    optional: true
+    defaultValue: "false"
+outputs:
+  - name: "geometry"
+    nickname: "geometry"
+    type: "Geometry"
+    access: "tree"
+    description: "每個 frame 一個 branch，同一 frame 的 Mesh 合併為一個 Rhino Mesh。"
+  - name: "colors"
+    nickname: "colors"
+    type: "Color"
+    access: "tree"
+    description: "Marker color 或逐點 colors，依 frame 分組。"
+  - name: "marker_keys"
+    nickname: "marker_keys"
+    type: "Text"
+    access: "tree"
+    description: "namespace:id 鍵值，依 frame 分組。"
+  - name: "types"
+    nickname: "types"
+    type: "Integer"
+    access: "tree"
+    description: "ROS Marker type，依 frame 分組。"
+  - name: "frame_ids"
+    nickname: "frame_ids"
+    type: "Text"
+    access: "tree"
+    description: "每個 branch 的 Marker header frame id。"
+  - name: "message"
+    nickname: "message"
+    type: "Text"
+    access: "item"
+    description: "訂閱、狀態與幾何轉換結果。"
+---
+
+支援 ROS Marker type 0 至 11：ARROW、CUBE、SPHERE、CYLINDER、CUBE_LIST、SPHERE_LIST、MESH_RESOURCE 與 TRIANGLE_LIST 轉成 Mesh；LINE_STRIP 與 LINE_LIST 轉成 Curve；POINTS 轉成 Point；TEXT_VIEW_FACING 轉成 TextDot。
+
+`MESH_RESOURCE` 使用本機 path 或 HTTP URL 時兩種 bridge 皆可載入；Foxglove bridge 亦可透過 asset service 取得遠端 `package://` 與 `file://`。rosbridge 不提供遠端 asset service，因此無法直接取得 ROS2 主機上的 `package://` resource。目前輸出 Rhino Mesh 與 Marker color，不轉換 `mesh_use_embedded_materials` 的材質。

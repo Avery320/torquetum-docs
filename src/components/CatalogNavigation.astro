@@ -1,0 +1,22 @@
+---
+interface Props {
+  label: string;
+  items: readonly { id: string; title: string; href: string; iconMarkup?: string }[];
+  selectedId: string;
+}
+
+const { label, items, selectedId } = Astro.props;
+---
+
+<nav aria-label={label} class="catalog-nav">
+  <ul role="list">
+    {items.map(({ id, title, href, iconMarkup }) => (
+      <li>
+        <a href={href} title={title} class="catalog-link" aria-current={selectedId === id ? "page" : undefined}>
+          {iconMarkup && <span class="catalog-icon" set:html={iconMarkup} />}
+          <span class="min-w-0">{title}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

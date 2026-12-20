@@ -1,0 +1,150 @@
+/* Torquetum shared design tokens. */
+/* color.css - 統一色彩系統 */
+
+:root {
+    color-scheme: dark;
+
+    /* ===== 基礎色彩 ===== */
+    --color-bg: #1a1a1a;
+    --color-surface: #242424;
+    --color-surface-2: #2d2d2d;
+    --color-surface-3: var(--color-surface);
+    --color-surface-4: var(--color-surface-2);
+    --color-surface-5: var(--color-border);
+    --color-surface-dark: var(--color-bg);
+    --color-panel: var(--color-surface);
+    --color-panel-strong: #202020;
+
+    /* ===== 文字 ===== */
+    --color-text: #d5d5d5;
+    --color-text-strong: var(--color-text);
+    --color-text-muted: #aaaaaa;
+
+    /* ===== 邊線/分隔 ===== */
+    --color-border: #3f3f3f;
+    --color-border-faint: rgba(213, 213, 213, 0.15);
+    --color-border-muted: rgba(213, 213, 213, 0.08);
+    --color-border-strong: rgba(213, 213, 213, 0.5);
+    --color-border-focus: var(--color-primary);
+
+    --color-divider: var(--color-border);
+    --color-panel-border: var(--color-border);
+
+    /* ===== Overlay/遮罩 ===== */
+    --color-overlay: rgba(213, 213, 213, 0.08);
+    --color-overlay-strong: rgba(213, 213, 213, 0.14);
+    --color-backdrop-soft: rgba(0, 0, 0, 0.5);
+
+    /* ===== 互動/狀態 ===== */
+    --color-primary: #9e81f3;
+    --color-info: #3b82f6;
+    --color-success: rgba(74, 222, 128, 1);
+    --color-warning: rgba(251, 191, 36, 1);
+    --color-error: rgba(248, 113, 113, 1);
+    --color-danger-strong: rgba(255, 77, 79, 1);
+
+    /* 互動高亮透明度 */
+    --color-primary-alpha18: rgba(158, 129, 243, 0.18);
+    --color-primary-alpha55: rgba(158, 129, 243, 0.55);
+    --color-status-debug: rgba(136, 136, 136, 1);
+
+    /* ===== 輔助色 ===== */
+    --color-contrast-bg: #d5d5d5;
+    --color-contrast-bg-hover: #e0e0e0;
+    --color-contrast-text: var(--color-bg);
+
+    --color-scrollbar: rgba(213, 213, 213, 0.3);
+    --color-scrollbar-hover: rgba(213, 213, 213, 0.5);
+
+    /* ===== 陰影/焦點 ===== */
+    --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.2);
+    --shadow-2: 0 6px 16px rgba(0, 0, 0, 0.35);
+    --focus-ring: 0 0 0 3px var(--color-primary-alpha18);
+
+    /* ===== 基礎映射 ===== */
+    --main-bg: var(--color-bg);
+    --main-color: var(--color-text);
+
+    /* ===== 元件色彩 ===== */
+    --input-bg: var(--color-overlay);
+    --input-border: var(--color-border);
+    --input-border-hover: var(--color-border-strong);
+    --input-border-focus: var(--color-border-focus);
+
+    --btn-bg: var(--color-contrast-bg);
+    --btn-bg-hover: var(--color-contrast-bg-hover);
+    --btn-border: var(--color-border);
+    --btn-border-hover: var(--color-border-strong);
+    --btn-text: var(--color-contrast-text);
+
+    --slider-track: var(--color-text-strong);
+    --slider-thumb: var(--color-text);
+    --slider-thumb-hover: var(--color-text-strong);
+
+}
+
+:root {
+    --main-font: 'Noto Sans', 'Roboto', helvetica, arial, sans-serif;
+    --border-radius: var(--radius-small);
+
+    /* ===== 統一尺寸層級系統 ===== */
+    --size-md: 32px;
+    --size-sm: 26px;
+
+    /* 字體層級 */
+    --font-md: 14px;
+    --font-sm: 12px;
+    --font-xs: 10px;
+
+    /* 內距層級 */
+    --btn-padding-md: 4px 12px;
+    --btn-padding-sm: 2px 8px;
+
+    /* Slider 專用高度 */
+    --slider-height: 20px;
+
+    /* Icon 尺寸層級 */
+    --icon-size-sm: 14px;
+    --icon-size-md: 16px;
+    --icon-size-xl: 20px;
+
+    /* Control 尺寸語意 */
+    --control-height-sm: var(--size-sm);
+    --control-height-compact: 28px;
+    --control-height-md: var(--size-md);
+    --toolbar-control-size: var(--control-height-sm);
+    --toolbar-icon-size: var(--icon-size-xl);
+    --toolbar-button-bg: color-mix(in srgb, var(--color-primary) 7%, var(--color-surface-5));
+    --toolbar-button-border: color-mix(in srgb, var(--color-primary) 28%, var(--color-surface-dark));
+    --toolbar-button-bg-hover: color-mix(in srgb, var(--color-primary) 20%, var(--color-surface-5));
+    --toolbar-button-bg-active: color-mix(in srgb, var(--color-primary) 36%, var(--color-surface-5));
+    --chrome-header-height: var(--control-height-md);
+    --chrome-tab-font-size: var(--font-sm);
+    --chrome-tab-font-weight: 500;
+    --chrome-tab-padding-inline: 10px;
+
+    /* ===== 間距系統 ===== */
+    --gap-small: 6px;
+    --gap-large: 10px;
+    --pad-small: 4px;
+    --pad-large: 8px;
+
+    /* ===== 分割線系統 ===== */
+    --panel-gap: 4px;
+    --divider-line-size: 1px;
+    --splitter-line-size: 2px;
+    --sash-hit-size: 10px;
+    --splitter-active-color: var(--color-primary);
+
+    /* ===== 圓角 ===== */
+    --radius-small: 4px;
+    --radius-large: 8px;
+
+    /* ===== Panel 共用 Layout 參數 ===== */
+    --panel-container-padding: 4px;
+    --panel-stack-gap: var(--gap-large);
+    --panel-section-padding: var(--pad-large);
+    --panel-control-height: var(--size-sm);
+    --panel-control-gap: var(--gap-small);
+    --panel-form-label-width: 84px;
+}
