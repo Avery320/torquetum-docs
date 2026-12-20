@@ -5,7 +5,7 @@ groupId: brep
 group: BRep
 groupOrder: 49
 category: "Get"
-order: 160
+order: 150
 inputs:
   - name: "Surface or BRep"
     type: "Surface or BRep"
@@ -59,4 +59,4 @@ outputs:
 
 ## 相關 Node
 
-[Deconstruct BRep](deconstruct-brep.md)、[Tangent Chain](tangent-chain.md)。
+[Deconstruct BRep](deconstruct-brep.md)、[Fillet Edges](fillet-edges.md)、[Chamfer Edges](chamfer-edges.md)。

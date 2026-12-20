@@ -2,7 +2,7 @@
 import GuideColumns from "@/components/GuideColumns.astro";
 import GuideSection from "@/components/GuideSection.astro";
 import GuideLandingLayout from "@/layouts/GuideLandingLayout.astro";
-import { documentLink } from "@/lib/urls.mjs";
+import { documentLink, pageUrl } from "@/lib/urls.mjs";
 
 const audiences = [
   {
@@ -37,6 +37,10 @@ const audiences = [
     <div class="editorial-list mt-8">
       <article id="robot">
         <h3>機器人</h3>
+      </article>
+      <article id="modeling">
+        <h3>Modeling</h3>
+        <a href={pageUrl("torquetum", "modeling/brep")} class="marketing-text-link">BRep 工具指南 →</a>
       </article>
     </div>
   </GuideSection>

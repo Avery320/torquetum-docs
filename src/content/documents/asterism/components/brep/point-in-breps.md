@@ -5,7 +5,7 @@ groupId: brep
 group: BRep
 groupOrder: 49
 category: "Analysis"
-order: 190
+order: 180
 inputs:
   - name: "Point"
     type: "Point"

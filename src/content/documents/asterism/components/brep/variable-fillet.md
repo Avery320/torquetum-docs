@@ -5,7 +5,7 @@ groupId: brep
 group: BRep
 groupOrder: 49
 category: "Operations"
-order: 290
+order: 240
 inputs:
   - name: "Surface or BRep"
     type: "Surface or BRep"
@@ -48,4 +48,4 @@ outputs:
 
 ## 相關 Node
 
-[Fillet Edges](fillet-edges.md)、[Tangent Chain](tangent-chain.md)。
+[Fillet Edges](fillet-edges.md)、[BRep Topology](brep-topology.md)。

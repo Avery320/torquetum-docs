@@ -5,7 +5,7 @@ groupId: brep
 group: BRep
 groupOrder: 49
 category: "Operations"
-order: 280
+order: 230
 inputs:
   - name: "Surface or BRep"
     type: "Surface or BRep"
@@ -44,8 +44,8 @@ outputs:
 
 ## 輸入限制
 
-半徑須大於 0。Edge Radii 必須與選取的邊數一致，且須關閉 Tangent Chain。可先用 Tangent Chain 節點取得完整邊鏈。
+半徑須大於 0。使用 Edge Radii 時，其數量須和 Edge Indices 一致，並關閉 Tangent Chain。可用 BRep Topology 查詢邊與相鄰面的關係，再指定要套用個別半徑的邊。
 
 ## 相關 Node
 
-[BRep Topology](brep-topology.md)、[Variable Fillet](variable-fillet.md)、[Tangent Chain](tangent-chain.md)。
+[BRep Topology](brep-topology.md)、[Variable Fillet](variable-fillet.md)。

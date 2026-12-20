@@ -71,6 +71,27 @@ test("opens the IK, ROS2 and reserved Flow catalogs", async ({ page }) => {
   await expect(page.locator(".catalog-content details")).toHaveCount(0);
 });
 
+test("lists manual BRep tools in the Torquetum Modeling guide", async ({ page }) => {
+  const manualTools = ["Tangent Chain", "Push/Pull Faces", "Remove Faces", "Draft", "Shell", "Hole",
+    "Counterbore", "Countersink", "Boss", "Pocket"];
+
+  await page.goto(nodeGroupUrl("brep"));
+  await expect(page.locator(".catalog-content details")).toHaveCount(28);
+  for (const title of manualTools) {
+    await expect(page.locator(`.catalog-content summary[aria-label="${title}"]`)).toHaveCount(0);
+  }
+  await expect(page.locator("#fillet-edges")).toBeVisible();
+  await expect(page.locator("#variable-fillet")).toBeVisible();
+  await expect(page.locator("#chamfer-edges")).toBeVisible();
+  await expect(page.locator("#brep-topology")).toBeVisible();
+
+  await page.goto(pageUrl("torquetum"));
+  await page.getByRole("link", { name: "BRep 工具指南 →" }).click();
+  await expect(page).toHaveURL(pageUrl("torquetum", "modeling/brep"));
+  await expect(page.getByRole("navigation", { name: "BRep 工具目錄" }).getByRole("link")).toHaveText(manualTools);
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(manualTools);
+});
+
 test("keeps ROS2 sections linked by the sticky navigation", async ({ page }) => {
   await page.goto(pageUrl("ros2"));
   await expect(page.getByRole("heading", { level: 2 })).toHaveText(["01 /", "02 /", "03 /", "04 /"]);

@@ -29,8 +29,8 @@ outputs:
 
 ## 輸入限制
 
-厚度不得為 0。曲面相交、曲率、邊界及厚度可能限制有效結果。對既有實體挖空請使用 Shell。
+厚度不得為 0。曲面相交、曲率、邊界及厚度可能限制有效結果。需要對既有實體挖空時，可在 Torquetum 的 Modeling 工具中使用 Shell。
 
 ## 相關 Node
 
-[Sew Faces](sew-faces.md)、[Shell](../brep/shell.md)、[Offset Surface](offset-surface.md)。
+[Sew Faces](sew-faces.md)、[Offset Surface](offset-surface.md)。
