@@ -5,7 +5,7 @@ groupId: surface
 group: Surface
 groupOrder: 48
 category: "Analysis"
-order: 180
+order: 240
 inputs:
   - name: "Geometry"
     type: "Surface or BRep"

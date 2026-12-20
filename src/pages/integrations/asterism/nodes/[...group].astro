@@ -17,7 +17,14 @@ export async function getStaticPaths() {
       id, title, order, href: nodeGroupUrl(id), count: nodes.length,
       categories: groupBy(nodes, ({ data }) => data.category),
     };
-  }).sort((a, b) => a.order - b.order);
+  });
+  if (!groups.some(({ id }) => id === "flow")) {
+    groups.push({
+      id: "flow", title: "Flow", order: 110, href: nodeGroupUrl("flow"), count: 0,
+      categories: new Map(),
+    });
+  }
+  groups.sort((a, b) => a.order - b.order);
   return withDefaultPage(groups.map((group) => ({
     params: { group: group.id },
     props: { group, groups },
@@ -39,7 +46,7 @@ const { group, groups } = Astro.props;
     <div class="catalog-content">
       <header class="catalog-heading">
         <h2>{group.title}</h2>
-        <span class="text-muted-foreground text-xs">{group.count} Nodes</span>
+        {group.count > 0 && <span class="text-muted-foreground text-xs">{group.count} Nodes</span>}
       </header>
       {[...group.categories].map(([category, nodes]) => (
         <section>

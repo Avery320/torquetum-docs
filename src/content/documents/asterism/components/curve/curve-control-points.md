@@ -1,6 +1,6 @@
 ---
 title: "Curve Control Points"
-description: "取得 Line、Polyline 或控制點建構 NURBS 的可編輯控制點。"
+description: "取得 Line、Polyline、直線段 Wire 或控制點建構 NURBS 的可編輯控制點。"
 groupId: curve
 group: Curve
 groupOrder: 46
@@ -18,7 +18,7 @@ outputs:
 
 ## 使用方式
 
-Line 輸出起點與終點，Polyline 輸出原有的頂點，控制點建構的 NURBS 輸出其控制多邊形。封閉 Polyline 保留原本的頂點數量。
+Line 輸出起點與終點，Polyline 與由直線段構成的 Wire 輸出依序排列的頂點，控制點建構的 NURBS 輸出其控制多邊形。封閉線形曲線可用這些點重建並保留閉合設定。
 
 可將輸出的點接入變換節點，再接到 Set Curve Control Points 重建曲線。
 

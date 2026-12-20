@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { documentationNavigation } from "../navigation.mjs";
-import { blogPostUrl, documentLink, nodeDocumentUrl, pageUrl, semaphoreComponentUrl } from "../src/lib/urls.mjs";
+import { blogPostUrl, documentLink, nodeDocumentUrl, nodeGroupUrl, pageUrl, semaphoreComponentUrl } from "../src/lib/urls.mjs";
 
 test("lists the configured document sections and opens their pages", async ({ page }) => {
   await page.goto(documentLink.href);
@@ -38,6 +38,37 @@ test("shows Asterism node icons and links", async ({ page }) => {
   await expect(geometry.getByRole("link", { name: "Set Geometry", exact: true })).toHaveAttribute(
     "href", nodeDocumentUrl("parameter/set-geometry"),
   );
+});
+
+test("opens the IK, ROS2 and reserved Flow catalogs", async ({ page }) => {
+  await page.goto(pageUrl("asterism"));
+  const navigation = page.getByRole("navigation", { name: "Node 群組" });
+  await expect(navigation.getByRole("link")).toHaveText([
+    "Parameter", "Exchange", "Point", "Plane", "Curve", "Mesh", "Surface", "BRep",
+    "Vector", "Intersect", "Transform", "Math", "Display", "List", "IK", "ROS2", "Flow",
+  ]);
+
+  await navigation.getByRole("link", { name: "IK", exact: true }).click();
+  await expect(page).toHaveURL(nodeGroupUrl("robot"));
+  const frame = page.locator("#frame");
+  await expect(frame.locator("summary svg.ui-icon")).toBeVisible();
+  await frame.locator("summary").click();
+  await expect(frame.getByRole("link", { name: "Publish TFMessage" })).toHaveAttribute(
+    "href", nodeDocumentUrl("ros/publish-tfmessage"),
+  );
+
+  await navigation.getByRole("link", { name: "ROS2", exact: true }).click();
+  await expect(page).toHaveURL(nodeGroupUrl("ros"));
+  const publish = page.locator("#publish-markerarray");
+  await publish.locator("summary").click();
+  await expect(publish.getByText("Durability", { exact: true })).toBeVisible();
+  await expect(publish.getByText("Depth", { exact: true })).toBeVisible();
+
+  await navigation.getByRole("link", { name: "Flow", exact: true }).click();
+  await expect(page).toHaveURL(nodeGroupUrl("flow"));
+  await expect(page.getByRole("heading", { level: 2, name: "Flow", exact: true })).toBeVisible();
+  await expect(navigation.getByRole("link", { name: "Flow", exact: true })).toHaveAttribute("aria-current", "page");
+  await expect(page.locator(".catalog-content details")).toHaveCount(0);
 });
 
 test("keeps ROS2 sections linked by the sticky navigation", async ({ page }) => {

@@ -5,7 +5,7 @@ groupId: surface
 group: Surface
 groupOrder: 48
 category: "Create"
-order: 30
+order: 50
 inputs:
   - name: "Points"
     type: "Point List"
