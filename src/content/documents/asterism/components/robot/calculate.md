@@ -3,7 +3,7 @@ title: "Calculate"
 description: "求解 OLP Program 並提供軌跡資料及求解狀態。"
 groupId: robot
 group: IK
-groupOrder: 90
+groupOrder: 36
 category: "Execute"
 order: 100
 inputs:

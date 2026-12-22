@@ -3,7 +3,7 @@ title: "Publish PointCloud2"
 description: "將 Point 資料發布為 ROS2 的 XYZ 點雲。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Publish"
 order: 30
 inputs:

@@ -3,7 +3,7 @@ title: "Subscribe MarkerArray"
 description: "訂閱 MarkerArray，將可解析的 Marker 轉為 Project 幾何清單。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Subscribe"
 order: 100
 inputs:

@@ -3,7 +3,7 @@ title: "Subscribe PointCloud2"
 description: "訂閱 ROS2 點雲訊息，輸出轉換到 Project 座標的 Point 清單。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Subscribe"
 order: 120
 inputs:

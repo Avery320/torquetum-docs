@@ -3,7 +3,7 @@ title: "Joint"
 description: "依 Project 機器人模型的關節名稱建立一組關節姿態。"
 groupId: robot
 group: IK
-groupOrder: 90
+groupOrder: 36
 category: "Create"
 order: 20
 outputs:

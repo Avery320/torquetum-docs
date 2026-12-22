@@ -3,7 +3,7 @@ title: "MoveAbsJ"
 description: "以指定的關節姿態建立 MoveAbsJ 指令。"
 groupId: robot
 group: IK
-groupOrder: 90
+groupOrder: 36
 category: "Create"
 order: 60
 inputs:

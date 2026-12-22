@@ -3,7 +3,7 @@ title: "Call Service"
 description: "透過 Project ROS2 連線呼叫指定的 Service，取得回應資料。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Service"
 order: 210
 inputs:

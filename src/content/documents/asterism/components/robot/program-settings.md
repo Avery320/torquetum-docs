@@ -3,7 +3,7 @@ title: "Program Settings"
 description: "設定 OLP 程式的名稱、參考座標、工具與起終點關節姿態。"
 groupId: robot
 group: IK
-groupOrder: 90
+groupOrder: 36
 category: "Create"
 order: 30
 inputs:

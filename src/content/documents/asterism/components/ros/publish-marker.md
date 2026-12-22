@@ -3,7 +3,7 @@ title: "Publish Marker"
 description: "將單一可表示為 Marker 的設計幾何發布至 ROS2。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Publish"
 order: 20
 inputs:

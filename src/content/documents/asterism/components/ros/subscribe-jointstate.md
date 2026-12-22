@@ -3,7 +3,7 @@ title: "Subscribe JointState"
 description: "訂閱 JointState 並輸出依名稱對應的關節姿態。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Subscribe"
 order: 190
 inputs:

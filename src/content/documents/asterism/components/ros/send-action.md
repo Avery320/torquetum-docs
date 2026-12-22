@@ -3,7 +3,7 @@ title: "Send Action"
 description: "以標準 ROS2 Action 介面送出 Goal，取得 Feedback、Result 與 Status。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Action"
 order: 230
 inputs:

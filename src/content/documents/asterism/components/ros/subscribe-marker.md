@@ -3,7 +3,7 @@ title: "Subscribe Marker"
 description: "訂閱 Marker Topic 並輸出目前可解析的幾何。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Subscribe"
 order: 110
 inputs:

@@ -17,8 +17,8 @@ order: 1
 | 群組 | 用途 |
 | --- | --- |
 | Robot | 機器人模型與 URDF Link 階層。 |
-| Workspace | 工作站、工件、治具及環境幾何。 |
-| Movement | Program、運動指令與相關 Frame。 |
+| Workspace | 工作站、工件、治具、環境幾何及 Workcell 設備定義。 |
+| Movement | Program、運動指令、Simulation Event 與相關 Frame。 |
 | Display | ROS Topic、匯入模型及一般 Bake 的幾何。 |
 
 ### Workspace & Inspector
@@ -27,4 +27,4 @@ order: 1
 
 ### Project File
 
-使用 File 中的 Save 或 Save As 將專案儲存為 `.tor` 檔案，保存 Station 資料、幾何資產、Robot 與 ROS 設定、Asterism 節點圖、已完成的 Station Program 求解結果及視窗配置。
+使用 File 中的 Save 或 Save As 將專案儲存為 `.tor` 檔案，保存 Station 資料（含 Workcell 設備及事件設定）、幾何資產、Robot 與 ROS 設定、Asterism 節點圖、已完成的 Station Program 求解結果及視窗配置。Workcell 製程結果可先 Bake 為正式 CAD 幾何，再與專案一同儲存。

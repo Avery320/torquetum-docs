@@ -3,7 +3,7 @@ title: "Subscribe PointStamped"
 description: "訂閱 PointStamped 並取得 Project 座標中的單一 Point。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Subscribe"
 order: 130
 inputs:

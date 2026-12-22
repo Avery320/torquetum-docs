@@ -21,14 +21,14 @@ export const documentationNavigation = {
     icon: "StationWorkspace",
     directory: "integrations/torquetum/",
     parent: "integrations",
-    overview: { note: "Geometry / Robot / IK / OLP / ROS 2" },
+    overview: { note: "Geometry / Robot / IK / OLP / Workcell / ROS 2" },
   },
   asterism: {
     label: "Asterism",
     icon: "GeometryNode",
     directory: "integrations/asterism/nodes/",
     parent: "integrations",
-    overview: { note: "Node Graph / Data Tree / Preview / Bake", action: "查閱" },
+    overview: { note: "Node Graph / Data Tree / Flow / Workcell / Preview / Bake", action: "查閱" },
   },
   ros2: {
     label: "ROS2",

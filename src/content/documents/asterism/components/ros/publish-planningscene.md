@@ -3,7 +3,7 @@ title: "Publish PlanningScene"
 description: "將 Project 碰撞幾何以場景差異訊息發布到 MoveIt。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Publish"
 order: 90
 inputs:

@@ -3,7 +3,7 @@ title: "Subscribe PlanningScene"
 description: "訂閱 MoveIt 規劃場景並輸出場景及世界碰撞幾何。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Subscribe"
 order: 180
 inputs:

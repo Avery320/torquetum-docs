@@ -3,7 +3,7 @@ title: "Publish MarkerArray"
 description: "將多個 Project 幾何轉換成 ROS2 MarkerArray 並發布。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Publish"
 order: 10
 inputs:

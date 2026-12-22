@@ -3,7 +3,7 @@ title: "Robot Preview"
 description: "將單一關節姿態或移動指令套用到 Project 的機器人模型。"
 groupId: robot
 group: IK
-groupOrder: 90
+groupOrder: 36
 category: "Execute"
 order: 110
 inputs:

@@ -3,7 +3,7 @@ title: "Program"
 description: "組合程式設定及依序執行的離線指令。"
 groupId: robot
 group: IK
-groupOrder: 90
+groupOrder: 36
 category: "Create"
 order: 90
 inputs:

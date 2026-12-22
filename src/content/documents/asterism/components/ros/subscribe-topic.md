@@ -3,7 +3,7 @@ title: "Subscribe Topic"
 description: "以名稱及標準 ROS2 訊息類型訂閱任意可接收的 Topic。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Subscribe"
 order: 200
 inputs:

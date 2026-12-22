@@ -3,7 +3,7 @@ title: "Publish PoseArray"
 description: "將多個 Plane 依序發布為 ROS2 PoseArray。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Publish"
 order: 60
 inputs:

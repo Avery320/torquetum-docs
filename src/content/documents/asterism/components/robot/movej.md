@@ -3,7 +3,7 @@ title: "MoveJ"
 description: "由目標 Plane 建立關節移動（MoveJ）指令。"
 groupId: robot
 group: IK
-groupOrder: 90
+groupOrder: 36
 category: "Create"
 order: 40
 inputs:

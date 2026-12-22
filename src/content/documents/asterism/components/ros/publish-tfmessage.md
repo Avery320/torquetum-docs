@@ -3,7 +3,7 @@ title: "Publish TFMessage"
 description: "將命名 Frame 的父子座標關係發布至 ROS2 /tf。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Publish"
 order: 80
 inputs:

@@ -27,7 +27,9 @@ Calculate 依 Program 順序計算具時間資訊的關節與 TCP 軌跡，並�
 
 碰撞檢查使用已求解的離散姿態、URDF 碰撞網格與 Station Tree 的 Workspace 中可用的幾何網格，包含已隱藏的幾何。需納入檢查的工件與治具應放入 Workspace 群組。
 
-Asterism 的 IK 群組也提供運動編程元件，可由參數化幾何建立運動目標與 Program，並進行 Calculate、Playback 或將 Program Bake 到 Movement 群組。
+Asterism 的 IK 群組也提供運動編程元件，可由參數化幾何建立運動目標與 Program，並進行 Calculate、Playback 或將 Program Bake 到 Movement 群組。Playback 可從 Flow 接收 Action，並在程序完成時繼續後續操作。
+
+Workcell 與 OLP 共用時間軸與 Robot 取樣，DO 指令可控制本地虛擬設備。在程式播放時可同時檢視搬運工件、設備、切削後的 Stock 與列印結果，並以 Simulation Event 在運動指令的起訖時間觸發指定操作。詳見 [Workcell](#workcell)。
 
 ### Export
 

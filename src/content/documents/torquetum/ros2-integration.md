@@ -1,6 +1,6 @@
 ---
 title: ROS2 Integration
-order: 5
+order: 6
 ---
 
 ROS2 功能將 Project 中的設計幾何與外部機器人系統的即時資料建立連結，支援 Topic 訂閱與發布，以及 Service 與 Action。

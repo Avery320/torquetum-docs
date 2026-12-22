@@ -3,7 +3,7 @@ title: "MoveL"
 description: "由目標 Plane 建立 TCP 直線移動（MoveL）指令。"
 groupId: robot
 group: IK
-groupOrder: 90
+groupOrder: 36
 category: "Create"
 order: 50
 inputs:

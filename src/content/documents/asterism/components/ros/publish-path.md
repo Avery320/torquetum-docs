@@ -3,7 +3,7 @@ title: "Publish Path"
 description: "將有序 Plane 或完成求解的 OLP Result 發布為 ROS2 路徑。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Publish"
 order: 70
 inputs:

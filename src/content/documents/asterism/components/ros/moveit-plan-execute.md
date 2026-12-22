@@ -3,7 +3,7 @@ title: "MoveIt Plan & Execute"
 description: "使用 MoveIt 的標準 MoveGroup Action 規劃並執行指定關節目標。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Action"
 order: 240
 inputs:

@@ -3,7 +3,7 @@ title: "Apply Planning Scene"
 description: "使用標準 MoveIt Service 將碰撞幾何加入規劃場景或移除自身物件。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Service"
 order: 220
 inputs:

@@ -1,6 +1,6 @@
 ---
 title: Collaboration & Extensions
-order: 6
+order: 7
 ---
 
 ### Project Sync

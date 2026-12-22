@@ -3,7 +3,7 @@ title: "Frame"
 description: "將 Project 中的 Plane 定義為具名稱與父座標的 Frame。"
 groupId: robot
 group: IK
-groupOrder: 90
+groupOrder: 36
 category: "Create"
 order: 10
 inputs:

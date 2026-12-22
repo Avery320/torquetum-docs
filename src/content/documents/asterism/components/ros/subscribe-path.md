@@ -3,7 +3,7 @@ title: "Subscribe Path"
 description: "訂閱 ROS2 路徑，依順序輸出各可解析的 Pose Plane。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Subscribe"
 order: 160
 inputs:

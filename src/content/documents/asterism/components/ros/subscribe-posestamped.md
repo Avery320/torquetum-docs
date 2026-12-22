@@ -3,7 +3,7 @@ title: "Subscribe PoseStamped"
 description: "訂閱 PoseStamped 並將位置與姿態轉換成 Plane。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Subscribe"
 order: 140
 inputs:

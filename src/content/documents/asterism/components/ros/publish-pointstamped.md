@@ -3,7 +3,7 @@ title: "Publish PointStamped"
 description: "將單一 Project Point 連同 ROS 參考座標發布。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Publish"
 order: 40
 inputs:

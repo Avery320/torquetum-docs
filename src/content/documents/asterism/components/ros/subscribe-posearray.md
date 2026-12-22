@@ -3,7 +3,7 @@ title: "Subscribe PoseArray"
 description: "訂閱 PoseArray 並依訊息順序輸出 Project Plane 清單。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Subscribe"
 order: 150
 inputs:

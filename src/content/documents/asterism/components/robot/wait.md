@@ -3,7 +3,7 @@ title: "WAIT"
 description: "在離線程式的指定位置加入等待指令。"
 groupId: robot
 group: IK
-groupOrder: 90
+groupOrder: 36
 category: "Create"
 order: 70
 inputs:

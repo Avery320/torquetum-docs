@@ -3,7 +3,7 @@ title: "Publish PoseStamped"
 description: "將單一 Plane 的位置與方向發布成 ROS2 PoseStamped。"
 groupId: ros
 group: ROS2
-groupOrder: 100
+groupOrder: 37
 category: "Publish"
 order: 50
 inputs:
