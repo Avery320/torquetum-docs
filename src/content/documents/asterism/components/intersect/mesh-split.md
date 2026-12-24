@@ -5,7 +5,7 @@ groupId: intersect
 group: Intersect
 groupOrder: 52
 category: "Shape"
-order: 50
+order: 170
 inputs:
   - name: "Mesh"
     type: "Mesh"

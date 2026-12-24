@@ -5,7 +5,7 @@ groupId: point
 group: Point
 groupOrder: 40
 category: "Create"
-order: 20
+order: 50
 inputs:
   - name: "Point 1"
     type: "Point"

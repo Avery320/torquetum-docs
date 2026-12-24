@@ -32,4 +32,8 @@ order: 3
 
 Asterism 使用節點與 Data Tree 組織幾何參數及運算，透過 Workspace Reference 引用專案物件。Preview 顯示求解結果，Bake 將結果建立為 Station Tree 中的正式幾何。一般幾何 Bake 預設加入 Display 群組。
 
+幾何節點支援曲線建立與分割、曲面掃掠及控制點編輯、BRep 加工、Mesh 拓撲分析，以及平面區域布林與 Voronoi 等幾何圖樣。各元件說明包含輸入、輸出、參數及使用方式。
+
+可透過 [Match Trees](../asterism/nodes/list/index.html#match-trees) 設定逐分支的項目配對方式，使用 Longest、Shortest 或 Cross Reference 組織後續幾何運算的資料。
+
 [Asterism 元件指南 →](../asterism/nodes/index.html)

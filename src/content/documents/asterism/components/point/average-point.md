@@ -5,7 +5,7 @@ groupId: point
 group: Point
 groupOrder: 40
 category: "Extract"
-order: 50
+order: 90
 inputs:
   - name: "Points"
     type: "Point List"

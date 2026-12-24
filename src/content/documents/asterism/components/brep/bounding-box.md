@@ -1,6 +1,6 @@
 ---
 title: "Bounding Box"
-description: "為單一 Mesh、Surface 或 BRep 建立世界軸對齊的 Box BRep。"
+description: "依世界座標、指定平面或原生幾何的自動方向建立包圍盒。"
 groupId: brep
 group: BRep
 groupOrder: 49
@@ -8,24 +8,29 @@ category: "Create"
 order: 90
 inputs:
   - name: "Geometry"
-    type: "Shape"
-    description: "正式 Mesh、Surface 或 BRep；不是任意 Geometry。"
+    type: "Mesh, Surface or BRep"
+    description: "Mesh、Surface 或 BRep。每筆 Shape 各自建立包圍盒。"
+  - name: "Plane"
+    type: "Plane"
+    description: "選用的包圍盒對齊平面，省略時以 World XY 為基準。"
+  - name: "Oriented"
+    type: "Boolean"
+    description: "啟用時自動求 Surface 或 BRep 的有向包圍盒，優先於 Plane。"
+    defaultValue: "false"
 outputs:
   - name: "Box"
     type: "BRep"
-    description: "包住輸入幾何的 World XY 軸向 Box。"
+    description: "包覆輸入幾何的 Box BRep。"
 ---
 
 ## 使用方式
 
-接入 Shape，每筆分別建立包圍盒。Mesh 使用保存的頂點座標，Surface／BRep 使用正式幾何邊界。輸出可 Preview、Bake 或接到 Deconstruct Box。
-
-沒有自訂 Plane 或最佳旋轉包圍盒設定。接入多筆資料時會逐項產生盒子，不會自動合併為整批模型的一個包圍盒。
+一般情況只接入 Geometry，輸出世界軸對齊的 Box。接入 Plane 可沿該平面的局部座標軸量測包圍盒。對 Surface 或 BRep 啟用 Oriented 可由幾何核心求出自動對齊的包圍盒。將結果接入 Deconstruct Box 取得包圍平面與三軸區間。
 
 ## 輸入限制
 
-不接受 Point、Curve、Geometry Group 或空 Mesh。輸出必須能形成三軸遞增區間；若某方向沒有跨度、無法建成有效 Box，可能失敗，不會改輸出平面 Bounds。
+Shape 需具有有效的三維範圍。Mesh 支援世界軸或指定 Plane 的包圍盒，自動 Oriented 模式只支援 Surface 或 BRep。
 
 ## 相關 Node
 
-[Center Box](center-box.md)、[Deconstruct Box](deconstruct-box.md)。
+[Deconstruct Box](deconstruct-box.md)、[Evaluate Box](evaluate-box.md)、[Center Box](center-box.md)。

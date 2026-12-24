@@ -5,7 +5,7 @@ groupId: surface
 group: Surface
 groupOrder: 48
 category: "Analysis"
-order: 260
+order: 360
 inputs:
   - name: "Surface"
     type: "Surface"

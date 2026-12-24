@@ -5,7 +5,7 @@ groupId: plane
 group: Plane
 groupOrder: 45
 category: "Edit"
-order: 60
+order: 70
 inputs:
   - name: "Plane"
     type: "Plane"

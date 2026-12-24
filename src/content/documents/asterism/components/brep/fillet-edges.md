@@ -1,63 +1,71 @@
 ---
 title: "Fillet Edge"
-description: "依 Blend 選擇圓角或倒角，使用共同或個別尺寸處理 BRep 邊。"
+description: "統一使用 Blend 建立固定圓角、斜角或沿邊變化的圓角。"
 groupId: brep
 group: BRep
 groupOrder: 49
 category: "Operations"
-order: 230
+order: 250
 inputs:
   - name: "Surface or BRep"
     type: "Surface or BRep"
-    description: "要操作的 Surface 或 BRep。索引須對應到此來源的拓樸。"
+    description: "要加工的原生 Surface 或 BRep，邊索引對應此來源。"
   - name: "Blend"
     type: "Text"
-    description: "Fillet 建立圓角，Chamfer 建立倒角面。"
+    description: "選擇 Fillet、Chamfer 或 Variable Fillet。"
     defaultValue: "Fillet"
-    options: "Fillet / Chamfer。接線值為 fillet / chamfer。"
+    options: "Fillet / Chamfer / Variable Fillet。接線值依序為 fillet / chamfer / variable。"
   - name: "Edge Indices"
     type: "Number List"
-    description: "來源 Edge 的零起始索引清單，不可重複。"
+    description: "來源邊的零起始索引清單。"
   - name: "Radius / Distance"
     type: "Number"
-    description: "共同尺寸，Fillet 使用圓角半徑，Chamfer 使用倒角距離。須為正值，使用專案長度單位。"
+    description: "固定模式的共同圓角半徑或斜角距離，使用專案長度單位。"
     defaultValue: "1"
   - name: "Edge Radii / Distances"
     type: "Number List"
-    description: "選用。依 Edge Indices 順序提供各邊正值半徑或倒角距離。"
+    description: "固定模式可依邊提供尺寸。變半徑模式可提供共用的半徑序列。"
+    defaultValue: "[]"
+  - name: "Variable Fillet Positions"
+    type: "Number List"
+    description: "變半徑模式中共用的正規化位置序列。"
+    defaultValue: "[0, 1]"
+  - name: "Radii by Edge"
+    type: "Number List by Edge"
+    description: "選用的逐邊半徑清單，外層按所選邊順序排列。"
+    defaultValue: "[]"
+  - name: "Positions by Edge"
+    type: "Number List by Edge"
+    description: "選用的逐邊正規化位置清單，與逐邊半徑一一對應。"
     defaultValue: "[]"
   - name: "Tangent Chain"
     type: "Boolean"
-    description: "啟用時依切線條件擴充所選邊。"
+    description: "啟用時依切線條件自動擴充所選邊。"
     defaultValue: "false"
   - name: "Tangent Angle"
     type: "Number"
-    description: "切線鏈所使用的角度容差，0 至 180 度。"
+    description: "切線鏈所使用的角度容差，單位為度。"
     defaultValue: "1"
 outputs:
   - name: "Geometry"
     type: "Geometry"
-    description: "操作完成後的正式幾何，可繼續 Preview、Bake 或進行其他幾何操作。"
+    description: "加工結果的正式幾何，可繼續 Preview、Bake 或進行其他幾何操作。"
   - name: "Topology History"
     type: "Value List"
-    description: "原本與結果拓樸間的生成、修改及刪除關係。"
+    description: "來源與結果拓撲的生成、修改及刪除關係。"
 ---
 
 ## 使用方式
 
-指定來源 BRep 與要處理的邊索引。選擇 Blend 為 Fillet 建立圓角，或選擇 Chamfer 建立倒角，再設定 Radius / Distance。例如尺寸為 1 時，Fillet 使用半徑 1，Chamfer 使用倒角距離 1。
+- **Fillet** 使用 Radius / Distance 作為圓角半徑。
+- **Chamfer** 使用 Radius / Distance 作為倒角距離。
+- **Variable Fillet** 使用位置及半徑序列。例如單一邊的 Variable Fillet Positions = [0, 1]，Edge Radii / Distances = [1, 2]，即可在同一邊的兩端使用不同半徑。
 
-若需處理一整段相切邊，啟用 Tangent Chain。若每條邊要用不同尺寸，將已確認的邊清單與 Edge Radii / Distances 一一對應。
+固定尺寸若因邊而異，可使用 Edge Radii / Distances。變半徑若需為不同邊設定不同序列，提供 Radii by Edge 與 Positions by Edge，每筆對應一條邊。未提供逐邊清單的一側會使用共用序列。
 
 ## 輸入限制
 
-半徑及倒角距離皆須大於 0。使用個別尺寸清單時，其數量須和 Edge Indices 一致，並關閉 Tangent Chain。可用 BRep Topology 查詢邊與相鄰面的關係，再指定要套用個別尺寸的邊。
-
-## 與 Modeling 的對應
-
-Fillet Edge 與 Modeling 的 Fillet Edges、Chamfer Edges 共用 Geometry 的固定尺寸邊編輯運算。需要手動建立沿同一條邊變化的圓角半徑時，可在 Modeling 使用 Variable Fillet。
-
-既有 Fillet Edges 節點沿用原識別規格，新加入的 Blend 預設為 Fillet。舊有 Chamfer Edges 或 Variable Fillet 獨立節點會在圖表驗證時顯示不支援。固定距離倒角可改用 Fillet Edge，將 Blend 設為 Chamfer。
+索引須有效且不同，所有半徑與距離皆須為正值。固定模式的個別尺寸數量須與 Edge Indices 一致，並關閉 Tangent Chain。變半徑模式的每個半徑都須具有對應且不同的 0 至 1 位置，若啟用 Tangent Chain，逐邊清單須符合擴充後的邊數。Tangent Angle 介於 0 至 180 度。可先使用 BRep Topology 查詢邊與鄰接面。
 
 ## 相關 Node
 

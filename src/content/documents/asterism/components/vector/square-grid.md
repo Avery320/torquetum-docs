@@ -1,6 +1,6 @@
 ---
 title: "Square Grid"
-description: "在平面上建立正方形格網，輸出格框和角點。"
+description: "在平面上建立規則的正方形格網及共享角點。"
 groupId: vector
 group: Vector
 groupOrder: 50
@@ -9,31 +9,37 @@ order: 170
 inputs:
   - name: "Plane"
     type: "Plane"
-    description: "格網從平面原點沿局部 X、Y 正方向展開。"
+    description: "格網起始平面，從原點沿局部 X、Y 正方向展開。"
     defaultValue: "World XY"
   - name: "Size"
     type: "Number"
-    description: "每格的邊長，須為正長度。"
+    description: "每格的正方形邊長。"
     defaultValue: "1"
   - name: "Extent X"
     type: "Number"
-    description: "局部 X 方向的格數，必須為正整數。"
+    description: "局部 X 方向的格數。"
     defaultValue: "4"
   - name: "Extent Y"
     type: "Number"
-    description: "局部 Y 方向的格數，必須為正整數。"
+    description: "局部 Y 方向的格數。"
     defaultValue: "4"
 outputs:
   - name: "Cells"
     type: "Curve Tree"
-    description: "封閉的矩形格框，每一欄為一個分支。格框可接 Populate 2D。"
+    description: "封閉正方形格框，按 X 方向分支，每個分支包含沿 Y 方向的格框。"
   - name: "Points"
     type: "Point Tree"
-    description: "格線交點，每一欄為一個分支。同一格網的共享角點只輸出一次。"
+    description: "格線交點，按 X 方向分支，共享角點只輸出一次。"
 ---
 
 ## 使用方式
 
-Extent X 設為 2、Extent Y 設為 3 時，會輸出 6 個格框和 12 個角點。每張格網最多輸出 65,536 個角點。角點可直接接入 Point 或後續排布操作。
+Extent X = 2、Extent Y = 3 時輸出 6 個格框與 12 個角點。Cells 可直接接入 Populate 2D。若要逐格建面，先將 Cells 接入 Graft，再接到 Boundary Surface。Points 可用於後續幾何排布。
 
-兩軸需要不同邊長時，使用 [Rectangular Grid](rectangular-grid.md)。
+## 輸入限制
+
+Size 須大於 0，Extent X、Extent Y 須為正整數。每張格網的角點數量 (Extent X + 1) × (Extent Y + 1) 不可超過 65,536。
+
+## 相關 Node
+
+[Rectangular Grid](rectangular-grid.md)、[Triangular Grid](triangular-grid.md)、[Populate 2D](populate-2d.md)。

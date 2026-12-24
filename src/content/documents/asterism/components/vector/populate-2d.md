@@ -1,34 +1,41 @@
 ---
 title: "Populate 2D"
-description: "在直角矩形的平面範圍內，產生可由 Seed 重現的分散點。"
+description: "在實際平面區域內建立可重現的分散點，支援非矩形外框及孔洞。"
 groupId: vector
 group: Vector
 groupOrder: 50
 category: "Grid"
-order: 190
+order: 220
 inputs:
   - name: "Region"
-    type: "Rectangle"
-    description: "接入 Radius 為 0 的 Rectangle，或 Square Grid、Rectangular Grid 的 Cells。"
+    type: "Curve, Surface or single-face BRep"
+    description: "封閉平面曲線、平面 Surface 或可作為平面區域的單面 BRep。"
   - name: "Count"
     type: "Number"
-    description: "每個 Region 要加入的點數，須為非負整數。設為 0 時輸出空清單。"
+    description: "每個區域要加入的新點數。"
     defaultValue: "10"
   - name: "Seed"
     type: "Number"
-    description: "固定的整數種子。相同輸入與 Seed 會產生相同的點。"
+    description: "控制取樣結果的整數種子。"
     defaultValue: "1"
   - name: "Existing Points"
     type: "Point List"
-    description: "選用的點清單。新點分布會考量這些點的位置。"
+    description: "選用的既有點清單，新點的分布會考量這些點的位置。"
+    defaultValue: "[]"
 outputs:
   - name: "Population"
     type: "Point List"
-    description: "每個區域內新增的點清單，點位於矩形本身的平面。"
+    description: "位於區域內的新增點清單。"
 ---
 
 ## 使用方式
 
-將 [Square Grid](square-grid.md) 的 Cells 接入 Region，Count 為 3 時，每個格框各得到三個新點。
+將 Circle、Square Grid 的 Cells 或具有孔洞的 Boundary Surface 接入 Region，再設定 Count。固定相同輸入與 Seed 可重現分布。Existing Points 可引導新點分散在距離既有點較遠的位置。可將 Population 接入 Voronoi 2D。
 
-固定 Seed 可重現分布。若需要讓新點避開既有點，將該清單接入 Existing Points。每個區域在未提供 Existing Points 時最多新增 2,048 個點；既有點較多時，若超過運算上限會提示縮減 Count 或 Existing Points。
+## 輸入限制
+
+Region 須為有效平面區域。Count 為非負整數，0 輸出空清單。未提供既有點時每區域最多可新增 2,048 點，加入既有點會提高計算量。無法完成取樣或超過運算上限時需調整 Count 或 Existing Points。
+
+## 相關 Node
+
+[Populate 3D](populate-3d.md)、[Boundary Surface](../surface/boundary-surface.md)、[Voronoi 2D](voronoi-2d.md)。

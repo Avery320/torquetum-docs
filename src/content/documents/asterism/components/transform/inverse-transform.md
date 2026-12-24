@@ -5,7 +5,7 @@ groupId: transform
 group: Transform
 groupOrder: 55
 category: "Matrix"
-order: 150
+order: 170
 inputs:
   - name: "Transform"
     type: "Transform"

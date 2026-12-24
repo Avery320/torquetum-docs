@@ -5,7 +5,7 @@ groupId: point
 group: Point
 groupOrder: 40
 category: "Measure"
-order: 30
+order: 60
 inputs:
   - name: "Start Point"
     type: "Point"
@@ -33,4 +33,4 @@ outputs:
 
 ## 相關 Node
 
-[Point XYZ](point-xyz.md)、[Closest Point Distance](closest-point-distance.md)。
+[Point XYZ](point-xyz.md)、[Closest Point](closest-point.md)。

@@ -5,7 +5,7 @@ groupId: mesh
 group: Mesh
 groupOrder: 47
 category: "Boolean"
-order: 80
+order: 110
 inputs:
   - name: "Meshes A"
     type: "Mesh List"

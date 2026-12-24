@@ -5,7 +5,7 @@ groupId: mesh
 group: Mesh
 groupOrder: 47
 category: "Convert"
-order: 40
+order: 70
 inputs:
   - name: "Geometry"
     type: "Surface or BRep"

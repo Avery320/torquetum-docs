@@ -5,7 +5,7 @@ groupId: transform
 group: Transform
 groupOrder: 55
 category: "Matrix"
-order: 120
+order: 140
 inputs:
   - name: "Center"
     type: "Point"

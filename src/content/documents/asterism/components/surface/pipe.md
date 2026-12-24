@@ -5,7 +5,7 @@ groupId: surface
 group: Surface
 groupOrder: 48
 category: "Create"
-order: 90
+order: 120
 inputs:
   - name: "Curve"
     type: "Curve"

@@ -27,6 +27,8 @@ outputs:
 
 Motion 為 `[1, 0, 0]` 時沿世界 X 移動 1 公尺。零向量保留原位置，不需要先單位化。多筆輸入依分支逐項配對。
 
+使用 Vector XYZ 建立位移時，X、Y、Z 欄位依專案長度單位輸入。例如 mm 專案的 X = 1000 會產生 1 公尺的 X 軸位移向量。
+
 Geometry 輸出可 Preview 與 Bake，Transform 是數值矩陣資料。變換只產生 Node 結果，不直接修改 Workspace 來源；Curve／Surface／BRep 會保留可重建的變換定義，型別細節可能改變，例如 Circle 轉為一般 Curve。
 
 ## 相關 Node

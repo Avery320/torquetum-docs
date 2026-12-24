@@ -5,7 +5,7 @@ groupId: mesh
 group: Mesh
 groupOrder: 47
 category: "Cross Sections"
-order: 50
+order: 80
 inputs:
   - name: "Mesh"
     type: "Mesh"

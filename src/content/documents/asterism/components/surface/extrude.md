@@ -5,7 +5,7 @@ groupId: surface
 group: Surface
 groupOrder: 48
 category: "Create"
-order: 70
+order: 100
 inputs:
   - name: "Profile"
     type: "Curve, Surface or single-face BRep"

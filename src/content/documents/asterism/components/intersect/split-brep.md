@@ -5,7 +5,7 @@ groupId: intersect
 group: Intersect
 groupOrder: 52
 category: "Shape"
-order: 80
+order: 200
 inputs:
   - name: "Target"
     type: "Surface or BRep"

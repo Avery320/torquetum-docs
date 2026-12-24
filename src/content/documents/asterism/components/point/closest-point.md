@@ -1,35 +1,39 @@
 ---
 title: "Closest Point"
-description: "從 Point List 中找出最接近參考 Point 的既有點。"
+description: "從 Point List 找出距離查詢點最近的項目，並回傳索引與距離。"
 groupId: point
 group: Point
 groupOrder: 40
 category: "Extract"
-order: 60
+order: 100
 inputs:
   - name: "Points"
     type: "Point List"
-    description: "用於搜尋的非空點清單；各分支分開搜尋。"
+    description: "搜尋的非空候選點清單。各 Data Tree 分支分開配對。"
   - name: "Point"
     type: "Point"
-    description: "搜尋的參考位置；未連線時使用原點。"
+    description: "搜尋的參考位置，未連線時使用原點。"
     defaultValue: "(0, 0, 0)"
 outputs:
   - name: "Point"
     type: "Point"
-    description: "清單中距離參考位置最近的點。"
+    description: "清單中距離參考位置最近的既有點。"
+  - name: "Index"
+    type: "Number"
+    description: "該點在候選分支中的零起算索引。"
+  - name: "Distance"
+    type: "Number"
+    description: "查詢點到最近點的歐氏距離，使用 Project 長度單位。"
 ---
 
 ## 使用方式
 
-將候選點清單接到 Points，將查詢點接到 Point。多個查詢點可共用同一分支的候選清單，依查詢順序輸出結果。
-
-若有多個候選點等距，取清單中較前面的項目。此節點支援 Preview 與 Bake。
+將候選點接到 Points，查詢點接到 Point。Index 可接 List Item 尋找與該點順序一致的其他資料，Distance 可用於比較距離。多個候選點等距時，取清單中較前面的項目。既有專案中的 Closest Point Distance 與 Closest Point Index 仍可求值，新建圖可直接使用這裡的 Distance 與 Index。
 
 ## 輸入限制
 
-Points 至少要有一項。接入 Plane 時以其原點比較，搜尋範圍限於清單中的位置。
+Points 至少需有一項。接入 Plane 到 Point 時以其原點比較。
 
 ## 相關 Node
 
-[Closest Point Distance](closest-point-distance.md)、[Closest Point Index](closest-point-index.md)。
+[Closest Points](closest-points.md)、[Point Distances](point-distances.md)、[List Item](../list/list-item.md)。
