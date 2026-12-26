@@ -12,9 +12,9 @@ Torquetum 的操作指南、整合功能及版本說明。
 
 [Semaphore 元件指南](src/content/documents/semaphore/components/) 說明在 Grasshopper 中訂閱與發布 ROS 2 資料的操作方式、輸入與輸出。
 
-[tor-api](src/pages/integrations/tor-api/index.astro)
+[tor-api](src/pages/integrations/tor-api/index.astro) 說明本機 HTTP 專案配對及 Asterism 幾何交換。
 
-[torquetum-ros](src/pages/integrations/torquetum-ros/index.astro)
+[torquetum-ros](src/pages/integrations/torquetum-ros/index.astro) 說明 ROS 2 Jazzy 幾何契約、標準訊息及 MoveIt 轉換。
 
 ## Blog
 

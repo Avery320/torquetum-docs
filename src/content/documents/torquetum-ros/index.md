@@ -121,7 +121,7 @@ Jazzy 的基本圖元以包圍盒中心作為局部原點。Cylinder 與 Cone �
 #### Plane & Mesh
 
 - Plane 使用 `[a, b, c, d]` 表示無限平面方程式 `ax + by + cz + d = 0`。例如法向量沿正 Z 軸且 Z 為 3 的平面，經 `toPlane` 轉換後的係數為 `[0, 0, 1, -3]`。需要保留 Plane 的原點及座標軸方向時，可使用 PoseStamped 或 TransformStamped 表達其姿態。
-- Mesh 的 `vertices` 保存頂點，MeshTriangle 的 `vertex_indices`（uint32[3]）保存零起算的三個頂點索引。`toMesh` 接收三角網格，可使用索引或依序提供每個三角面的三個頂點。編碼時檢查座標、索引及三角面面積。
+- Mesh 的 `vertices` 保存頂點，MeshTriangle 的 `vertex_indices`（uint32[3]）保存零起算的三個頂點索引。`toMesh` 接收三角網格，可使用索引或依序提供每個三角面的三個頂點。編碼與解碼共用座標、索引及三角面面積檢查。
 
 ### Visualization
 
@@ -182,8 +182,8 @@ PointField 的 `name` 為 string、`offset` 及 `count` 為 uint32，`datatype` 
 
 輸出使用 little-endian 位元組順序，`point_step` 為 12 bytes，`row_step` 為點數乘以 12，`is_dense` 為 true。
 
-- `readPointCloud2` 依 XYZ 欄位的資料型別、偏移、位元組順序與每列步距解析點雲，XYZ 欄位的 `count` 須各為 1。回傳 `frameId` 與 XYZ `Float32Array positions`，略過無效座標。
-- `readRosBytes` 將位元組陣列、二進位緩衝區或 Base64 轉為 `Uint8Array`。
+- `readPointCloud2` 依 XYZ 欄位的資料型別、偏移、位元組順序與每列步距解析點雲，XYZ 欄位的 `count` 須各為 1，非空點雲的資料長度須符合 `row_step × height`。回傳 `frameId` 與 XYZ `Float32Array positions`，略過無效座標。
+- `readRosBytes` 將位元組陣列、二進位緩衝區或 Base64 轉為 `Uint8Array`。JSON 陣列的值須為 0 至 255 的整數。
 
 ## 04 / Planning Scene
 

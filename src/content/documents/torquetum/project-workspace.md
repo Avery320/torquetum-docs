@@ -23,8 +23,8 @@ order: 1
 
 ### Workspace & Inspector
 
-同一個 Project 可開啟多個 Workspace，共用 Station Tree 的資料及物件選取。各視窗可設定自己的相機、Grid、Axes 與 Fixed Frame。透過 Inspector 檢視及編輯所選物件的屬性。
+同一個 Project 可開啟多個 Workspace，共用 Station Tree 的資料及物件選取。各視窗可設定自己的相機、Grid、Axes 與 Fixed Frame，並從 Workspace 頁籤右側的 Display Mode 選單切換 Wireframe（框線）與 Shaded（著色）。透過 Inspector 檢視及編輯所選物件的屬性。
 
 ### Project File
 
-使用 File 中的 Save 或 Save As 將專案儲存為 `.tor` 檔案，保存 Station 資料（含 Workcell 設備及事件設定）、幾何資產、Robot 與 ROS 設定、Asterism 節點圖、已完成的 Station Program 求解結果及視窗配置。Workcell 製程結果可先 Bake 為正式 CAD 幾何，再與專案一同儲存。
+使用 File 中的 Save 或 Save As 將專案儲存為 `.tor` 檔案，保存 Station 資料（含 Workcell 設備及事件設定）、幾何資產、Robot 與 ROS 設定、Asterism 節點圖與 Canvas 視角、已完成的 Station Program 求解結果及視窗配置。Workcell 製程結果可先 Bake 為正式 CAD 幾何，再與專案一同儲存。

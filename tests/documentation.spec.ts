@@ -29,7 +29,7 @@ test("lists the configured document sections and opens their pages", async ({ pa
   }
 });
 
-for (const guide of ["torquetum", "ros2", "torquetum-ros"]) {
+for (const guide of ["torquetum", "ros2", "tor-api", "torquetum-ros"]) {
   test(`${guide} follows its chapter navigation`, async ({ page }) => {
     await page.goto(pageUrl(guide));
     const navigation = page.locator(".marketing-product-nav");

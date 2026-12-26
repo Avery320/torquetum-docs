@@ -34,6 +34,16 @@ Asterism 使用節點與 Data Tree 組織幾何參數及運算，透過 Workspac
 
 幾何節點支援曲線建立與分割、曲面掃掠及控制點編輯、BRep 加工、Mesh 拓撲分析，以及平面區域布林與 Voronoi 等幾何圖樣。各元件說明包含輸入、輸出、參數及使用方式。
 
+#### Canvas 操作
+
+- 在空白處雙擊或按 Space 開啟元件搜尋。搜尋支援名稱、分類、功能說明及拼字容錯，結果附元件圖示，可用方向鍵及 Enter 或滑鼠新增。Workbench 的指令搜尋沿用相同搜尋規則。
+- 滑鼠右鍵拖曳或觸控板滑動可平移，滾輪或雙指捏合可縮放，左鍵拖曳空白處可框選。右側工具列提供 Zoom All、Zoom Selected 及 Minimap。Minimap 尺寸為 120 × 120 px，可拖曳視窗範圍或雙擊定位。節點右鍵可選 Locate Upstream／Downstream，檢視相連的上下游節點。
+- Desktop App 可從 Asterism 頁籤右側的 Open Asterism in Window 切換至獨立視窗，關閉後返回 Dock。兩種視窗共用同一個 Project 的節點圖、Undo／Redo 與預覽，切換視窗及調整 Dock 尺寸時維持 Canvas 中心與縮放倍率。
+
+#### Data Tree
+
+在資料連接埠的 Input 或 Output 上按右鍵，即可設定 Flatten、Graft 或 Simplify。Input 先合併接線資料再套用修飾，Output 在節點求值後套用。Flatten 與 Graft 互斥，Simplify 可獨立或在其後使用。再次點選已啟用的修飾即可取消。
+
 可透過 [Match Trees](../asterism/nodes/list/index.html#match-trees) 設定逐分支的項目配對方式，使用 Longest、Shortest 或 Cross Reference 組織後續幾何運算的資料。
 
 [Asterism 元件指南 →](../asterism/nodes/index.html)

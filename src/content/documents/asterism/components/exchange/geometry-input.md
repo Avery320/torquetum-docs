@@ -9,7 +9,7 @@ order: 10
 outputs:
   - name: Geometry
     type: Geometry Tree
-    description: 這次按 Read 取得的幾何，保留分支與項目。
+    description: 這次按 Read 取得的幾何，依 Output 的 Tree 修飾輸出分支與項目。
 controls:
   - name: ID
     type: Text
@@ -25,6 +25,8 @@ controls:
 以 Grasshopper 為例，先把已配對的 Project 和 Collection 接到 Nuncius 的 Send Geometry。填入 ID，例如 `fixture`，用接到 Send 的 Grasshopper Button 送出。接著在 Asterism 的 Geometry Input 填同一個 ID，按 Read。發送端可以先送達，接收節點之後再建立。
 
 按 Read 會把暫存資料交給節點，並釋放該筆待讀資料。之後可用相同 ID 接收更新。要存成 Station 物件時，再執行 Bake 或 Bake Geometry Tree。
+
+在此節點的 Geometry 輸出連接埠按右鍵可設定 Flatten、Graft、Simplify，改變接收到的 Data Tree 結構。
 
 ## 輸入限制
 

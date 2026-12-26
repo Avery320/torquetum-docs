@@ -26,6 +26,8 @@ controls:
 
 每次按 Send 都會發布當下的快照。相同 ID 的新快照會取代待讀的上一筆。接收端確認取用後，該筆待讀資料會釋放。若要讀取改動後的幾何，請再按一次 Send。
 
+在此節點的 Geometry 輸入連接埠設定 Flatten、Graft 或 Simplify 時，Send 會發布套用修飾後的 Data Tree。
+
 ## 輸入限制
 
 同一專案內啟用的 Geometry Output 須使用唯一 ID，並接入已完成求值的有效幾何。ID 可用英文字母、數字、連字號和底線。

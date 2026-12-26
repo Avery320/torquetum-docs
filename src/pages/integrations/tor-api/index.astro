@@ -1,11 +1,22 @@
 ---
 import PageLayout from "@/layouts/PageLayout.astro";
+import { Content, getHeadings } from "@/content/documents/tor-api/index.md";
 import { documentLink } from "@/lib/urls.mjs";
+
+const sections = getHeadings().filter(({ depth }) => depth === 2);
 ---
 
 <PageLayout
   title="tor-api | Torquetum"
-  description="tor-api"
+  description="Torquetum 本機 HTTP API、專案配對與 Asterism 幾何交換指南。"
   heading="tor-api"
   back={documentLink}
-/>
+  navigationLabel="本篇指南目錄"
+>
+  <Fragment slot="navigation">
+    {sections.map(({ slug, text }) => <a href={`#${slug}`}>{text}</a>)}
+  </Fragment>
+  <div class="guide-section prose prose-sm dark:prose-invert max-w-none min-w-0 wrap-anywhere md:prose-base">
+    <Content />
+  </div>
+</PageLayout>

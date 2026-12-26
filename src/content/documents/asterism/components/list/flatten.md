@@ -20,7 +20,7 @@ outputs:
 
 依數值排序的 Path 順序收集各分支項目，分支內順序不變；不解構 Geometry Group，也不將項目內的向量或矩陣陣列當作另一層 Tree 展開。
 
-結果包含正式幾何時支援 Preview 與 Bake，數字或文字不會因此變成可見幾何。 也可在任一 Output 的右鍵選單勾選 Flatten；Output 的 Flatten 與 Graft 互斥，再次點選目前項目可取消修飾。
+結果包含正式幾何時支援 Preview 與 Bake，數字或文字不會因此變成可見幾何。也可在資料 Input 或 Output 的右鍵選單勾選 Flatten。Input 合併接線資料後套用，Output 在節點運算後套用。Flatten 與 Graft 互斥，Simplify 可疊加，再次點選目前項目可取消修飾。
 
 ## 輸入限制
 

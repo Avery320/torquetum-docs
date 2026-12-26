@@ -24,6 +24,8 @@ outputs:
 
 例如 `{2;0;8}` 與 `{2;1;8}`，Front Only 為 false 時，輸出 `{0}` 與 `{1}`。為 true 時，輸出 `{0;8}` 與 `{1;8}`。各分支的項目保持原有次序，相同結果路徑會合併。
 
+資料 Input 與 Output 的右鍵選單也提供 Simplify，其行為與 Front Only 為 false 相同。可獨立啟用，也可在 Flatten 或 Graft 後套用。
+
 ## 輸入限制
 
 空 Tree 會保留空結構。連線 Front Only 時需提供單一布林值。
