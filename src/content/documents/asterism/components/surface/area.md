@@ -5,7 +5,7 @@ groupId: surface
 group: Surface
 groupOrder: 48
 category: "Analysis"
-order: 340
+order: 590
 inputs:
   - name: "Geometry"
     type: "Curve, Surface, BRep or Mesh"
@@ -17,6 +17,15 @@ outputs:
   - name: "Centroid"
     type: "Point"
     description: "按面積加權的重心位置。"
+  - name: "Moments of Inertia"
+    type: "Vector"
+    description: "三方向面積慣性矩，使用 Project 長度單位的四次方。"
+  - name: "Second Moments"
+    type: "Vector"
+    description: "三方向面積二次矩，使用 Project 長度單位的四次方。"
+  - name: "Radii of Gyration"
+    type: "Vector"
+    description: "三方向迴轉半徑，使用 Project 長度單位。"
 ---
 
 ## 使用方式
@@ -24,6 +33,8 @@ outputs:
 封閉平面曲線以所界定的平面區域計算面積。Surface 與 BRep 使用正式幾何的面積，Mesh 則依三角面計算總面積，包含開放網格。
 
 例如 mm 專案內邊長 10 mm 的平面正方形會輸出 100，對應 100 mm²。Centroid 可 Preview 與 Bake。
+
+Moments of Inertia 與 Second Moments 分別回傳三個方向的面積慣性矩及二次矩（專案長度單位的四次方）；Radii of Gyration 為三個方向的迴轉半徑。
 
 ## 輸入限制
 

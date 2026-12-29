@@ -5,7 +5,7 @@ groupId: surface
 group: Surface
 groupOrder: 48
 category: "Create"
-order: 30
+order: 100
 inputs:
   - name: "Boundary Edges"
     type: "Curve List"

@@ -5,7 +5,7 @@ groupId: surface
 group: Surface
 groupOrder: 48
 category: "Operations"
-order: 210
+order: 420
 inputs:
   - name: "Surface"
     type: "Surface"
@@ -13,7 +13,7 @@ inputs:
   - name: "UV Domain"
     type: "Domain²"
     description: "由 U 與 V 兩組區間構成的正規化 UV Domain。"
-    defaultValue: "U [0, 1]，V [0, 1]"
+    defaultValue: "{\"u\": [0, 1], \"v\": [0, 1]}"
   - name: "Keep Trim"
     type: "Boolean"
     description: "啟用時保留來源的原始裁切形狀。關閉時依底層曲面參數矩形取面。"

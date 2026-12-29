@@ -5,7 +5,7 @@ groupId: surface
 group: Surface
 groupOrder: 48
 category: "Operations"
-order: 290
+order: 530
 inputs:
   - name: "Faces or Shells"
     type: "Surface or BRep List"
