@@ -5,7 +5,7 @@ groupId: brep
 group: BRep
 groupOrder: 49
 category: "Create"
-order: 90
+order: 140
 inputs:
   - name: "Geometry"
     type: "Mesh, Surface or BRep"

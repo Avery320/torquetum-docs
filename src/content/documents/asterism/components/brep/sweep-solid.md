@@ -5,7 +5,7 @@ groupId: brep
 group: BRep
 groupOrder: 49
 category: "Create"
-order: 80
+order: 130
 inputs:
   - name: "Rail"
     type: "Curve"

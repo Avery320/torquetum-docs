@@ -5,7 +5,7 @@ groupId: brep
 group: BRep
 groupOrder: 49
 category: "Get"
-order: 130
+order: 190
 inputs:
   - name: "Surface or BRep"
     type: "Surface or BRep"
