@@ -5,7 +5,7 @@ groupId: transform
 group: Transform
 groupOrder: 55
 category: "Array"
-order: 80
+order: 160
 inputs:
   - name: "Geometry"
     type: "Geometry"
