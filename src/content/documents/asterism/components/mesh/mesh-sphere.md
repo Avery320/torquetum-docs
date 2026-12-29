@@ -5,7 +5,7 @@ groupId: mesh
 group: Mesh
 groupOrder: 47
 category: "Create"
-order: 50
+order: 70
 inputs:
   - name: "Plane"
     type: "Plane"
@@ -18,6 +18,12 @@ inputs:
     type: "Number"
     description: "球面三角形的細分等級，數值越大面數越多。"
     defaultValue: "2"
+  - name: "Longitude Count"
+    type: "Number"
+    description: "Longitude Count 的數值，至少 3。"
+  - name: "Latitude Count"
+    type: "Number"
+    description: "Latitude Count 的數值，至少 2。"
 outputs:
   - name: "Mesh"
     type: "Mesh"
@@ -26,11 +32,11 @@ outputs:
 
 ## 使用方式
 
-設定 Radius 與 Detail 後預覽球面。先使用較低 Detail 檢查尺寸，再依後續分析或顯示需要提高細分等級。
+設定 Plane 與 Radius，可用 Detail 建立 Icosphere。若提供 Longitude Count 或 Latitude Count，改用經緯線分段的球形網格；兩種方式適合不同的網格拓撲需求。
 
 ## 輸入限制
 
-Radius 必須大於 0，Detail 必須為 0 至 6 的整數。
+Radius 必須為正數。Detail 為 0 至 6 的整數，經度分段至少 3、緯度至少 2。
 
 ## 相關 Node
 

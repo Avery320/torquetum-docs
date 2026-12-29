@@ -5,7 +5,7 @@ groupId: mesh
 group: Mesh
 groupOrder: 47
 category: "Create"
-order: 40
+order: 60
 inputs:
   - name: "Plane"
     type: "Plane"
@@ -22,6 +22,15 @@ inputs:
     type: "Number"
     description: "沿平面法向的尺寸。"
     defaultValue: "1"
+  - name: "X Count"
+    type: "Number"
+    description: "選填的 X 方向分段數，正整數。"
+  - name: "Y Count"
+    type: "Number"
+    description: "選填的 Y 方向分段數，正整數。"
+  - name: "Z Count"
+    type: "Number"
+    description: "選填的 Z 方向分段數，正整數。"
 outputs:
   - name: "Mesh"
     type: "Mesh"
@@ -31,6 +40,8 @@ outputs:
 ## 使用方式
 
 將 Plane 與三個尺寸接入，即可直接產生 Mesh。若後續需要檢查共用頂點、邊及面，將結果接入 Mesh Topology。
+
+X/Y/Z Count 可分別指定沿三軸的分段數。未提供任何 Count 時使用 BRep Box 的離散網格；啟用分段時未設定的軸採 1。
 
 ## 輸入限制
 

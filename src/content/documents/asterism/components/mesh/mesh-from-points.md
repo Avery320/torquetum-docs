@@ -5,7 +5,7 @@ groupId: mesh
 group: Mesh
 groupOrder: 47
 category: "Create"
-order: 30
+order: 50
 inputs:
   - name: "Points"
     type: "Point List"

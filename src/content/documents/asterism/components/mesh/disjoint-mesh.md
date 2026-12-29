@@ -5,7 +5,7 @@ groupId: mesh
 group: Mesh
 groupOrder: 47
 category: "Operations"
-order: 200
+order: 330
 inputs:
   - name: "Mesh"
     type: "Mesh"

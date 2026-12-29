@@ -1,6 +1,6 @@
 ---
 title: "Construct Triangle Mesh"
-description: "使用頂點與三角形索引清單建立正式 Triangle Mesh，不進行自動補面或拓撲修復。"
+description: "由頂點、三角或四邊面索引及選填的頂點色彩建立 Mesh。"
 groupId: mesh
 group: Mesh
 groupOrder: 47
@@ -10,9 +10,12 @@ inputs:
   - name: "Vertices"
     type: "Point List"
     description: "依索引順序排列的非空頂點清單。"
-  - name: "Triangle Indices"
+  - name: "Faces"
     type: "Value List"
-    description: "非空三角形清單；每項為包含三個頂點索引的陣列，例如 [0, 1, 2]。"
+    description: "各邏輯面包含三個或四個依序排列的頂點索引；可接 Mesh Triangle 或 Mesh Quad。"
+  - name: "Vertex Colors"
+    type: "Color List"
+    description: "選填的頂點色彩清單，依頂點次序循環套用。"
 outputs:
   - name: "Mesh"
     type: "Mesh"
@@ -21,16 +24,12 @@ outputs:
 
 ## 使用方式
 
-Vertices 的第一個點索引為 0。Triangle Indices 每筆指定一個三角形，三個索引的順序決定面朝向。每個 Data Tree 分支分開組裝。
-
-例如將 Mesh Plane 接到 Deconstruct Triangle Mesh，再把 Vertices 與 Triangle Indices 分別接入此節點，即可用相同頂點與三角形重建網格。結果支援 Preview 與 Bake。
+Vertices 的第一個點索引為 0。使用 Mesh Triangle 或 Mesh Quad 建立 Faces，也可接入每面三個或四個索引的資料。面內的索引順序決定繞序。邏輯四邊面在渲染時由兩個三角面表示。可另接 Vertex Colors，依頂點次序套用色彩清單。
 
 ## 輸入限制
 
-兩個清單都不可為空。每個索引必須是非負整數且小於頂點數，每筆必須剛好有三個索引；不接受四邊面。Panel 中的文字不會自動解析為索引陣列。
-
-此節點不移除重複點、不焊接、不檢查或修補封閉流形，也不建立 UV 與頂點法線。幾何通過組裝不代表能接續實體 Boolean。
+頂點及面須有效，索引為非負整數且小於頂點數。若只接三個點而未指定 Faces，預設建立一個三角面。組裝結果不保證封閉、流形或具有有效法向量。
 
 ## 相關 Node
 
-[Deconstruct Triangle Mesh](deconstruct-triangle-mesh.md)、[Mesh Plane](mesh-plane.md)、[Face Normals](face-normals.md)。
+[Mesh Triangle](triangle.md)、[Mesh Quad](quad.md)、[Deconstruct Triangle Mesh](deconstruct-triangle-mesh.md)。

@@ -1,11 +1,11 @@
 ---
 title: "Mesh Closest Point"
-description: "尋找三角網格上距離指定點最近的位置及其三角面座標。"
+description: "查詢 Mesh 最近點、邏輯面索引、面內三角索引與重心權重。"
 groupId: mesh
 group: Mesh
 groupOrder: 47
 category: "Get"
-order: 160
+order: 270
 inputs:
   - name: "Mesh"
     type: "Mesh"
@@ -19,7 +19,10 @@ outputs:
     description: "網格上的最近點。"
   - name: "Face Index"
     type: "Number"
-    description: "最近點所在三角面的原始索引，從 0 開始。"
+    description: "邏輯三角或四邊面的索引。"
+  - name: "Triangle Within Face"
+    type: "Number"
+    description: "在命中邏輯面內的三角面索引（0 或 1）。"
   - name: "Barycentric Weights"
     type: "Vector"
     description: "最近點在該三角面三個頂點之間的重心權重。"
@@ -30,11 +33,11 @@ outputs:
 
 ## 使用方式
 
-輸入查詢點後，可將 Face Index 與 Barycentric Weights 接入 Evaluate Mesh 在同一三角面重建該點及法向。最近位置可落在面內、邊上或頂點上。
+接入查詢點後，將 Face Index、Triangle Within Face 與 Barycentric Weights 一起接至 Evaluate Mesh，即可重建最近位置及法線。對四邊面而言，Triangle Within Face 會指明命中的兩個離散三角面之一。
 
 ## 輸入限制
 
-Mesh 需包含可供查詢的三角面。
+Mesh 需含有效可查詢的面。
 
 ## 相關 Node
 

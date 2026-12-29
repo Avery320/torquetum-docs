@@ -5,7 +5,7 @@ groupId: mesh
 group: Mesh
 groupOrder: 47
 category: "Create"
-order: 20
+order: 40
 inputs:
   - name: "Plane"
     type: "Plane"
