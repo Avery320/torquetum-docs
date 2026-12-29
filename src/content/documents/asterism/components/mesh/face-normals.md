@@ -1,6 +1,6 @@
 ---
 title: "Face Normals"
-description: "逐一計算 Mesh 三角面的中心點與單位法向量，略過退化三角面。"
+description: "計算 Mesh 各邏輯面的面積加權中心點與單位法向量，支援三角面及四邊面。"
 groupId: mesh
 group: Mesh
 groupOrder: 47
@@ -9,25 +9,25 @@ order: 200
 inputs:
   - name: "Mesh"
     type: "Mesh"
-    description: "要操作的正式 Triangle Mesh。"
+    description: "要操作的正式 Mesh，可包含邏輯四邊面。"
 outputs:
   - name: "Centers"
     type: "Point List"
-    description: "有效三角形三個頂點的算術平均位置。"
+    description: "各有效邏輯面依面積加權的中心點。"
   - name: "Normals"
     type: "Vector List"
-    description: "各有效三角面的單位法線，與 Centers 一一對應。"
+    description: "各有效邏輯面的單位法向量，與 Centers 一一對應。"
 ---
 
 ## 使用方式
 
-接入 Triangle Mesh，依三角形順序取得 Centers 與 Normals。法線方向由頂點繞序決定。每個三角形各有一個中心點，不會將同一網格格子的兩個三角面合併。
+接入 Mesh，依邏輯面順序取得 Centers 與 Normals。四邊面由其底層三角面的面積加權計算中心及法向。法向依面繞序及個別面法向反轉設定決定。
 
-Centers 支援 Preview 與 Bake；Normals 是向量資料。這些是重新計算的面法線，不是網格保存的頂點法線。
+Centers 支援 Preview 與 Bake，Normals 可用於後續向量運算。面法向由面幾何計算。
 
 ## 輸入限制
 
-不要求封閉實體，但面積退化或小於核心判斷門檻的三角形會被略過。兩個輸出長度保持一致，但可能少於原始三角形數；沒有輸出原始 Face Index 對照。
+開放 Mesh 亦可量測。零面積的邏輯面會被略過，因此兩組輸出長度相同，但可能少於原始邏輯面數。
 
 ## 相關 Node
 

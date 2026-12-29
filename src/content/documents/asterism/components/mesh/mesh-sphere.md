@@ -1,6 +1,6 @@
 ---
 title: "Mesh Sphere"
-description: "建立可調整細分程度的三角球面網格。"
+description: "建立可調整細分方式的球面網格。"
 groupId: mesh
 group: Mesh
 groupOrder: 47
@@ -20,14 +20,14 @@ inputs:
     defaultValue: "2"
   - name: "Longitude Count"
     type: "Number"
-    description: "Longitude Count 的數值，至少 3。"
+    description: "經度方向的分段數，至少 3。"
   - name: "Latitude Count"
     type: "Number"
-    description: "Latitude Count 的數值，至少 2。"
+    description: "緯度方向的分段數，至少 2。"
 outputs:
   - name: "Mesh"
     type: "Mesh"
-    description: "封閉的三角球面網格。"
+    description: "封閉球面網格，經緯分段方式支援邏輯四邊面。"
 ---
 
 ## 使用方式

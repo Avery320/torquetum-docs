@@ -9,7 +9,7 @@ order: 270
 inputs:
   - name: "Mesh"
     type: "Mesh"
-    description: "目標三角網格。"
+    description: "目標 Mesh，可包含邏輯四邊面。"
   - name: "Point"
     type: "Point"
     description: "查詢點，省略時使用世界原點。"

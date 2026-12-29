@@ -9,14 +9,14 @@ order: 220
 inputs:
   - name: "Mesh"
     type: "Mesh"
-    description: "有效、封閉且定向一致的 Triangle Mesh 實體。"
+    description: "欲切割的有效開放或封閉 Mesh。"
   - name: "Plane"
     type: "Plane"
     description: "切割平面，必須明確接入，沒有預設 World XY。"
 outputs:
   - name: "Meshes"
     type: "Mesh List"
-    description: "平面兩側的核心分割結果，不額外分解連通元件或過濾空 Mesh。"
+    description: "切割平面兩側的有效網格結果。"
   - name: "Positive Side"
     type: "Mesh List"
     description: "Positive Side 的網格清單。"

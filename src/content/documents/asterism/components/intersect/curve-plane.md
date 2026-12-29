@@ -59,4 +59,4 @@ Tolerance 不小於 0。若沒有相交事件，會輸出空清單。
 
 ## 相關 Node
 
-[Line | Plane](line-plane.md)、[Curve | Surface or BRep](curve-surface-or-brep.md)、[Shatter](../curve/shatter.md)。
+[Line | Plane](line-plane.md)、[Curve | Surface, BRep or Mesh](curve-surface-or-brep.md)、[Shatter](../curve/shatter.md)。

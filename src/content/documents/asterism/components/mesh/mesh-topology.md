@@ -1,6 +1,6 @@
 ---
 title: "Mesh Topology"
-description: "分析三角網格的拓撲、鄰接關係、連通性與封閉狀態。"
+description: "分析 Mesh 的邏輯面、拓撲邊、鄰接關係與連通、封閉狀態。"
 groupId: mesh
 group: Mesh
 groupOrder: 47
@@ -9,7 +9,7 @@ order: 250
 inputs:
   - name: "Mesh"
     type: "Mesh"
-    description: "待分析的三角網格。"
+    description: "待分析的 Mesh，可包含三角面與邏輯四邊面。"
 outputs:
   - name: "Topology Vertices"
     type: "Point List"
@@ -40,7 +40,7 @@ outputs:
     description: "以共用邊相連的面索引集合，每個連通區域一個分支。"
   - name: "Invalid Faces"
     type: "Number List"
-    description: "重複或退化三角面的面索引。"
+    description: "重複、退化或無效的邏輯面索引。"
   - name: "Non-manifold Vertices"
     type: "Number List"
     description: "鄰接面無法形成有效單一扇區的拓撲頂點索引。"

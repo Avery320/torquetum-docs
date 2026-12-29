@@ -9,7 +9,7 @@ order: 280
 inputs:
   - name: "Mesh"
     type: "Mesh"
-    description: "待取樣的三角網格。"
+    description: "待取樣的 Mesh，可包含邏輯四邊面。"
   - name: "Face Index"
     type: "Number"
     description: "邏輯三角或四邊面的索引。"

@@ -9,7 +9,7 @@ order: 340
 inputs:
   - name: "Mesh"
     type: "Mesh"
-    description: "待編輯的三角網格。"
+    description: "待編輯的 Mesh。"
   - name: "Operation"
     type: "Text"
     description: "選擇需要執行的網格編輯。"

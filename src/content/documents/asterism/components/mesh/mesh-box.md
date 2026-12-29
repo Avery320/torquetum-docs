@@ -1,6 +1,6 @@
 ---
 title: "Mesh Box"
-description: "在指定平面建立長方體三角網格。"
+description: "在指定平面建立長方體網格，可控制三軸分段數。"
 groupId: mesh
 group: Mesh
 groupOrder: 47
@@ -34,14 +34,14 @@ inputs:
 outputs:
   - name: "Mesh"
     type: "Mesh"
-    description: "封閉的三角網格長方體。"
+    description: "封閉的長方體 Mesh，指定分段數時具有邏輯四邊面。"
 ---
 
 ## 使用方式
 
 將 Plane 與三個尺寸接入，即可直接產生 Mesh。若後續需要檢查共用頂點、邊及面，將結果接入 Mesh Topology。
 
-X/Y/Z Count 可分別指定沿三軸的分段數。未提供任何 Count 時使用 BRep Box 的離散網格；啟用分段時未設定的軸採 1。
+X/Y/Z Count 可分別指定沿三軸的分段數。未提供任何 Count 時使用 BRep Box 的離散網格；啟用分段時未設定的軸採 1，並以邏輯四邊面建立規則表面網格。
 
 ## 輸入限制
 

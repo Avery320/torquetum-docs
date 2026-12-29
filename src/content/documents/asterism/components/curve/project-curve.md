@@ -33,4 +33,4 @@ Direction 需非零。曲線與目標沿指定方向無有效投影時，可能�
 
 ## 相關 Node
 
-[Pull Curve](pull-curve.md)、[Curve | Surface or BRep](../intersect/curve-surface-or-brep.md)、[Split Surface](../surface/split-surface.md)。
+[Pull Curve](pull-curve.md)、[Curve | Surface, BRep or Mesh](../intersect/curve-surface-or-brep.md)、[Split Surface](../surface/split-surface.md)。

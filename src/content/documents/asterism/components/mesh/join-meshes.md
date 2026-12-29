@@ -1,6 +1,6 @@
 ---
 title: "Join Meshes"
-description: "將多個三角網格的頂點與三角面集合併為單一 Mesh。"
+description: "將多個 Mesh 合併為單一 Mesh，保留各來源的邏輯面及可用屬性。"
 groupId: mesh
 group: Mesh
 groupOrder: 47
@@ -22,7 +22,7 @@ outputs:
 
 ## 輸入限制
 
-清單至少包含一個 Mesh。Join Meshes 會保留組件的三角面，重疊區域及重合頂點仍需依需求進行後續處理。
+清單至少包含一個 Mesh。Join Meshes 保留組件的面及可用頂點色彩，重疊區域與重合頂點可依需要另行處理。
 
 ## 相關 Node
 

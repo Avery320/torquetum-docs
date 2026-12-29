@@ -20,7 +20,7 @@ outputs:
     description: "符合任一遮罩的完整分支。"
   - name: "Rest"
     type: "Data Tree"
-    description: "未符合所有遮罩條件的其餘分支。"
+    description: "未符合任何遮罩的其餘分支。"
 ---
 
 ## 使用方式
