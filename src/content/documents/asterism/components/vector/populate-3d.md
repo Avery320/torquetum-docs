@@ -5,7 +5,7 @@ groupId: vector
 group: Vector
 groupOrder: 50
 category: "Grid"
-order: 230
+order: 340
 inputs:
   - name: "Region"
     type: "BRep"

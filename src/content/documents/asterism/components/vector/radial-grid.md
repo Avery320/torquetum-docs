@@ -5,7 +5,7 @@ groupId: vector
 group: Vector
 groupOrder: 50
 category: "Grid"
-order: 210
+order: 310
 inputs:
   - name: "Plane"
     type: "Plane"
@@ -29,6 +29,9 @@ outputs:
   - name: "Spokes"
     type: "Curve List"
     description: "從平面原點延伸到最外圈的放射線清單。"
+  - name: "Cells"
+    type: "Curve Tree"
+    description: "Cells 的曲線，保留 Data Tree 分支。"
   - name: "Points"
     type: "Point Tree"
     description: "從內至外的圓環分支，每個分支含各放射線的交點。"
@@ -37,6 +40,8 @@ outputs:
 ## 使用方式
 
 Ring Spacing = 1、Rings = 3、Spokes = 8 時會輸出 3 個同心圓、8 條放射線與 24 個格點。Points 不含中心，若後續需要中心點可另外使用平面的原點。
+
+Cells 以各環帶的分支輸出由半徑和輻射線形成的封閉區域，Points 為對應的格點。
 
 ## 輸入限制
 

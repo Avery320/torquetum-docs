@@ -5,14 +5,14 @@ groupId: vector
 group: Vector
 groupOrder: 50
 category: "Grid"
-order: 250
+order: 430
 inputs:
   - name: "Seeds"
     type: "Point List"
     description: "用於區域分割的三維種子點清單。"
-  - name: "Solid"
+  - name: "Bounding Solid"
     type: "BRep"
-    description: "限制分區的封閉 BRep 實體。"
+    description: "界定運算範圍的封閉實體。"
   - name: "Weights"
     type: "Number List"
     description: "選用的面積權重清單，與種子一一對應。"
@@ -24,6 +24,9 @@ outputs:
   - name: "Centroids"
     type: "Point Tree"
     description: "各種子分區的體積重心，無有效分區時不產生重心。"
+  - name: "Touches Boundary"
+    type: "Boolean Tree"
+    description: "各分片與裁切實體邊界接觸的布林結果。"
   - name: "Volumes"
     type: "Number Tree"
     description: "各分區的體積，依專案長度單位的立方輸出。"
@@ -34,11 +37,11 @@ outputs:
 
 ## 使用方式
 
-將有效 BRep 與 Populate 3D 產生的點一同接入，可取得實體內各種子形成的分區。以 Weights 設定加權分區。所有輸出的分支均與原始種子對應，可依體積、重心及狀態進行篩選。
+將 Seeds 接入，亦可指定封閉 Bounding Solid 作為裁切實體；未接入時由點分布建立帶留量的包圍盒。Weights 控制加權分區，Touches Boundary 表示各分片是否接觸外部裁切邊界。
 
 ## 輸入限制
 
-Solid 必須為有效封閉 BRep。Weights 須為空清單或數量等於 Seeds。區域外的種子會被捨棄，重合種子會合併，可能有空分區。
+Bounding Solid 若有提供須為有效封閉 BRep。Weights 為空或與 Seeds 數目一致。無效、重合或區域外種子可能有空分區。
 
 ## 相關 Node
 

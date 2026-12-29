@@ -5,7 +5,7 @@ groupId: vector
 group: Vector
 groupOrder: 50
 category: "Grid"
-order: 280
+order: 480
 inputs:
   - name: "Region"
     type: "Planar Region or BRep"
