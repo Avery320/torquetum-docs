@@ -1,33 +1,43 @@
 ---
 title: "Split Mesh By Plane"
-description: "以自訂 Plane 將封閉 Mesh 分為兩側的實體網格結果。"
+description: "以平面分割開放或封閉 Mesh，輸出雙側結果及截面來源。"
 groupId: intersect
 group: Intersect
 groupOrder: 52
 category: "Shape"
-order: 180
+order: 220
 inputs:
   - name: "Mesh"
     type: "Mesh"
-    description: "有效、封閉且定向一致的 Triangle Mesh 實體。"
+    description: "欲切割的有效開放或封閉 Mesh。"
   - name: "Plane"
     type: "Plane"
     description: "切割平面，必須明確接入，沒有預設 World XY。"
 outputs:
   - name: "Meshes"
     type: "Mesh List"
-    description: "平面兩側的核心分割結果，不額外分解連通元件或過濾空 Mesh。"
+    description: "切割平面兩側的有效網格結果。"
+  - name: "Positive Side"
+    type: "Mesh List"
+    description: "Positive Side 的網格清單。"
+  - name: "Negative Side"
+    type: "Mesh List"
+    description: "Negative Side 的網格清單。"
+  - name: "Section Curves"
+    type: "Curve List"
+    description: "Section Curves 的曲線清單。"
+  - name: "Section Source Faces"
+    type: "Number Tree"
+    description: "各截面曲線對應的來源 Mesh 面索引分支。"
 ---
 
 ## 使用方式
 
-Plane 原點決定切割位置，Normal 決定側向；可以使用 XY／XZ／YZ Plane 或 Construct Plane。專案將 Plane 轉成原生法線與偏移，不另寫切割演算法。
-
-輸出是 Mesh，而非切片輪廓；可 Preview 與 Bake。未相交時某側可能為空，不保證清單每項都有可見幾何。
+Plane 的原點與法向決定切割位置和正負側。Meshes 回傳所有結果；Positive Side 與 Negative Side 可分別接續編輯，Section Curves 及 Section Source Faces 對應切割交界與原始面索引。
 
 ## 輸入限制
 
-需要有效封閉、定向一致的 2-manifold Triangle Mesh。切割位置須接入 Plane 或 Point，後者會以該點為原點並採世界 XY 軸。輸出為重新建立的三角網格。
+Mesh 需具有可切割的有效面。若切面沒有交會，某側或截面結果可為空；封閉網格的截面處理仍須具有有效邊界。
 
 ## 相關 Node
 

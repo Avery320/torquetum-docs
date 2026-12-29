@@ -1,19 +1,23 @@
 ---
 title: "List Item"
-description: "依零起算 Index 取得同一分支清單中的單一項目。"
+description: "以零起算索引取得清單中的單一項目，支援循環索引。"
 groupId: list
 group: List
 groupOrder: 80
 category: "Get"
-order: 160
+order: 300
 inputs:
   - name: "List"
     type: "Value List"
     description: "待處理的清單；每個 Data Tree 分支獨立操作。"
   - name: "Index"
     type: "Number"
-    description: "非負整數索引，必須小於清單長度。"
+    description: "欲取得項目的零起算整數索引。"
     defaultValue: "0"
+  - name: "Wrap"
+    type: "Boolean"
+    description: "依清單長度循環索引。"
+    defaultValue: "false"
 outputs:
   - name: "Item"
     type: "Value"
@@ -22,13 +26,11 @@ outputs:
 
 ## 使用方式
 
-Index 0 取第一項。多個 Index 可共用候選 List，依索引輸入順序輸出；每個 Data Tree 分支分開取值。
-
-結果包含正式幾何時支援 Preview 與 Bake，數字或文字不會因此變成可見幾何。
+Index=0 取得第一項。啟用 Wrap 後，可用 Index=-1 取得最後一項，或用超過清單長度的索引循環取值。各 Data Tree 分支獨立操作。
 
 ## 輸入限制
 
-不支援負索引、循環 Wrap 或超界夾限；空清單或超界會回報錯誤。若取出 null／undefined，項目輸出規則會略過該值，不產生佔位資料。
+Index 須為整數。未啟用 Wrap 時，超出範圍會回報錯誤；空清單沒有對應項目。
 
 ## 相關 Node
 

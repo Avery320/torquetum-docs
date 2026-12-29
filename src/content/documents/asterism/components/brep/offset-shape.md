@@ -5,7 +5,7 @@ groupId: brep
 group: BRep
 groupOrder: 49
 category: "Operations"
-order: 200
+order: 340
 inputs:
   - name: "Surface or BRep"
     type: "Surface or BRep"
@@ -22,7 +22,7 @@ inputs:
     type: "Text"
     description: "偏移面的接合方式。"
     defaultValue: "Arc"
-    options: "Arc、Intersection"
+    options: "Arc / Intersection。接線值依序為 arc / intersection。"
   - name: "Remove Internal Edges"
     type: "Boolean"
     description: "是否移除內部邊。"

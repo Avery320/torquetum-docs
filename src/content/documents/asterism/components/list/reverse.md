@@ -5,7 +5,7 @@ groupId: list
 group: List
 groupOrder: 80
 category: "Edit"
-order: 200
+order: 390
 inputs:
   - name: "List"
     type: "Value List"

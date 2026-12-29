@@ -27,4 +27,4 @@ order: 1
 
 ### Project File
 
-使用 File 中的 Save 或 Save As 將專案儲存為 `.tor` 檔案，保存 Station 資料（含 Workcell 設備及事件設定）、幾何資產、Robot 與 ROS 設定、Asterism 節點圖與 Canvas 視角、已完成的 Station Program 求解結果及視窗配置。Workcell 製程結果可先 Bake 為正式 CAD 幾何，再與專案一同儲存。
+使用 File 中的 Save 或 Save As 將專案儲存為 `.tor` 檔案，保存 Station 資料（含 Workcell 設備及事件設定）、幾何資產、Robot 與 ROS 設定、Asterism 節點圖（含 Cluster 定義）與 Canvas 視角、已完成的 Station Program 求解結果及視窗配置。Workcell 製程結果可先 Bake 為正式 CAD 幾何，再與專案一同儲存。

@@ -5,11 +5,15 @@ groupId: curve
 group: Curve
 groupOrder: 46
 category: "Operations"
-order: 430
+order: 690
 inputs:
   - name: "Curves"
     type: "Curve List"
     description: "待接合的 Curve List。"
+  - name: "Preserve Direction"
+    type: "Boolean"
+    description: "Preserve Direction 的布林值。"
+    defaultValue: "false"
 outputs:
   - name: "Curves"
     type: "Curve List"
@@ -19,6 +23,8 @@ outputs:
 ## 使用方式
 
 將共用端點的多條線段或圓弧接入 Curves，核心可視需要反轉個別曲線方向，接成一條連續曲線。若輸入有兩組彼此分離的曲線，會分別輸出各組結果。
+
+Preserve Direction 設為 true 時僅接合方向相容的曲線，保留輸入曲線原本方向。
 
 ## 輸入限制
 

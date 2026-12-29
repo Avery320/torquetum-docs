@@ -5,7 +5,7 @@ groupId: curve
 group: Curve
 groupOrder: 46
 category: "Operations"
-order: 570
+order: 900
 inputs:
   - name: "Curve"
     type: "Curve"
@@ -18,6 +18,11 @@ inputs:
     type: "Number"
     description: "由終點向外延伸的長度，使用專案長度單位。"
     defaultValue: "1"
+  - name: "Extension"
+    type: "Select"
+    description: "延伸的曲線形式，Smooth 沿平滑方向、Line 使用直線、Arc 使用圓弧。"
+    defaultValue: "smooth"
+    options: "Smooth / Line / Arc。接線值依序為 smooth / line / arc。"
 outputs:
   - name: "Curve"
     type: "Curve"
@@ -26,11 +31,11 @@ outputs:
 
 ## 使用方式
 
-將 Curve 接入後，分別指定 Start Extension 和 End Extension。若只要延伸其中一端，另一端長度設為 0。可搭配 End Points 檢視新端點。
+將 Curve 接入，依 Start Extension 和 End Extension 指定端點延伸長度。Extension 選擇 Smooth、Line 或 Arc 延伸方式。只延伸一端時，另一端設為 0。
 
 ## 輸入限制
 
-兩端長度皆須非負，且至少一端大於 0。來源須為可在指定端點延伸的開放曲線。
+長度非負，來源須為可延伸的曲線。延伸方式須與端點幾何相容。
 
 ## 相關 Node
 

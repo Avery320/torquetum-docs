@@ -1,15 +1,18 @@
 ---
 title: "Mesh BRep"
-description: "將正式 Surface 或 BRep 已保存的網格化資料轉為獨立 Triangle Mesh。"
+description: "將精確曲面或 BRep 轉成 Mesh，可指定原生離散設定。"
 groupId: mesh
 group: Mesh
 groupOrder: 47
 category: "Convert"
-order: 70
+order: 100
 inputs:
   - name: "Geometry"
     type: "Surface or BRep"
     description: "要取得保存網格的正式 Surface 或 BRep。"
+  - name: "Mesh Settings"
+    type: "Mesh Settings"
+    description: "選填，從 Mesh Settings 取得的重新離散設定。"
 outputs:
   - name: "Mesh"
     type: "Mesh"
@@ -18,16 +21,12 @@ outputs:
 
 ## 使用方式
 
-將 Center Box 等 BRep 建構結果，或 Plane Surface 等 Surface 接入 Geometry。輸出可 Preview、Bake，並接續網格操作。
-
-目前此轉換沿用來源已有的三角網格，沒有重新網格化或額外的精度、密度控制。後續網格運算使用的是這份離散近似資料。
+將 Surface 或 BRep 接至 Geometry。Mesh Settings 未提供時沿用來源的離散表示；接入 Mesh Settings 時按指定精度及網格參數重新離散。後續拓撲、分析及 Mesh Boolean 都針對輸出的離散網格。
 
 ## 輸入限制
 
-只接受 Surface 或 BRep，不接受已是 Mesh 的資料或 Geometry Group。來源是開放 Surface 時，輸出通常仍是開放網格；轉成 Mesh 不代表已符合封閉流形要求。
-
-此轉換不保留可編輯的曲面或 BRep 拓撲。需要精確幾何分析時，應繼續使用來源 Surface／BRep。
+只接受 Surface 或 BRep。開放曲面轉換後仍可能為開放網格，實體運算前應檢查網格閉合及流形狀態。
 
 ## 相關 Node
 
-[Mesh 參數](../parameter/mesh.md)、[Mesh Project](mesh-project.md)、[Deconstruct Triangle Mesh](deconstruct-triangle-mesh.md)。
+[Mesh Settings](settings.md)、[Mesh Surface](surface.md)、[Mesh Topology](mesh-topology.md)。

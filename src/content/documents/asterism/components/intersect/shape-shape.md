@@ -5,7 +5,7 @@ groupId: intersect
 group: Intersect
 groupOrder: 52
 category: "Mathematical"
-order: 140
+order: 160
 inputs:
   - name: "Shape A"
     type: "Surface or BRep"
@@ -36,4 +36,4 @@ Tolerance 不小於 0。幾何須具有可重建的原生形狀，沒有交集�
 
 ## 相關 Node
 
-[Curve | Surface or BRep](curve-surface-or-brep.md)、[Split Surface](../surface/split-surface.md)、[Solid Intersection](../brep/solid-intersection.md)。
+[Curve | Surface, BRep or Mesh](curve-surface-or-brep.md)、[Split Surface](../surface/split-surface.md)、[Solid Intersection](../brep/solid-intersection.md)。

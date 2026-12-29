@@ -5,7 +5,7 @@ groupId: curve
 group: Curve
 groupOrder: 46
 category: "Operations"
-order: 460
+order: 720
 inputs:
   - name: "Curve"
     type: "Curve"
@@ -33,4 +33,4 @@ Curve 作為區域時需能建立有效封閉平面面域。BRep 裁切使用可
 
 ## 相關 Node
 
-[Curve | Surface or BRep](../intersect/curve-surface-or-brep.md)、[Shatter](shatter.md)、[Region Intersection](../intersect/region-intersection.md)。
+[Curve | Surface, BRep or Mesh](../intersect/curve-surface-or-brep.md)、[Shatter](shatter.md)、[Region Intersection](../intersect/region-intersection.md)。

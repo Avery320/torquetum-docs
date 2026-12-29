@@ -11,11 +11,11 @@ inputs:
     type: "Data Tree"
     description: "待清理的 Data Tree。"
   - name: "Clean Invalid"
-    type: "Boolean"
+    type: "Boolean Tree"
     description: "開啟時移除 NaN 和正負無限值。接線時提供一個布林值套用至整棵樹。"
     defaultValue: "true"
   - name: "Clean Empty"
-    type: "Boolean"
+    type: "Boolean Tree"
     description: "開啟時移除清理後沒有項目的分支。接線時提供一個布林值套用至整棵樹。"
     defaultValue: "false"
 outputs:

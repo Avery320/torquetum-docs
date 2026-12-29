@@ -5,7 +5,7 @@ groupId: parameter
 group: Parameter
 groupOrder: 30
 category: Workspace Reference
-order: 210
+order: 440
 outputs:
   - name: BRep
     type: "BRep Tree"

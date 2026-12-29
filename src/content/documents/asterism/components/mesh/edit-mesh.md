@@ -5,11 +5,11 @@ groupId: mesh
 group: Mesh
 groupOrder: 47
 category: "Operations"
-order: 210
+order: 340
 inputs:
   - name: "Mesh"
     type: "Mesh"
-    description: "待編輯的三角網格。"
+    description: "待編輯的 Mesh。"
   - name: "Operation"
     type: "Text"
     description: "選擇需要執行的網格編輯。"
@@ -19,30 +19,44 @@ inputs:
     type: "Number"
     description: "法向平滑的折角閾值，單位為度。"
     defaultValue: "30"
-  - name: "Weld Tolerance"
+  - name: "Tolerance"
     type: "Number"
-    description: "比較頂點位置的焊接容差，使用專案長度單位。"
+    description: "幾何容差，使用 Project 長度單位，至少 0。"
     defaultValue: "1e-07"
+  - name: "Flip Vertex Normals"
+    type: "Boolean"
+    description: "Flip 模式下是否反轉頂點法向量。"
+    defaultValue: "true"
+  - name: "Flip Face Normals"
+    type: "Boolean"
+    description: "Flip 模式下是否獨立反轉幾何面法向。"
+    defaultValue: "true"
+  - name: "Reverse Face Orientation"
+    type: "Boolean"
+    description: "Flip 模式下是否反轉面索引繞序。"
+    defaultValue: "true"
 outputs:
   - name: "Mesh"
     type: "Mesh"
     description: "完成指定網格編輯的 Mesh。"
+  - name: "Flipped Faces"
+    type: "Number"
+    description: "反轉處理的面數。"
 ---
 
 ## 使用方式
 
-- **Vertex Normals** 依 Crease Angle 重建頂點法向與折線效果。
-- **Weld** 合併容差內重合的相容頂點，保留必要的法向與 UV 接縫。
-- **Unweld** 讓三角面各自擁有頂點與面法向。
-- **Unify Normals** 統一相鄰面的繞序。
-- **Flip** 反轉三角面繞序與法向。
-- **Repair** 移除重複及退化三角面並整理繞序。
+- **Vertex Normals** 依 Crease Angle 重建頂點法向。
+- **Weld / Unweld** 依容差合併相容頂點或拆開各面頂點。
+- **Unify Normals** 統一相鄰面的方向。
+- **Flip** 可分別選擇反轉頂點法向、面法向及面繞序。
+- **Repair** 清理重複及退化面並整理繞序。
 
-可將結果接入 Mesh Topology 檢查處理後的狀態。
+Flipped Faces 回傳處理過程中的面反轉數量，搭配 Mesh Topology 檢查結果。
 
 ## 輸入限制
 
-Crease Angle 介於 0 至 180 度，Weld Tolerance 不小於 0。Repair 不會自動填補開口，Unify Normals 後仍可依需要使用 Flip 調整整體朝向。
+Crease Angle 介於 0 至 180 度，Tolerance 非負。Repair 不自動填補開口。
 
 ## 相關 Node
 

@@ -4,7 +4,7 @@ groupId: parameter
 group: Parameter
 groupOrder: 30
 category: Util
-order: 60
+order: 100
 description: 依 Boolean 逐項決定是否傳遞 Value。true 時保留該筆原始資料，false 時不輸出該筆資料。
 inputs:
   - name: Value

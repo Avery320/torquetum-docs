@@ -1,11 +1,11 @@
 ---
 title: "Mesh Plane"
-description: "在 Plane 的局部 X、Y 區間建立規則三角網格，以兩個 Count 指定分格數。"
+description: "在 Plane 的局部 X、Y 區間建立規則四邊面網格，以兩個 Count 指定分格數。"
 groupId: mesh
 group: Mesh
 groupOrder: 47
 category: "Create"
-order: 20
+order: 40
 inputs:
   - name: "Plane"
     type: "Plane"
@@ -30,12 +30,12 @@ inputs:
 outputs:
   - name: "Mesh"
     type: "Mesh"
-    description: "含頂點、三角形索引、頂點法線與 UV 的平面網格。"
+    description: "含頂點、渲染三角形索引、邏輯四邊面、頂點法向及 UV 的平面網格。"
 ---
 
 ## 使用方式
 
-以 Construct Domain 指定 X、Y 範圍。Count 表示分格數：頂點數為 `(X Count + 1) × (Y Count + 1)`，每格拆成兩個三角形，三角形總數為 `2 × X Count × Y Count`。
+以 Construct Domain 指定 X、Y 範圍。Count 表示分格數：頂點數為 `(X Count + 1) × (Y Count + 1)`，每格為一個邏輯四邊面，底層以兩個三角形渲染。邏輯面數為 `X Count × Y Count`，渲染三角面數為其兩倍。
 
 面朝向與 Plane 的 Normal 一致。結果支援 Preview 與 Bake，可接 Face Normals 或 Deconstruct Triangle Mesh。
 

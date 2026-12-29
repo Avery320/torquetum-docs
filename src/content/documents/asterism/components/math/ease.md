@@ -28,7 +28,7 @@ controls:
     type: "Select"
     description: "選擇緩動曲線。"
     defaultValue: "easeInSine"
-    options: "Sine / Quad / Cubic / Quart / Quint / Expo / Circ / Elastic / Back / Bounce 各有 easeIn、easeOut、easeInOut 三種，共 30 個選項，例如 easeInSine。"
+    options: "easeInSine / easeOutSine / easeInOutSine / easeInQuad / easeOutQuad / easeInOutQuad / easeInCubic / easeOutCubic / easeInOutCubic / easeInQuart / easeOutQuart / easeInOutQuart / easeInQuint / easeOutQuint / easeInOutQuint / easeInExpo / easeOutExpo / easeInOutExpo / easeInCirc / easeOutCirc / easeInOutCirc / easeInElastic / easeOutElastic / easeInOutElastic / easeInBack / easeOutBack / easeInOutBack / easeInBounce / easeOutBounce / easeInOutBounce。"
 ---
 
 ## 使用方式

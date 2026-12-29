@@ -5,7 +5,7 @@ groupId: curve
 group: Curve
 groupOrder: 46
 category: "Operations"
-order: 440
+order: 700
 inputs:
   - name: "Curve"
     type: "Curve"

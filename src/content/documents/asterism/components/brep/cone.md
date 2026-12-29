@@ -5,7 +5,7 @@ groupId: brep
 group: BRep
 groupOrder: 49
 category: "Create"
-order: 40
+order: 90
 inputs:
   - name: "Plane"
     type: "Plane"

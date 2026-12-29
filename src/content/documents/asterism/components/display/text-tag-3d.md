@@ -5,7 +5,7 @@ groupId: display
 group: Display
 groupOrder: 70
 category: "Dimensions"
-order: 100
+order: 270
 inputs:
   - name: "Location"
     type: "Plane"
@@ -14,7 +14,7 @@ inputs:
   - name: "Text"
     type: "Text or Number"
     description: "顯示的文字或有限數值，空白內容略過。"
-    defaultValue: "空字串"
+    defaultValue: ""
   - name: "Size"
     type: "Number"
     description: "文字行高，須為正值。控制項依專案長度單位顯示。"
@@ -27,7 +27,7 @@ inputs:
     type: "Text"
     description: "對齊方式決定文字區塊的哪一處落在 Plane 原點。"
     defaultValue: "Bottom Left"
-    options: "Top、Middle、Bottom 分別搭配 Left、Center 或 Right。"
+    options: "Top Left / Top Center / Top Right / Middle Left / Middle Center / Middle Right / Bottom Left / Bottom Center / Bottom Right。接線值依序為 top-left / top-center / top-right / middle-left / middle-center / middle-right / bottom-left / bottom-center / bottom-right。"
 ---
 
 ## 使用方式

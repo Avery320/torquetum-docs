@@ -5,7 +5,7 @@ groupId: intersect
 group: Intersect
 groupOrder: 52
 category: "Shape"
-order: 220
+order: 300
 inputs:
   - name: "Regions A"
     type: "Curve or Surface or BRep List"
@@ -13,6 +13,9 @@ inputs:
   - name: "Regions B"
     type: "Curve or Surface or BRep List"
     description: "要從 Regions A 扣除的共面平面區域清單。"
+  - name: "Plane"
+    type: "Plane"
+    description: "運算所使用的參考平面。"
 outputs:
   - name: "Surfaces"
     type: "Surface List"
@@ -25,6 +28,8 @@ outputs:
 ## 使用方式
 
 例如 Regions A 接入矩形，Regions B 接入矩形內的圓形，即可在矩形區域建立圓孔。若扣除後形成數個分離區域，Surfaces 會包含各個區域。
+
+可指定 Plane 作為區域差集的共用參考平面。
 
 ## 輸入限制
 

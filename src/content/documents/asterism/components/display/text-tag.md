@@ -5,7 +5,7 @@ groupId: display
 group: Display
 groupOrder: 70
 category: "Dimensions"
-order: 110
+order: 280
 inputs:
   - name: "Location"
     type: "Point"
@@ -14,7 +14,7 @@ inputs:
   - name: "Text"
     type: "Text or Number"
     description: "顯示的文字或有限數值，空白內容略過。"
-    defaultValue: "空字串"
+    defaultValue: ""
   - name: "Color"
     type: "Color"
     description: "標籤的顏色與透明度。"

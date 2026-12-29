@@ -1,0 +1,86 @@
+---
+title: "Transform Matrix"
+description: "依輸入的 16 個列順序數值建立共用 4×4 affine 變換。"
+groupId: transform
+group: Transform
+groupOrder: 55
+category: "Matrix"
+order: 470
+inputs:
+  - name: "M11"
+    type: "Number"
+    description: "M11 的數值。"
+    defaultValue: "1"
+  - name: "M12"
+    type: "Number"
+    description: "M12 的數值。"
+    defaultValue: "0"
+  - name: "M13"
+    type: "Number"
+    description: "M13 的數值。"
+    defaultValue: "0"
+  - name: "M14"
+    type: "Number"
+    description: "X 平移，使用 Project 長度單位。"
+    defaultValue: "0"
+  - name: "M21"
+    type: "Number"
+    description: "M21 的數值。"
+    defaultValue: "0"
+  - name: "M22"
+    type: "Number"
+    description: "M22 的數值。"
+    defaultValue: "1"
+  - name: "M23"
+    type: "Number"
+    description: "M23 的數值。"
+    defaultValue: "0"
+  - name: "M24"
+    type: "Number"
+    description: "Y 平移，使用 Project 長度單位。"
+    defaultValue: "0"
+  - name: "M31"
+    type: "Number"
+    description: "M31 的數值。"
+    defaultValue: "0"
+  - name: "M32"
+    type: "Number"
+    description: "M32 的數值。"
+    defaultValue: "0"
+  - name: "M33"
+    type: "Number"
+    description: "M33 的數值。"
+    defaultValue: "1"
+  - name: "M34"
+    type: "Number"
+    description: "Z 平移，使用 Project 長度單位。"
+    defaultValue: "0"
+  - name: "M41"
+    type: "Number"
+    description: "M41 的數值。"
+    defaultValue: "0"
+  - name: "M42"
+    type: "Number"
+    description: "M42 的數值。"
+    defaultValue: "0"
+  - name: "M43"
+    type: "Number"
+    description: "M43 的數值。"
+    defaultValue: "0"
+  - name: "M44"
+    type: "Number"
+    description: "M44 的數值。"
+    defaultValue: "1"
+outputs:
+  - name: "Transform"
+    type: "Transform"
+    description: "空間變換資料。"
+---
+
+## 使用方式
+
+M11 至 M44 依列設定矩陣，M14、M24、M34 對應三軸平移長度。預設為單位矩陣。可將 Transform 接至 Transform Geometry 或 Compound Transforms。
+
+## 輸入限制
+
+各元素須有限，最後一列符合 affine 齊次矩陣形式 [0,0,0,1]。

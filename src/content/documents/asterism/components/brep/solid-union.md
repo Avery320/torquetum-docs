@@ -5,7 +5,7 @@ groupId: brep
 group: BRep
 groupOrder: 49
 category: "Boolean"
-order: 280
+order: 420
 inputs:
   - name: "Breps"
     type: "BRep List"

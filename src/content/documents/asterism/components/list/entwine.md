@@ -7,12 +7,9 @@ groupOrder: 80
 category: "Tree"
 order: 100
 inputs:
-  - name: "Tree 0"
+  - name: "Tree 0…"
     type: "Data Tree"
-    description: "第一路輸入，接上後對應 {0;0}。"
-  - name: "Tree 1"
-    type: "Data Tree"
-    description: "第二路輸入，接上後對應 {0;1}。接上最後一個插槽時會增加下一個。"
+    description: "編號自 0 起的動態樹輸入，每個已接線的輸入依其插槽索引建立獨立分支。"
 outputs:
   - name: "Tree"
     type: "Data Tree"

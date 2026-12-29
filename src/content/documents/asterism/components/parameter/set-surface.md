@@ -5,7 +5,7 @@ groupId: parameter
 group: Parameter
 groupOrder: 30
 category: Workspace Reference
-order: 200
+order: 430
 outputs:
   - name: Surface
     type: "Surface Tree"

@@ -5,7 +5,7 @@ groupId: vector
 group: Vector
 groupOrder: 50
 category: "Grid"
-order: 240
+order: 420
 inputs:
   - name: "Seeds"
     type: "Point List"
@@ -17,6 +17,13 @@ inputs:
     type: "Number List"
     description: "選用的加權 Voronoi 數值，每個種子對應一個面積權重。空清單使用一般 Voronoi。"
     defaultValue: "[]"
+  - name: "Plane"
+    type: "Plane"
+    description: "運算所使用的參考平面。"
+  - name: "Outer Radius (Auto Boundary)"
+    type: "Number"
+    description: "Outer Radius (Auto Boundary) 的數值，使用 Project 長度單位，至少 0。"
+    defaultValue: "0"
 outputs:
   - name: "Cells"
     type: "Surface Tree"
@@ -34,11 +41,11 @@ outputs:
 
 ## 使用方式
 
-將 Populate 2D 的 Population 及其 Region 接入，即可建立裁切後的 Voronoi 分區。若不指定 Region，節點由共面種子建立帶有邊界留量的矩形。使用 Weights 可建立加權分區，調整各種子的相對影響範圍。Cells、Centroids、Areas 及 Seed States 的分支保持原始種子順序，便於後續配對。
+接入 Seeds，可提供 Region 作為裁切邊界，或選擇 Plane 及 Outer Radius 生成自動邊界。未指定 Plane 時由來源資料取得共用平面；指定後按該平面投影種子。Weights 可建構加權分區。Cells、Centroids、Areas 及 Seed States 的分支保留種子順序。
 
 ## 輸入限制
 
-Region 必須為有效平面區域。未指定 Region 時種子需可置於共用平面。Weights 須為空清單或與種子數相同。區域外的種子會被捨棄，重合種子會合併，對應分支仍可透過 Seed States 查詢。
+Region 須為有效平面區域，Weights 為空或與 Seeds 數量一致。無有效分區的種子可透過對應的 Seed States 查詢。
 
 ## 相關 Node
 

@@ -5,7 +5,7 @@ groupId: intersect
 group: Intersect
 groupOrder: 52
 category: "Mathematical"
-order: 60
+order: 80
 inputs:
   - name: "Curve"
     type: "Curve"

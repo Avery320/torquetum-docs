@@ -1,11 +1,11 @@
 ---
 title: "Fillet Edge"
-description: "統一使用 Blend 建立固定圓角、斜角或沿邊變化的圓角。"
+description: "依邊索引及 Rail Measure 建立圓角、倒角、變半徑圓角或曲率銜接。"
 groupId: brep
 group: BRep
 groupOrder: 49
 category: "Operations"
-order: 250
+order: 390
 inputs:
   - name: "Surface or BRep"
     type: "Surface or BRep"
@@ -14,7 +14,12 @@ inputs:
     type: "Text"
     description: "選擇 Fillet、Chamfer 或 Variable Fillet。"
     defaultValue: "Fillet"
-    options: "Fillet / Chamfer / Variable Fillet。接線值依序為 fillet / chamfer / variable。"
+    options: "Fillet / Chamfer / Variable Fillet / Curvature Blend。接線值依序為 fillet / chamfer / variable / curvature。"
+  - name: "Rail Measure"
+    type: "Select"
+    description: "邊角尺寸的量測基準，可自動選擇或使用指定半徑、邊距或兩側交線距離。"
+    defaultValue: "native"
+    options: "Automatic / Rolling Ball Radius / Distance from Edge / Distance between Rails。接線值依序為 native / ball / edge / rails。"
   - name: "Edge Indices"
     type: "Number List"
     description: "來源邊的零起始索引清單。"
@@ -62,6 +67,8 @@ outputs:
 - **Variable Fillet** 使用位置及半徑序列。例如單一邊的 Variable Fillet Positions = [0, 1]，Edge Radii / Distances = [1, 2]，即可在同一邊的兩端使用不同半徑。
 
 固定尺寸若因邊而異，可使用 Edge Radii / Distances。變半徑若需為不同邊設定不同序列，提供 Radii by Edge 與 Positions by Edge，每筆對應一條邊。未提供逐邊清單的一側會使用共用序列。
+
+Curvature Blend 提供平面相鄰面之間的曲率銜接，適用於相容的獨立稜邊。Rail Measure 可指定 Automatic、Rolling Ball Radius、Distance from Edge 或 Distance between Rails，以對應不同的尺寸量測依據。
 
 ## 輸入限制
 

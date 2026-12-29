@@ -5,7 +5,7 @@ groupId: vector
 group: Vector
 groupOrder: 50
 category: "Grid"
-order: 200
+order: 300
 inputs:
   - name: "Plane"
     type: "Plane"

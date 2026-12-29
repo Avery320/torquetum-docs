@@ -5,7 +5,7 @@ groupId: curve
 group: Curve
 groupOrder: 46
 category: "Create"
-order: 120
+order: 290
 inputs:
   - name: "Start"
     type: "Point"

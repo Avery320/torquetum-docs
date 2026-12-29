@@ -1,11 +1,11 @@
 ---
 title: "Surface Control Net"
-description: "取得單一 B-spline 曲面的控制點 Data Tree 及 U、V 網格尺寸。"
+description: "讀取原生曲面的控制點、權重及 Greville UV 網格。"
 groupId: surface
 group: Surface
 groupOrder: 48
 category: "Get"
-order: 200
+order: 410
 inputs:
   - name: "Surface"
     type: "Surface"
@@ -20,11 +20,19 @@ outputs:
   - name: "V Count"
     type: "Number"
     description: "V 方向每列的控制點數量。"
+  - name: "Weights"
+    type: "Number Tree"
+    description: "與控制點網格對應的有理權重。"
+  - name: "Greville UV"
+    type: "UV or Point Tree"
+    description: "與控制點網格對應的 Greville 參數座標。"
 ---
 
 ## 使用方式
 
 將 Surface 接入，利用 Tree Branch 或 Tree Item 取得特定 U、V 位置的控制點。U Count 與 V Count 可用於建立控制點索引，再接入 Set Surface Control Point 或 Set Surface Control Points 編輯。
+
+Weights 與 Greville UV 使用和 Control Points 相同的 U/V 資料分支排列。Greville UV 提供每個控制點的相關參數位置，控制點本身可能不在曲面上。
 
 ## 輸入限制
 

@@ -5,7 +5,7 @@ groupId: brep
 group: BRep
 groupOrder: 49
 category: "Create"
-order: 70
+order: 120
 inputs:
   - name: "Mesh"
     type: "Mesh"

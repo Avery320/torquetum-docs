@@ -5,7 +5,7 @@ groupId: parameter
 group: Parameter
 groupOrder: 30
 category: Workspace Reference
-order: 160
+order: 390
 outputs:
   - name: Point
     type: "Point Tree"

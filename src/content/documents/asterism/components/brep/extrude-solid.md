@@ -5,7 +5,7 @@ groupId: brep
 group: BRep
 groupOrder: 49
 category: "Create"
-order: 60
+order: 110
 inputs:
   - name: "Profile"
     type: "Curve"

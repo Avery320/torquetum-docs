@@ -5,7 +5,7 @@ groupId: surface
 group: Surface
 groupOrder: 48
 category: "Create"
-order: 80
+order: 190
 inputs:
   - name: "Rail"
     type: "Curve"
@@ -17,6 +17,11 @@ inputs:
   - name: "Radii"
     type: "Number List"
     description: "各位置的圓截面半徑，使用專案長度單位。"
+  - name: "Caps"
+    type: "Select"
+    description: "選擇管道端部封閉方式。"
+    defaultValue: "flat"
+    options: "None / Flat / Round。接線值依序為 none / flat / round。"
 outputs:
   - name: "Surface"
     type: "Surface List"
@@ -26,6 +31,8 @@ outputs:
 ## 使用方式
 
 例如 Parameters = [0, 0.5, 1] 並提供 Radii = [1, 2, 1]，可建立先增大再縮小的管道。截面沿軌道自動取得方向，結果可接入 Sew 或後續曲面操作。
+
+Caps 可選 None、Flat 或 Round 決定管道端部是否開放、以平面封端或使用圓形端部。
 
 ## 輸入限制
 

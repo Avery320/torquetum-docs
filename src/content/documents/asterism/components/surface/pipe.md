@@ -5,7 +5,7 @@ groupId: surface
 group: Surface
 groupOrder: 48
 category: "Create"
-order: 120
+order: 300
 inputs:
   - name: "Curve"
     type: "Curve"
@@ -18,7 +18,7 @@ inputs:
     type: "Text"
     description: "開放路徑的端部樣式。None 為開口，Flat 為平面端蓋，Round 為半球端蓋。"
     defaultValue: "None"
-    options: "None / Flat / Round"
+    options: "None / Flat / Round。接線值依序為 none / flat / round。"
 outputs:
   - name: "Surface"
     type: "Surface List"

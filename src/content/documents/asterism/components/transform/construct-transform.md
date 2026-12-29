@@ -5,12 +5,12 @@ groupId: transform
 group: Transform
 groupOrder: 55
 category: "Matrix"
-order: 140
+order: 430
 inputs:
   - name: "Center"
     type: "Point"
     description: "縮放中心及旋轉軸通過的位置。"
-    defaultValue: "(0, 0, 0)"
+    defaultValue: "{\"kind\": \"point\", \"value\": [0, 0, 0]}"
   - name: "Axis"
     type: "Vector"
     description: "有限、非零的旋轉軸方向。"

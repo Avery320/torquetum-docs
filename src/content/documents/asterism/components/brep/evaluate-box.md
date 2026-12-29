@@ -5,7 +5,7 @@ groupId: brep
 group: BRep
 groupOrder: 49
 category: "Get"
-order: 110
+order: 160
 inputs:
   - name: "Box"
     type: "Box"

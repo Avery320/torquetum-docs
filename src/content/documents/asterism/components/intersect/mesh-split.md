@@ -1,18 +1,18 @@
 ---
 title: "Mesh Split"
-description: "使用封閉 Cutter Mesh 分割封閉 Mesh，輸出核心產生的實體網格結果。"
+description: "以一或多個 Mesh 切割目標網格，支援開放網格及封閉實體。"
 groupId: intersect
 group: Intersect
 groupOrder: 52
 category: "Shape"
-order: 170
+order: 210
 inputs:
   - name: "Mesh"
     type: "Mesh"
     description: "有效、封閉且定向一致的 Triangle Mesh 實體。"
-  - name: "Cutter"
-    type: "Mesh"
-    description: "有效封閉的切割實體 Mesh。"
+  - name: "Cutters"
+    type: "Mesh List"
+    description: "一個或多個用於分割的 Mesh。"
 outputs:
   - name: "Meshes"
     type: "Mesh List"
@@ -21,13 +21,11 @@ outputs:
 
 ## 使用方式
 
-接入目標與切割實體。這是體積分割，不是以一張開放 Mesh 面作刀片，也不是輸出相交曲線。結果支援 Preview 與 Bake。
-
-結果依上游 split 的順序輸出，不額外拆分連通元件，也不自動移除空結果；未相交時可能有空 Mesh。
+將目標 Mesh 與 Cutters 清單接入。若來源及刀具均為有效封閉定向網格，進行實體網格分割；若含開放網格，依網格面求交分割。輸出各結果 Mesh。
 
 ## 輸入限制
 
-只支援有效封閉、定向一致的 2-manifold Triangle Mesh。開放平面網格或退化／非流形資料可能被核心拒絕，不自動修補，也不會偷偷轉換 Surface 或 BRep。 輸出會重建三角網格，不保留原頂點索引、UV 或頂點法線。
+幾何須能建立有效切割交界，退化面或無效拓撲可能導致失敗。無刀具時沿用來源 Mesh。
 
 ## 相關 Node
 

@@ -5,7 +5,7 @@ groupId: point
 group: Point
 groupOrder: 40
 category: "Extract"
-order: 120
+order: 210
 inputs:
   - name: "Points"
     type: "Point List"
@@ -14,11 +14,16 @@ outputs:
   - name: "Points"
     type: "Point List"
     description: "排序後的點清單。"
+  - name: "Source Indices"
+    type: "Number List"
+    description: "對應來源清單的零起算索引。"
 ---
 
 ## 使用方式
 
 先比較 X。X 相同時比較 Y，兩者相同時比較 Z。例如 (2, 0, 0)、(0, 3, 0)、(0, 1, 0) 會依序得到 (0, 1, 0)、(0, 3, 0)、(2, 0, 0)。每個分支分開排序。
+
+Source Indices 同步輸出排序後各點的原始索引，遇到重複座標仍保留各自的來源位置。
 
 ## 輸入限制
 

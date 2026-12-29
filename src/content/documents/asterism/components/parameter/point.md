@@ -5,7 +5,7 @@ groupId: parameter
 group: Parameter
 groupOrder: 30
 category: Geometry Data
-order: 80
+order: 270
 inputs:
   - name: Point
     type: "Point Tree"

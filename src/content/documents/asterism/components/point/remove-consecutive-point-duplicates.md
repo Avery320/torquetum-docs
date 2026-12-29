@@ -5,7 +5,7 @@ groupId: point
 group: Point
 groupOrder: 40
 category: "Clean"
-order: 130
+order: 220
 inputs:
   - name: "Points"
     type: "Point List"

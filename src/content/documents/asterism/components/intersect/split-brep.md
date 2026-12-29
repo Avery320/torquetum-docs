@@ -5,13 +5,13 @@ groupId: intersect
 group: Intersect
 groupOrder: 52
 category: "Shape"
-order: 200
+order: 280
 inputs:
   - name: "Target"
     type: "Surface or BRep"
     description: "待分割的曲面或 BRep。"
   - name: "Cutters"
-    type: "Geometry List"
+    type: "Surface or BRep List"
     description: "同一分支至少提供一個 Surface 或 BRep，全部共同參與切割。"
 outputs:
   - name: "Results"

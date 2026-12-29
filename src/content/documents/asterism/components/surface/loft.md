@@ -1,11 +1,11 @@
 ---
 title: "Loft"
-description: "依 Profiles 順序建立放樣曲面，可設定閉合、週期與參數化方式。"
+description: "依指定截面及 Loft 設定建立放樣曲面，支援截面方向、接縫調整與重建。"
 groupId: surface
 group: Surface
 groupOrder: 48
 category: "Create"
-order: 90
+order: 270
 inputs:
   - name: "Profiles"
     type: "Curve List"
@@ -35,6 +35,21 @@ inputs:
     description: "選擇截面方向的參數化方式。"
     defaultValue: "kernel-default"
     options: "Kernel Default / Chord Length / Centripetal / Iso Parametric；接線值為 kernel-default / chord-length / centripetal / iso-parametric。"
+  - name: "Align Directions and Seams"
+    type: "Boolean"
+    description: "是否在放樣前對齊截面方向與接縫。"
+    defaultValue: "false"
+  - name: "Rebuild Point Count"
+    type: "Number"
+    description: "截面重建的控制點數，0 停用。"
+    defaultValue: "0"
+  - name: "Refit Tolerance"
+    type: "Number"
+    description: "截面擬合容差，0 停用。"
+    defaultValue: "0"
+  - name: "Loft Options"
+    type: "Loft Options"
+    description: "由 Loft Options 提供的集中設定，接入後覆寫個別設定。"
 outputs:
   - name: "Surface"
     type: "Surface List"
@@ -43,17 +58,11 @@ outputs:
 
 ## 使用方式
 
-至少接入兩條 Curve，依清單順序放樣。所有截面須同為開放或同為封閉。每個面都可直接接 Divide Surface、Evaluate Surface 或 BRep Edges。
-
-Closed 且非 Periodic 時，核心會將第一個截面接回最後。Periodic 路徑依 Periodic Sections 取樣各截面，建立週期中介曲線後放樣。
-
-需要整體拓撲時，可將 Surface 接到 [Source BRep](../brep/source-brep.md)。例如兩個不同高度的圓放樣後，接 `Loft → Source BRep → Cap Holes`，即可對整個外殼補上平面端蓋。封閉結果可接 Volume 量測。 [Cap Holes](../brep/cap-holes.md)
+依放樣次序接入至少兩條符合開放或封閉類型的 Profiles。使用 Closed、Periodic、Straight 和 Parametrization 設定放樣方式。Align Directions and Seams 可先對齊截面，Rebuild Point Count 或 Refit Tolerance 啟用前處理。亦可接 Loft Options，接入後採該設定物件而非個別欄位值。輸出的 Surface 可接續 UV 分割或 Source BRep 及 Cap Holes 建立整體拓撲。
 
 ## 輸入限制
 
-Periodic 必須搭配 Closed。Periodic Sections 至少為 1，Tolerance 必須非負且有限。截面拓撲須相容。
-
-不提供 Grasshopper 的 Normal／Loose／Tight 模式，也不自動調整截面順序、反轉方向或對齊接縫。需要先調整截面時，可使用 Reverse Curve 等操作。
+Periodic 須搭配 Closed，Periodic Sections 為正整數，Tolerance 及 Refit Tolerance 非負。截面結構及重建設定須能形成有效放樣。
 
 ## 相關 Node
 

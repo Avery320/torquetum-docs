@@ -5,7 +5,7 @@ groupId: parameter
 group: Parameter
 groupOrder: 30
 category: Geometry Data
-order: 110
+order: 300
 inputs:
   - name: Curve
     type: "Curve Tree"

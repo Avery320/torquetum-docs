@@ -5,7 +5,7 @@ groupId: vector
 group: Vector
 groupOrder: 50
 category: "Grid"
-order: 220
+order: 320
 inputs:
   - name: "Region"
     type: "Curve, Surface or single-face BRep"

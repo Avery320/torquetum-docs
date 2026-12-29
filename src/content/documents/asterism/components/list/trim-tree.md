@@ -11,7 +11,7 @@ inputs:
     type: "Data Tree"
     description: "待裁切分支路徑的 Data Tree。"
   - name: "Depth"
-    type: "Number"
+    type: "Number Tree"
     description: "要移除的路徑層數，須為非負整數。接線時提供一個數值套用至整棵樹。"
     defaultValue: "1"
 outputs:
