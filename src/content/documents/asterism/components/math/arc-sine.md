@@ -5,7 +5,7 @@ groupId: math
 group: Math
 groupOrder: 60
 category: "Trig"
-order: 400
+order: 520
 inputs:
   - name: "Value"
     type: "Number"

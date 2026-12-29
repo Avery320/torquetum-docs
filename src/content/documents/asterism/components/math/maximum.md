@@ -5,7 +5,7 @@ groupId: math
 group: Math
 groupOrder: 60
 category: "Util"
-order: 330
+order: 350
 inputs:
   - name: "A"
     type: "Number"

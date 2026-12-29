@@ -24,7 +24,7 @@ controls:
     type: "Select"
     description: "選擇算術操作。"
     defaultValue: "add"
-    options: "Add / Subtract / Multiply / Divide / Power / Modulus"
+    options: "Add / Subtract / Multiply / Divide / Power / Modulus。接線值依序為 add / subtract / multiply / divide / power / modulus。"
 ---
 
 ## 使用方式

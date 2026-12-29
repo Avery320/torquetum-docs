@@ -5,7 +5,7 @@ groupId: math
 group: Math
 groupOrder: 60
 category: "Generate"
-order: 180
+order: 200
 inputs:
   - name: "Domain"
     type: "Interval"

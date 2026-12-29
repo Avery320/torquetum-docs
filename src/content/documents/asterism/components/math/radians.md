@@ -5,7 +5,7 @@ groupId: math
 group: Math
 groupOrder: 60
 category: "Trig"
-order: 470
+order: 590
 inputs:
   - name: "Degrees"
     type: "Number"

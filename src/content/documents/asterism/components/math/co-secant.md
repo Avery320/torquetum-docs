@@ -5,7 +5,7 @@ groupId: math
 group: Math
 groupOrder: 60
 category: "Trig"
-order: 440
+order: 560
 inputs:
   - name: "Radians"
     type: "Number"

@@ -5,7 +5,7 @@ groupId: math
 group: Math
 groupOrder: 60
 category: "Generate"
-order: 170
+order: 190
 inputs:
   - name: "Low"
     type: "Number"
