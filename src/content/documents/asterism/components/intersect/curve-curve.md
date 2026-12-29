@@ -5,7 +5,7 @@ groupId: intersect
 group: Intersect
 groupOrder: 52
 category: "Mathematical"
-order: 90
+order: 110
 inputs:
   - name: "Curve A"
     type: "Curve"
@@ -17,6 +17,10 @@ inputs:
     type: "Number"
     description: "交點及重疊判定的幾何容差。"
     defaultValue: "1e-07"
+  - name: "Extend Line B"
+    type: "Boolean"
+    description: "是否延伸第二條直線進行交點查詢。"
+    defaultValue: "false"
 outputs:
   - name: "Points"
     type: "Point List"
@@ -35,6 +39,8 @@ outputs:
 ## 使用方式
 
 將兩條曲線接入，利用同一索引對應 Points、t A、t B 與 Overlap。可將取得的正規化參數用於後續 Shatter。重疊部分由區段端點表示，Overlap 為 true。
+
+Extend Line B 開啟時允許將第二條直線作延伸相交查詢，適用於原始有限線段未接觸的情況。
 
 ## 輸入限制
 

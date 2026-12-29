@@ -5,7 +5,7 @@ groupId: intersect
 group: Intersect
 groupOrder: 52
 category: "Mathematical"
-order: 140
+order: 160
 inputs:
   - name: "Shape A"
     type: "Surface or BRep"

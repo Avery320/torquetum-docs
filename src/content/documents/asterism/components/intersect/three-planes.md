@@ -5,7 +5,7 @@ groupId: intersect
 group: Intersect
 groupOrder: 52
 category: "Mathematical"
-order: 80
+order: 100
 inputs:
   - name: "Plane A"
     type: "Plane"
