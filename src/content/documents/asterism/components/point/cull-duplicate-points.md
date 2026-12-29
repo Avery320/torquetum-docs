@@ -5,7 +5,7 @@ groupId: point
 group: Point
 groupOrder: 40
 category: "Clean"
-order: 140
+order: 230
 inputs:
   - name: "Points"
     type: "Point List"
@@ -18,11 +18,17 @@ outputs:
   - name: "Points"
     type: "Point List"
     description: "移除重複點後的清單，保留項目的相對順序。"
+  - name: "Source Indices"
+    type: "Number List"
+    description: "各保留點在原清單中的第一個索引。"
+  - name: "Coincident Counts"
+    type: "Number List"
+    description: "各保留點對應的重合點數量，包含保留下來的點。"
 ---
 
 ## 使用方式
 
-在串接多筆幾何端點後使用此元件，可清除分散在清單任何位置的重複點。每個候選點與已保留的點比較，距離小於或等於 Tolerance 時略過候選點。
+在串接多筆幾何端點後使用此元件，可清除清單任何位置的重複點。每組輸出保留最先出現的點，Source Indices 記錄保留點的原索引，Coincident Counts 記錄該組來源點數。
 
 ## 輸入限制
 
