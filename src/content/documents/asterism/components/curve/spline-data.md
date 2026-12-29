@@ -1,11 +1,11 @@
 ---
 title: "Spline Data"
-description: "讀取由控制點建立的 Curve 所保存的控制點、權重、階數及已知 Bézier 節點資料。"
+description: "讀取原生曲線的 B-Spline 控制點、權重、節點與週期等資料。"
 groupId: curve
 group: Curve
 groupOrder: 46
 category: "Get"
-order: 300
+order: 530
 inputs:
   - name: "Curve"
     type: "Curve"
@@ -17,24 +17,33 @@ outputs:
   - name: "Weights"
     type: "Number List"
     description: "與控制點一一對應的權重。未給權重時皆為 1。"
-  - name: "Bézier Knots"
+  - name: "Distinct Knots"
     type: "Number List"
-    description: "對已知非週期 Bézier 形式，輸出正規化節點 [0, 1]。"
+    description: "不重複的節點參數。"
   - name: "Multiplicities"
     type: "Number List"
-    description: "與 Bézier 節點對應的重數。"
+    description: "各節點在完整序列中的重數。"
   - name: "Degree"
     type: "Number"
     description: "儲存的曲線階數。"
+  - name: "Knot Vector"
+    type: "Number List"
+    description: "含重複節點的完整 Knot Vector。"
+  - name: "Periodic"
+    type: "Boolean"
+    description: "週期性設定或判斷結果。"
+  - name: "Control Polygon"
+    type: "Curve"
+    description: "用控制點依序連接的控制多邊形。"
 ---
 
 ## 使用方式
 
-從一條四控制點的三次 Bézier Curve 讀取資料，可得到 Degree = 3、Knots = [0, 1] 與 Multiplicities = [4, 4]。一般控制點 B-spline 仍可取得控制點、權重及階數，節點與重數清單在未保存其定義時為空。
+將可轉換成原生 spline 表示的曲線接入。Distinct Knots 與 Multiplicities 分別保存節點與重數，Knot Vector 提供完整展開序列。可將 Points、Degree、Periodic、Weights 與 Knot Vector 接到 NURBS Curve 重建。
 
 ## 輸入限制
 
-目前僅支援仍具可讀控制點定義的 Curve，例如參數化控制點曲線及其變換結果。由其他原生形狀取得的曲線不一定保存可用的控制網資料。
+需能取得有效 spline 表示的曲線；複合曲線轉換可能受原生曲線條件限制。
 
 ## 相關 Node
 

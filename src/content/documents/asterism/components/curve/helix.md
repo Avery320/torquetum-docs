@@ -5,7 +5,7 @@ groupId: curve
 group: Curve
 groupOrder: 46
 category: "Create"
-order: 140
+order: 310
 inputs:
   - name: "Plane"
     type: "Plane"

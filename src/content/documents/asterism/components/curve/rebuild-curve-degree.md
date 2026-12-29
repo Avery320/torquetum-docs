@@ -1,11 +1,11 @@
 ---
 title: "Rebuild Curve Degree"
-description: "以指定階數及容差重建 Curve 的原生 B-spline 表示。"
+description: "依目標次數或控制點數重建精確的 B-spline 曲線。"
 groupId: curve
 group: Curve
 groupOrder: 46
 category: "Operations"
-order: 470
+order: 730
 inputs:
   - name: "Curve"
     type: "Curve"
@@ -18,6 +18,13 @@ inputs:
     type: "Number"
     description: "幾何重建的允許偏差，使用 Project 長度單位。"
     defaultValue: "1e-07"
+  - name: "Control Point Count"
+    type: "Number"
+    description: "選填的重建控制點數。"
+  - name: "Keep End Tangents"
+    type: "Boolean"
+    description: "是否保留端點切線，需指定控制點數。"
+    defaultValue: "false"
 outputs:
   - name: "Curve"
     type: "Curve"
@@ -26,11 +33,11 @@ outputs:
 
 ## 使用方式
 
-用於在後續曲面建立或編輯之前調整曲線階數。先檢查原曲線的形狀與曲率，再選擇 Degree 與足夠小的 Tolerance，可搭配 Curvature 比較結果。
+指定 Degree 及 Tolerance 即可重建曲線次數。可額外接入 Control Point Count，按弧長取樣後建立指定控制點數的曲線。Keep End Tangents 搭配控制點數保留端點切線約束。
 
 ## 輸入限制
 
-Degree 必須為正整數，Tolerance 必須大於 0。曲線結構或指定容差可能使核心無法完成階數重建。
+Degree 須為正整數。指定 Control Point Count 時須大於 Degree 且容納端點約束；Keep End Tangents 需同時指定控制點數。
 
 ## 相關 Node
 

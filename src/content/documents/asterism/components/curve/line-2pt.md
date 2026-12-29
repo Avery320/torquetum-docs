@@ -10,11 +10,11 @@ inputs:
   - name: "Start"
     type: "Point"
     description: "線段起點。"
-    defaultValue: "(0, 0, 0)"
+    defaultValue: "{\"kind\": \"point\", \"value\": [0, 0, 0]}"
   - name: "End"
     type: "Point"
     description: "線段終點。"
-    defaultValue: "(1, 0, 0)"
+    defaultValue: "{\"kind\": \"point\", \"value\": [1, 0, 0]}"
 outputs:
   - name: "Line"
     type: "Curve"

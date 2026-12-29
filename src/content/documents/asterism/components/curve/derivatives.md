@@ -5,7 +5,7 @@ groupId: curve
 group: Curve
 groupOrder: 46
 category: "Get"
-order: 340
+order: 580
 inputs:
   - name: "Curve"
     type: "Curve"
@@ -21,6 +21,9 @@ outputs:
   - name: "First Derivative"
     type: "Vector"
     description: "相對於正規化參數的一階導數，包含方向與大小。"
+  - name: "Corner Angle (°)"
+    type: "Number"
+    description: "曲線交接處的轉角，以度表示。"
 ---
 
 ## 使用方式
@@ -28,6 +31,8 @@ outputs:
 例如曲線的原始區間是 `[10, 20]`，輸入 0.5 會取樣原始參數 15。Divide Curve 與 Curve Closest Point 的參數輸出可直接接入。
 
 一階導數以 [0, 1] 的參數尺度計算。Point 可 Preview 或 Bake。
+
+Corner Angle (°) 可用來檢視分段曲線在取樣位置的轉角。
 
 ## 輸入限制
 

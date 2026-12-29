@@ -5,7 +5,7 @@ groupId: curve
 group: Curve
 groupOrder: 46
 category: "Operations"
-order: 510
+order: 840
 inputs:
   - name: "Curve"
     type: "Curve"
@@ -21,7 +21,7 @@ inputs:
     type: "Text"
     description: "Sharp 以尖角銜接，Round 以圓弧銜接。"
     defaultValue: "Sharp"
-    options: "Sharp / Round"
+    options: "None / Sharp / Round / Smooth / Chamfer。接線值依序為 none / sharp / round / smooth / chamfer。"
 outputs:
   - name: "Curves"
     type: "Curve List"
@@ -31,3 +31,5 @@ outputs:
 ## 使用方式
 
 例如 Circle 的 Distance 為正時，半徑增加。較大的向內偏移可能讓曲線退化並回報錯誤。需要保留控制點結構時使用 [Offset Curve Loose](offset-curve-loose.md)。
+
+Corners 支援 None、Sharp、Round、Smooth、Chamfer 五種轉角處理方式，實際結果依曲線輪廓及偏移距離而定。

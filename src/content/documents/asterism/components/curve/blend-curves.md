@@ -5,7 +5,7 @@ groupId: curve
 group: Curve
 groupOrder: 46
 category: "Operations"
-order: 580
+order: 910
 inputs:
   - name: "From Curve"
     type: "Curve"
@@ -29,6 +29,12 @@ inputs:
     type: "Number"
     description: "控制銜接曲線的延伸幅度，必須大於 0。"
     defaultValue: "1"
+  - name: "End Bulge"
+    type: "Number"
+    description: "選填的末端銜接幅度。"
+  - name: "Through Point"
+    type: "Point"
+    description: "選填的銜接曲線通過點。"
 outputs:
   - name: "Curve"
     type: "Curve"
@@ -38,6 +44,8 @@ outputs:
 ## 使用方式
 
 接上兩條 Curve，使用 Reverse From、Reverse To 選擇要銜接的端點。先以預設 Bulge 檢視結果，再依造型需要調整幅度或啟用 Match Curvature。輸出可與原曲線接續。
+
+End Bulge 可分別控制末端形狀幅度，Through Point 可選填參考通過點以調整銜接曲線。未指定 End Bulge 時沿用起始 Bulge。
 
 ## 輸入限制
 

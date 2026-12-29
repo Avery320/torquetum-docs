@@ -1,11 +1,11 @@
 ---
 title: "NURBS Curve"
-description: "以控制點、Degree 與 Periodic 建立 B-Spline Curve，並輸出長度與 Domain。"
+description: "由控制點、Degree、權重與 Knot Vector 建立 NURBS。"
 groupId: curve
 group: Curve
 groupOrder: 46
 category: "Create"
-order: 80
+order: 150
 inputs:
   - name: "Vertices"
     type: "Point List"
@@ -18,6 +18,12 @@ inputs:
     type: "Boolean"
     description: "建立週期曲線，使控制多邊形在接縫處循環。"
     defaultValue: "false"
+  - name: "Weights"
+    type: "Number List"
+    description: "選填，每個控制點一個正權重。"
+  - name: "Knots"
+    type: "Number List"
+    description: "選填，含節點重數的完整 Knot Vector，須與控制點數及次數相容。"
 outputs:
   - name: "Curve"
     type: "Curve"
@@ -37,6 +43,8 @@ outputs:
 預設 Degree 為 3，因此至少需要 4 個控制點。較少點數需明確降低 Degree，不會自動降階。Periodic 為 true 時使用週期建構，不需要為閉合另外重複第一個控制點。
 
 結果保留可重建的曲線定義，支援 Preview、Bake 與後續精確曲線操作。
+
+Weights 可指定每個控制點的正權重，未連接時使用非加權形式。Knots 可由 Knot Vector 提供完整節點序列，未提供時採核心預設節點。Degree 與 Periodic 必須和控制點數及節點序列相容。
 
 ## 輸入限制
 
