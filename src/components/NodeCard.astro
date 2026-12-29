@@ -3,6 +3,7 @@ import { ChevronDown } from "@lucide/astro";
 import { render, type CollectionEntry } from "astro:content";
 
 import nodeIcons from "@/assets/torquetum-ui/asterism-icons.json";
+import geometryNodeIcon from "@/assets/torquetum-ui/geometry-node.svg?raw";
 import GuideFields from "@/components/GuideFields.astro";
 
 interface Props {
@@ -29,7 +30,7 @@ const sections = [
     <span class="flex min-w-0 grow flex-col gap-2">
       <span class="text-muted-foreground text-[11px] leading-relaxed">{node.group}{node.category && ` / ${node.category}`}</span>
       <span class="flex items-start gap-2">
-        <span class="text-foreground mt-0.5 size-4 shrink-0" aria-hidden="true" set:html={icon ?? ""} />
+        <span class="text-foreground mt-0.5 size-4 shrink-0" aria-hidden="true" set:html={icon ?? geometryNodeIcon} />
         <span class="text-heading min-w-0 grow text-sm leading-snug font-medium break-words">{node.title}</span>
         <ChevronDown
           class="text-muted-foreground mt-0.5 size-3.5 shrink-0 transition-transform group-open/node-card:rotate-180"

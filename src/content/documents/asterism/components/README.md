@@ -6,9 +6,9 @@
 
 YAML frontmatter 以 `---` 起訖。填寫 `title`、`description`、`groupId`、`group`、`groupOrder`、`category` 與 `order`。`groupOrder` 為主題順序，`order` 為該主題內跨子分類的節點順序，兩者皆使用非負整數。分類、名稱與順序以 Asterism 的介面為準。沒有子分類的節點將 `category` 設為 `""`。
 
-按產品介面順序列出 `inputs`、`outputs` 和 `controls`。每個欄位填寫 `name`、`type`、`description`，有設定時加上 `defaultValue` 或 `options`。顯示值以字串填寫，例如 `"0"` 或 `"false"`。Control 描述節點上的設定，Input 描述接線插槽。具長度、面積與體積單位的欄位依 Project 長度單位計算，預設值記錄欄位顯示的數值。
+按產品介面順序列出 `inputs`、`outputs` 和 `controls`。每個欄位填寫 `name`、`type`、`description`，有設定時加上 `defaultValue` 或 `options`。顯示值以字串填寫，例如 `"0"` 或 `"false"`。Control 描述節點上的設定，Input 描述接線插槽。具物理量單位的欄位依 Project 長度單位換算（長度、面積、體積、面積二次矩及體積二次矩分別為長度單位的 1 至 5 次方），預設值記錄欄位顯示的數值。動態插槽記載編號起點、建立方式及資料形態。
 
-網站用 `groupId` 與 `title` 取得相符的 [SVG 圖示](../../../../assets/torquetum-ui/asterism-icons.json)。
+網站用 `groupId` 與 `title` 取得相符的 [SVG 圖示](../../../../assets/torquetum-ui/asterism-icons.json)，沒有個別圖示的節點沿用共用 Geometry Node 圖示。
 
 ## 操作說明
 
