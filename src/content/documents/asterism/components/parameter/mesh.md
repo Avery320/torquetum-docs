@@ -5,7 +5,7 @@ groupId: parameter
 group: Parameter
 groupOrder: 30
 category: Geometry Data
-order: 120
+order: 310
 inputs:
   - name: Mesh
     type: "Mesh Tree"

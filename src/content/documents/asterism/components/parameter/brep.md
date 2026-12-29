@@ -5,7 +5,7 @@ groupId: parameter
 group: Parameter
 groupOrder: 30
 category: Geometry Data
-order: 140
+order: 330
 inputs:
   - name: BRep
     type: "BRep Tree"

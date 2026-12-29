@@ -5,7 +5,7 @@ groupId: parameter
 group: Parameter
 groupOrder: 30
 category: Geometry Data
-order: 130
+order: 320
 inputs:
   - name: Surface
     type: "Surface Tree"

@@ -5,7 +5,7 @@ groupId: parameter
 group: Parameter
 groupOrder: 30
 category: Geometry Data
-order: 100
+order: 290
 inputs:
   - name: Plane
     type: "Plane Tree"

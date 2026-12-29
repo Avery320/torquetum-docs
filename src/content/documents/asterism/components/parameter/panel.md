@@ -1,20 +1,20 @@
 ---
-title: Panel
+title: "Panel"
+description: "顯示輸入的 Data Tree，並將原始資料傳遞至 Output。未連線時可編輯文字，輸出一筆 Text 資料。"
 groupId: parameter
 group: Parameter
 groupOrder: 30
-category: Create
+category: "Create"
 order: 40
-description: 顯示輸入的 Data Tree，並將原始資料傳遞至 Output。未連線時可編輯文字，輸出一筆 Text 資料。
 inputs:
-  - name: Input
+  - name: "Input"
     type: "Data Tree"
-    description: 以 Tree 方式接收要顯示與傳遞的資料；未連線時使用 Panel 中輸入的文字。
-    defaultValue: "空字串"
+    description: "以 Tree 方式接收要顯示與傳遞的資料；未連線時使用 Panel 中輸入的文字。"
+    defaultValue: ""
 outputs:
-  - name: Output
+  - name: "Output"
     type: "Data Tree"
-    description: 預設保留輸入的資料型別、分支路徑與順序；未連線時輸出一筆文字。
+    description: "預設保留輸入的資料型別、分支路徑與順序；未連線時輸出一筆文字。"
 ---
 
 ## 使用方式

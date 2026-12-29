@@ -5,7 +5,7 @@ groupId: parameter
 group: Parameter
 groupOrder: 30
 category: Workspace Reference
-order: 180
+order: 410
 outputs:
   - name: Curve
     type: "Curve Tree"
