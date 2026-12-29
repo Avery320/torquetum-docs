@@ -7,12 +7,9 @@ groupOrder: 80
 category: "Tree"
 order: 10
 inputs:
-  - name: "Tree 0"
+  - name: "Tree 0…"
     type: "Data Tree"
-    description: "第一個動態樹輸入。"
-  - name: "Tree 1"
-    type: "Data Tree"
-    description: "第二個動態樹輸入；接上最後一個插孔時會再新增下一個。"
+    description: "編號自 0 起的動態樹輸入。同 Path 的項目依插槽順序合併。"
 outputs:
   - name: "Tree"
     type: "Data Tree"

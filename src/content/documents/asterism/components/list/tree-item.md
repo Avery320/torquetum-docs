@@ -1,6 +1,6 @@
 ---
 title: "Tree Item"
-description: "依完整分支 Path 與零起算 Index 讀取 Data Tree 的單一項目。"
+description: "依完整分支 Path 及索引取得單一資料，可設定循環索引。"
 groupId: list
 group: List
 groupOrder: 80
@@ -16,8 +16,12 @@ inputs:
     defaultValue: "{0}"
   - name: "Index"
     type: "Number"
-    description: "分支內的項目索引，從 0 開始。"
+    description: "分支內零起算整數索引。"
     defaultValue: "0"
+  - name: "Wrap"
+    type: "Boolean"
+    description: "啟用時，按目標分支長度循環索引。"
+    defaultValue: "false"
 outputs:
   - name: "Value"
     type: "Value"
@@ -26,11 +30,11 @@ outputs:
 
 ## 使用方式
 
-若 `{0;2}` 分支包含 [A, B, C]，Path = `{0;2}`、Index = 1 時會輸出 B。結果可直接接入對應的幾何或資料操作。
+若 {0;2} 分支為 [A,B,C]，Path={0;2}、Index=1 取得 B。啟用 Wrap 後 Index=-1 取得 C，Index=3 取得 A。
 
 ## 輸入限制
 
-Index 必須為非負整數。路徑不存在或超出分支項目範圍時沒有對應資料。
+Index 須為整數。未啟用 Wrap 時，路徑或索引不存在便無對應資料。
 
 ## 相關 Node
 

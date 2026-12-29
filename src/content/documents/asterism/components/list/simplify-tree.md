@@ -11,7 +11,7 @@ inputs:
     type: "Data Tree"
     description: "待簡化的完整 Data Tree。"
   - name: "Front Only"
-    type: "Boolean"
+    type: "Boolean Tree"
     description: "啟用時只去除開頭連續相同的索引，關閉時檢查路徑中各個共同位置。全樹需一個布林值。"
     defaultValue: "false"
 outputs:

@@ -11,7 +11,7 @@ inputs:
     type: "Data Tree"
     description: "要調整路徑的完整 Data Tree。"
   - name: "Offset"
-    type: "Number"
+    type: "Number Tree"
     description: "有號整數偏移量，正數在尾端增加對應數量的 0，負數移除尾端層級。全樹共用單一值。"
     defaultValue: "-1"
 outputs:

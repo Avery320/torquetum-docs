@@ -5,7 +5,7 @@ groupId: list
 group: List
 groupOrder: 80
 category: "Remove"
-order: 250
+order: 470
 inputs:
   - name: "List"
     type: "Value List"

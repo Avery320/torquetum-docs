@@ -1,11 +1,11 @@
 ---
 title: "Insert Items"
-description: "在非負索引位置插入 Items，依項目與索引數量套用配對規則。"
+description: "在原清單的索引邊界插入資料，支援循環索引。"
 groupId: list
 group: List
 groupOrder: 80
 category: "Add"
-order: 230
+order: 450
 inputs:
   - name: "List"
     type: "Value List"
@@ -15,7 +15,11 @@ inputs:
     description: "要插入的項目，保留原資料型別。"
   - name: "Indexes"
     type: "Value List"
-    description: "可轉為非負整數的插入索引，以原清單位置為基準。"
+    description: "依原清單位置指定的插入邊界索引。"
+  - name: "Wrap"
+    type: "Boolean"
+    description: "允許在原清單的插入邊界循環索引。"
+    defaultValue: "false"
 outputs:
   - name: "List"
     type: "Value List"
@@ -24,18 +28,11 @@ outputs:
 
 ## 使用方式
 
-- 一個 Item、多個 Indexes：同一項目插入多個位置，核心先排序索引。
-- 多個 Items、一個 Index：全部項目依順序插入該位置。
-- 多個 Items、同數量 Indexes：逐對插入，Indexes 必須非遞減排序。
-- 其他數量不相符時回報錯誤；兩個清單都空時不插入。
-
-索引等於原 List 長度可加在末端。核心依已插入數量調整後續位置，不會覆寫原項目。清單容器複製後操作，不修改上游。
+一個 Item 可插入多個位置；多個 Items 與一個 Index 時將全部項目依序插入；Items 與 Indexes 同數量則逐一配對，索引須非遞減排列。Index 等於原清單長度時插入末端。
 
 ## 輸入限制
 
-索引須非負整數，重複索引可以插入多筆。超過可插入範圍的索引會略過，不自動延伸空白項目。
-
-此節點沒有獨立的幾何 Preview 或 Bake；輸出若全是幾何，可再接 Geometry 參數來預覽或 Bake。
+Indexes 須為整數。未啟用 Wrap 時使用非負索引，超出可插入位置的索引會略過；Wrap 開啟時可用包含末端邊界的有效範圍循環取位。
 
 ## 相關 Node
 
