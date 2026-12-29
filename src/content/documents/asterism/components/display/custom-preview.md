@@ -5,7 +5,7 @@ groupId: display
 group: Display
 groupOrder: 70
 category: "Preview"
-order: 40
+order: 120
 inputs:
   - name: "Geometry"
     type: "Geometry"

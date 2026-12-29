@@ -5,7 +5,7 @@ groupId: display
 group: Display
 groupOrder: 70
 category: "Preview"
-order: 60
+order: 140
 inputs:
   - name: "Points"
     type: "Point List"
