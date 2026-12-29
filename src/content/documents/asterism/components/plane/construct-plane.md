@@ -10,7 +10,7 @@ inputs:
   - name: "Origin"
     type: "Point"
     description: "Plane 原點。"
-    defaultValue: "(0, 0, 0)"
+    defaultValue: "{\"kind\": \"point\", \"value\": [0, 0, 0]}"
   - name: "Normal"
     type: "Vector"
     description: "Plane 的 Z 軸方向，建立時會單位化。"

@@ -10,7 +10,7 @@ inputs:
   - name: "Origin"
     type: "Point"
     description: "建立 Plane 的位置；未連線時使用世界原點。"
-    defaultValue: "(0, 0, 0)"
+    defaultValue: "{\"kind\": \"point\", \"value\": [0, 0, 0]}"
 outputs:
   - name: "Plane"
     type: "Plane"
