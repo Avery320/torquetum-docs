@@ -59,7 +59,14 @@ Asterism 使用節點與 Data Tree 組織幾何參數及運算，透過 Workspac
 
 - 在空白處雙擊或按 Space 開啟元件搜尋。搜尋支援名稱、分類、功能說明及拼字容錯，結果附元件圖示，可用方向鍵及 Enter 或滑鼠新增。Workbench 的指令搜尋沿用相同搜尋規則。
 - 滑鼠右鍵拖曳或觸控板滑動可平移，滾輪或雙指捏合可縮放，左鍵拖曳空白處可框選。右側工具列提供 Zoom All、Zoom Selected 及 Minimap。Minimap 尺寸為 120 × 120 px，可拖曳視窗範圍或雙擊定位。節點右鍵可選 Locate Upstream／Downstream，檢視相連的上下游節點。
+- 大量元件會依 Canvas 縮放倍率與可視範圍自動精簡呈現。放大並移至元件所在位置即可恢復詳細控制，原有的元件位置、選取範圍及接線維持一致。
 - Desktop App 可從 Asterism 頁籤右側的 Open Asterism in Window 切換至獨立視窗，關閉後返回 Dock。兩種視窗共用同一個 Project 的節點圖、Undo／Redo 與預覽，切換視窗及調整 Dock 尺寸時維持 Canvas 中心與縮放倍率。
+
+#### Graph 求值
+
+- 重新開啟已有節點的 Project 時先還原 Graph。Asterism 會顯示 Graph ready 或 Saved preview，使用工具列的 **Run Asterism** 開始求值。完成後編輯參數或連線會自動更新受影響的節點。需要 Bake、幾何交換或啟動 Flow 時，須先取得 Graph 的求值結果。
+- Run 或批次編輯觸發大量資料求值時，Working 對話框顯示進度與目前處理的節點，工作區操作暫停。使用 **Cancel** 中止該輪運算，清理完成後即可繼續編輯，或選擇 Run 重新求值。
+- Flow 使用各事件來源上的 Run Flow、Trigger 與 Stop Flow。移除節點或修改接線時，Graph 會停止執行中的 Flow 並清理來源的暫態輸出，再一起更新受影響的資料。完成修改後可重新啟動需要的事件來源。
 
 #### Data Tree
 
@@ -70,7 +77,8 @@ Asterism 使用節點與 Data Tree 組織幾何參數及運算，透過 Workspac
 #### Graph 組織
 
 - 使用 [Relay](../asterism/nodes/parameter/index.html#relay) 與 [Receiver](../asterism/nodes/parameter/index.html#receiver) 整理接線。連接埠右鍵選單可直接插入 Relay 或建立 Receiver。
-- 選取相容的 Dataflow 節點並使用 Cluster Selection 建立 [Cluster](../asterism/nodes/parameter/index.html#cluster)，系統依接線建立外部接口。可使用 Expand Cluster 恢復展開的節點。
+- 選取相容的 Dataflow 節點並使用 Cluster Selection 建立 [Cluster](../asterism/nodes/parameter/index.html#cluster)，系統依接線建立外部接口。使用 Expand Cluster 可展開內部節點並恢復原有的外部連線與動態插槽順序。
+- 複製、剪下與貼上選取的子圖時，系統一併處理其內部連線。貼上的節點及其受影響的依賴使用同一批求值，可透過 Undo／Redo 還原批次編輯。
 - [Data Dam](../asterism/nodes/parameter/index.html#data-dam) 可手動或依秒數更新下游的 Data Tree，適合控制預覽及運算結果的更新頻率。
 
 [Asterism 元件指南 →](../asterism/nodes/index.html)

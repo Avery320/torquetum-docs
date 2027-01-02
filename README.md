@@ -4,7 +4,7 @@ Torquetum 的操作指南、整合功能及版本說明。
 
 ## Document
 
-[Torquetum](src/pages/integrations/torquetum/index.astro) 說明可視化、機器人整合與幾何建構功能。
+[Torquetum](src/pages/integrations/torquetum/index.astro) 說明 Project、Workspace、幾何建模、Asterism 操作與機器人整合功能。
 
 [Asterism 節點指南](src/content/documents/asterism/components/) 說明節點功能、輸入、輸出及操作方式。
 

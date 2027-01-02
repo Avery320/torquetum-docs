@@ -18,7 +18,7 @@ outputs:
 
 ## 使用方式
 
-在 Canvas 選取一組 Dataflow 節點，按右鍵選擇 Cluster Selection。系統依原接線建立外部資料端口，內部仍使用相同的節點求值器與 Data Tree。選取 Cluster 後使用 Expand Cluster 即可展開局部圖並重建接線。Cluster 定義會隨專案文件保存。
+在 Canvas 選取一組 Dataflow 節點，按右鍵選擇 Cluster Selection。系統依原接線建立外部資料端口，內部仍使用相同的節點求值器與 Data Tree。選取 Cluster 後使用 Expand Cluster 即可展開局部圖，保留外部連線、動態插槽及原有的多輸入接線順序。Cluster 可複製至同一 Graph，各實例依自己的輸入獨立求值。Cluster 定義會隨 `.tor` 專案文件保存。
 
 ## 輸入限制
 
