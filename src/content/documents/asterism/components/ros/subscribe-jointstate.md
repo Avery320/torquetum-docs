@@ -26,7 +26,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。輸入機器人使用的 JointState Topic，按 Subscribe。可把 Joints 接到 IK 的 Robot Preview 或 MoveAbsJ。需要套用姿態到 Project 模型時，可在 Robot Preview 按 Apply。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。輸入機器人使用的 JointState Topic，按 Subscribe。可把 Joints 接到 IK 的 Robot Preview 或 MoveAbsJ。需要套用姿態到 Project 模型時，可在 Robot Preview 按 Apply。
 
 更換 Topic 或輸入參數後再次按 Subscribe，重新建立訂閱。按 Stop 可停止更新。右鍵選 Bake 可將對應 Topic 加入 Display。
 

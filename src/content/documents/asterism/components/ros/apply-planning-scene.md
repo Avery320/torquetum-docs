@@ -29,7 +29,7 @@ controls:
 
 ## 使用方式
 
-先將 Bridge 連到具有規劃場景 Service 的 MoveIt 系統。接入工件或治具等幾何，設定 Service 與 Frame，按 Apply 將目前資料送入 MoveIt。可用 Subscribe PlanningScene 檢查場景中的結果。需要移除本節點的物件時按 Remove。
+先將 Bridge 連到具有規劃場景 Service 的 MoveIt 系統。接入工件或治具等幾何，設定 Service 與 Frame。若 Graph 尚待求值，使用 Run Asterism，完成後按 Apply 將目前資料送入 MoveIt。可用 Subscribe PlanningScene 檢查場景中的結果。需要移除本節點的物件時按 Remove。
 
 ## 輸入限制
 

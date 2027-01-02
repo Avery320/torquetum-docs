@@ -48,7 +48,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。接入設計幾何，設定 Topic、Frame 與 QoS，按 Publish 送出 MarkerArray。可在其他 ROS2 可視化工具或 Torquetum Display 檢視訊息中的各個 Marker。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。接入設計幾何，設定 Topic、Frame 與 QoS，按 Publish 送出 MarkerArray。可在其他 ROS2 可視化工具或 Torquetum Display 檢視訊息中的各個 Marker。
 
 修改輸入後再次按 Publish，更新發布內容。右鍵選 Bake 可將對應的 Topic 加入 Display，以同一 ROS 連線檢視訂閱結果。按 Stop 釋放此節點所發布的來源。
 

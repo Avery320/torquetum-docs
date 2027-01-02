@@ -33,7 +33,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。指定 MoveIt 回報場景的 Topic，例如 /monitored_planning_scene，按 Subscribe。可觀察外部碰撞物件的新增、變更與移除，並依需要使用 Geometry 資料。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。指定 MoveIt 回報場景的 Topic，例如 /monitored_planning_scene，按 Subscribe。可觀察外部碰撞物件的新增、變更與移除，並依需要使用 Geometry 資料。
 
 更換 Topic 或輸入參數後再次按 Subscribe，重新建立訂閱。按 Stop 可停止更新。右鍵選 Bake 可將對應 Topic 加入 Display。若要保存目前已解析的幾何資料，可再使用 Bake Geometry 或 Bake Geometry Tree。
 

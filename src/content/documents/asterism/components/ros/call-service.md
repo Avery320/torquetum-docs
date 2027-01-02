@@ -31,7 +31,7 @@ controls:
 
 ## 使用方式
 
-連線 ROS2 後，設定 Service 名稱及 Service Type，填寫其 Request 欄位，例如可對已存在的 `/example_service` 使用 `std_srvs/srv/Trigger` 與 `{}`。按 Call 送出請求，將 Response 接到 Panel 檢視回應。
+連線 ROS2 後，設定 Service 名稱及 Service Type，填寫其 Request 欄位，例如可對已存在的 `/example_service` 使用 `std_srvs/srv/Trigger` 與 `{}`。若 Graph 尚待求值，先使用 Run Asterism。完成後按 Call 送出請求，將 Response 接到 Panel 檢視回應。
 
 ## 輸入限制
 

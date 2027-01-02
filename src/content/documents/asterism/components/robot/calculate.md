@@ -34,11 +34,11 @@ controls:
 
 ## 使用方式
 
-接入 Program，或直接以 Settings 及依序排列的 Instruction 建立程式，然後按 Run。確認 Status 成功後，可透過 Playback 檢視軌跡，也可接入 Publish Path 將結果作為 ROS2 路徑發布。
+接入 Program，或直接以 Settings 及依序排列的 Instruction 建立程式。若 Graph 尚待求值，使用工具列的 Run Asterism，完成後再按 Calculate 元件上的 Run 執行 OLP 求解。確認 Status 成功後，可透過 Playback 檢視軌跡，也可接入 Publish Path 將結果作為 ROS2 路徑發布。
 
 ## 輸入限制
 
-須有機器人及至少一項有效指令。當 Program 已連線時，以其內容為準。改變程式後應重新 Run，才能取得相符的新軌跡。
+須有機器人及至少一項有效指令。當 Program 已連線時，以其內容為準。重開 Graph 或改變程式後應重新執行 Calculate 的 Run，才能取得相符的新軌跡。
 
 ## 相關 Node
 

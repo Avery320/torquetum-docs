@@ -48,7 +48,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。可從 Construct Point、Divide Curve 或曲面取樣取得點資料，接入 Point，再設定 Topic 與 Frame 後按 Publish。輸出訊息為 XYZ 點雲，使用公尺座標。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。可從 Construct Point、Divide Curve 或曲面取樣取得點資料，接入 Point，再設定 Topic 與 Frame 後按 Publish。輸出訊息為 XYZ 點雲，使用公尺座標。
 
 修改輸入後再次按 Publish，更新發布內容。右鍵選 Bake 可將對應的 Topic 加入 Display，以同一 ROS 連線檢視訂閱結果。按 Stop 釋放此節點所發布的來源。
 

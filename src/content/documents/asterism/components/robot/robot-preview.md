@@ -28,7 +28,7 @@ controls:
 
 ## 使用方式
 
-接入 Joint 或一個移動指令，按 Apply 讓 Workspace 的機器人模型前往相應姿態。也可以把 Subscribe JointState 所收到的關節姿態接到 Joints。
+接入 Joint 或一個移動指令，完成 Graph 求值後按 Apply 讓 Workspace 的機器人模型前往相應姿態。也可以把 Subscribe JointState 所收到的關節姿態接到 Joints。
 
 ## 輸入限制
 

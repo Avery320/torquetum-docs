@@ -19,7 +19,7 @@
 
 ## <span id="section-02"></span>02 / Topics & Display
 
-透過 ROS Topics 選擇 Topic，使用 Add Topic 加入 Station Tree 的 Display。Inspector 顯示該 Topic 的資訊與屬性。
+透過 ROS Topics 選擇 Topic，使用 Add Topic 加入 Station Tree 的 Display。Inspector 顯示該 Topic 的資訊與屬性。使用 Asterism 的 Subscribe 元件時，若重新開啟專案或取消求值後 Graph 尚待求值，先 Run Asterism，再按 Subscribe。
 
 ### Supported Messages
 
@@ -42,7 +42,7 @@
 
 ## <span id="section-03"></span>03 / Publish
 
-在 Workspace 或 Station Tree 選取資料後，可由 ROS2 Ribbon 的 Publish 群組發布。Asterism 亦可直接從資料流中發布相同類型的訊息。
+在 Workspace 或 Station Tree 選取資料後，可由 ROS2 Ribbon 的 Publish 群組發布。Asterism 亦可直接從資料流中發布相同類型的訊息，重新開啟或取消 Graph 求值後，須先 Run Asterism，再執行元件的 Publish。
 
 ### Publish Messages
 
@@ -85,4 +85,4 @@ Publish 共用 Durability、Reliability、History 與 Depth，並依幾何快照
 | Send Action | 指定 Action 名稱、型別與 Goal，送出執行請求並取得結果。 |
 | MoveIt Plan & Execute | 使用目標關節姿態及 Planning Group 送出規劃與執行請求。 |
 
-Call Service 與 Send Action 可從指令搜尋或 Asterism 操作。Asterism 的 Action 元件提供 Feedback、Result、Status 與 Cancel。MoveIt 的規劃與執行可透過 Robot Control 與 Asterism 使用。可用服務與動作依所連線的 ROS 2 系統及 Bridge 設定而定。
+Call Service 與 Send Action 可從指令搜尋或 Asterism 操作。使用 Asterism 時，先完成 Graph 求值以取得目前的 Request 或 Goal。Asterism 的 Action 元件提供 Feedback、Result、Status 與 Cancel。MoveIt 的規劃與執行可透過 Robot Control 與 Asterism 使用。可用服務與動作依所連線的 ROS 2 系統及 Bridge 設定而定。

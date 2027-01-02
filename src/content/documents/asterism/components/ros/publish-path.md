@@ -51,7 +51,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。將一系列 Plane 接入。若路徑來自機器人離線程式，則接入 Calculate 的 Result。設定 Topic、Frame 後按 Publish，送出依順序排列的 ROS2 Path。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。將一系列 Plane 接入。若路徑來自機器人離線程式，則接入 Calculate 的 Result。設定 Topic、Frame 後按 Publish，送出依順序排列的 ROS2 Path。
 
 修改輸入後再次按 Publish，更新發布內容。右鍵選 Bake 可將對應的 Topic 加入 Display，以同一 ROS 連線檢視訂閱結果。按 Stop 釋放此節點所發布的來源。
 

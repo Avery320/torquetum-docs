@@ -30,7 +30,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。輸入要接收的 MarkerArray Topic，按 Subscribe。可使用 Preview 檢視轉換後的幾何，也可以連接 Geometry 參數或後續節點處理。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。輸入要接收的 MarkerArray Topic，按 Subscribe。可使用 Preview 檢視轉換後的幾何，也可以連接 Geometry 參數或後續節點處理。
 
 更換 Topic 或輸入參數後再次按 Subscribe，重新建立訂閱。按 Stop 可停止更新。右鍵選 Bake 可將對應 Topic 加入 Display。若要保存目前已解析的幾何資料，可再使用 Bake Geometry 或 Bake Geometry Tree。
 

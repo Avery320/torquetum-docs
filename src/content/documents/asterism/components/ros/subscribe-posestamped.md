@@ -30,7 +30,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。指定 PoseStamped Topic、按 Subscribe，再以 Plane 接入後續的幾何或 IK 節點。例如可檢查外部提供之 TCP 位置和方向。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。指定 PoseStamped Topic、按 Subscribe，再以 Plane 接入後續的幾何或 IK 節點。例如可檢查外部提供之 TCP 位置和方向。
 
 更換 Topic 或輸入參數後再次按 Subscribe，重新建立訂閱。按 Stop 可停止更新。右鍵選 Bake 可將對應 Topic 加入 Display。若要保存目前已解析的幾何資料，可再使用 Bake Geometry 或 Bake Geometry Tree。
 

@@ -30,7 +30,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。指定 PoseArray Topic 後按 Subscribe。Pose 的位置及方向會轉換至 Project，可將結果接到 Plane 或 List 類別的節點。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。指定 PoseArray Topic 後按 Subscribe。Pose 的位置及方向會轉換至 Project，可將結果接到 Plane 或 List 類別的節點。
 
 更換 Topic 或輸入參數後再次按 Subscribe，重新建立訂閱。按 Stop 可停止更新。右鍵選 Bake 可將對應 Topic 加入 Display。若要保存目前已解析的幾何資料，可再使用 Bake Geometry 或 Bake Geometry Tree。
 

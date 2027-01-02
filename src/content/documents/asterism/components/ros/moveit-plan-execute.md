@@ -35,7 +35,7 @@ controls:
 
 ## 使用方式
 
-在 Project 連線可執行 MoveIt Action 的 ROS2 系統。以 IK 的 Joint 建立目標姿態，接到 Joints，指定 Planning Group。確認所連線的規劃群組、目標姿態及碰撞場景後，按 Plan & Execute 送出實際的規劃與執行請求。可從 Feedback、Result、Status 觀察結果。
+在 Project 連線可執行 MoveIt Action 的 ROS2 系統。以 IK 的 Joint 建立目標姿態，接到 Joints，指定 Planning Group。若 Graph 尚待求值，先使用 Run Asterism。確認所連線的規劃群組、目標姿態及碰撞場景後，按 Plan & Execute 送出實際的規劃與執行請求。可從 Feedback、Result、Status 觀察結果。
 
 ## 輸入限制
 

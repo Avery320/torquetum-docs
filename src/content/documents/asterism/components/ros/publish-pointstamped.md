@@ -48,7 +48,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。將 Construct Point 或其他單一點輸出接入，設定 Topic 與 Frame，按 Publish 送出 PointStamped。在 ROS2 的接收端可取得帶 header 的三維點。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。將 Construct Point 或其他單一點輸出接入，設定 Topic 與 Frame，按 Publish 送出 PointStamped。在 ROS2 的接收端可取得帶 header 的三維點。
 
 修改輸入後再次按 Publish，更新發布內容。右鍵選 Bake 可將對應的 Topic 加入 Display，以同一 ROS 連線檢視訂閱結果。按 Stop 釋放此節點所發布的來源。
 

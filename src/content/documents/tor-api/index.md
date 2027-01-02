@@ -13,6 +13,8 @@ Grasshopper 可使用 [Nuncius](https://github.com/Avery320/nuncius) 進行配�
 
 Geometry Collection 使用公尺制的 Project 座標，以分支 Path 與 Items 保存混合幾何。Input／Output 連接埠的 Flatten、Graft、Simplify 會改變求值後的樹結構，外部程式可依原有 Collection 格式接收結果。
 
+HTTP 介面使用 V0.0，目前 Geometry Collection 支援 `schemaVersion` 0.0 及 0.1。0.1 擴充精確 Circle、Arc、NURBS，以及保留三角面、四邊面、頂點法向量與顏色的 Mesh。外部程式可透過 `GET /v0.0/project` 的 `collectionVersions` 和 `kinds` 確認相容的格式。
+
 ## 03 / API Reference
 
 完整 HTTP 請求、授權、回執、幾何型別與傳輸限制由 Torquetum API 儲存庫維護。

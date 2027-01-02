@@ -48,7 +48,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。接入一個幾何物件，例如 Sphere 或 Line，指定 Topic 和 Frame，按 Publish。需要同時送出多個獨立的 Marker 時，可改用 Publish MarkerArray。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。接入一個幾何物件，例如 Sphere 或 Line，指定 Topic 和 Frame，按 Publish。需要同時送出多個獨立的 Marker 時，可改用 Publish MarkerArray。
 
 修改輸入後再次按 Publish，更新發布內容。右鍵選 Bake 可將對應的 Topic 加入 Display，以同一 ROS 連線檢視訂閱結果。按 Stop 釋放此節點所發布的來源。
 

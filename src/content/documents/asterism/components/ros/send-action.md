@@ -40,7 +40,7 @@ controls:
 
 ## 使用方式
 
-建立 Project ROS2 連線後，確認所要呼叫的 Action 名稱、型別與 Goal 欄位，按 Send 送出目標。可使用 Feedback 檢視執行進度，使用 Result 和 Status 檢查執行結果。需要取消正在執行的 Goal 時按 Cancel。
+建立 Project ROS2 連線後，確認所要呼叫的 Action 名稱、型別與 Goal 欄位。若 Graph 尚待求值，先使用 Run Asterism。完成後按 Send 送出目標。可使用 Feedback 檢視執行進度，使用 Result 和 Status 檢查執行結果。需要取消正在執行的 Goal 時按 Cancel。
 
 ## 輸入限制
 

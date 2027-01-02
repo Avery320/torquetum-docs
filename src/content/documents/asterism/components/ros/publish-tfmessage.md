@@ -40,7 +40,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。以 Frame 命名 Project 中的各座標，設定對應的 Parent Frame，再將 Frame 資料接入此節點。按 Publish 後，節點透過 /tf 發布這些父子相對轉換。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。以 Frame 命名 Project 中的各座標，設定對應的 Parent Frame，再將 Frame 資料接入此節點。按 Publish 後，節點透過 /tf 發布這些父子相對轉換。
 
 修改輸入後再次按 Publish，更新發布內容。右鍵選 Bake 可將對應的 Topic 加入 Display，以同一 ROS 連線檢視訂閱結果。按 Stop 釋放此節點所發布的來源。
 

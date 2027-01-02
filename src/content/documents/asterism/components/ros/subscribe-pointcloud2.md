@@ -30,7 +30,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。指定 PointCloud2 Topic，例如 /points。按 Subscribe 後，根據訊息的座標與 x、y、z 欄位取得點資料，可接入其他 Point 節點進一步操作。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。指定 PointCloud2 Topic，例如 /points。按 Subscribe 後，根據訊息的座標與 x、y、z 欄位取得點資料，可接入其他 Point 節點進一步操作。
 
 更換 Topic 或輸入參數後再次按 Subscribe，重新建立訂閱。按 Stop 可停止更新。右鍵選 Bake 可將對應 Topic 加入 Display。若要保存目前已解析的幾何資料，可再使用 Bake Geometry 或 Bake Geometry Tree。
 

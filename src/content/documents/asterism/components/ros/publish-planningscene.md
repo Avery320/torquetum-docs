@@ -48,7 +48,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。將工件、治具等碰撞幾何接入，確認 Frame 與 MoveIt 規劃場景的座標關係，設定 Topic 後按 Publish。可 Bake 對應的 monitored_planning_scene 到 Display，檢視 MoveIt 回報的場景。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。將工件、治具等碰撞幾何接入，確認 Frame 與 MoveIt 規劃場景的座標關係，設定 Topic 後按 Publish。可 Bake 對應的 monitored_planning_scene 到 Display，檢視 MoveIt 回報的場景。
 
 修改輸入後再次按 Publish，更新發布內容。右鍵選 Bake 可將對應的 Topic 加入 Display，以同一 ROS 連線檢視訂閱結果。按 Stop 釋放此節點所發布的來源。
 

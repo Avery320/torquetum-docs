@@ -38,3 +38,5 @@ pnpm dev
 `pnpm build:studio <輸出目錄>` 產生供 Studio 載入的靜態文件。Document 總覽與 Studio 側欄共用 [navigation.mjs](navigation.mjs) 中的頁面名稱、順序、路徑及分類。
 
 圖示、字型及共用樣式的快照存放於 `src/assets/torquetum-ui/`，隨文件網站獨立建置。
+
+Torquetum 主專案透過 Git submodule 固定本文件站的版本，Studio 的 Web 與 Desktop 建置共用這份操作指南。更新指南後，可在主專案執行 `pnpm --filter @torquetum/studio prepare:assets` 重新產生內嵌文件。模組的開發 API Reference 由 Torquetum 各 TypeScript 套件的 TypeDoc 管理。

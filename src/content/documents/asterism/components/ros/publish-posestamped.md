@@ -48,7 +48,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。以 Plane 表達位姿，例如工具中心位置與方向。設定 Topic 和 Frame 後按 Publish，將 Plane 原點與姿態轉換為 ROS2 Pose 的 position 與 orientation。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。以 Plane 表達位姿，例如工具中心位置與方向。設定 Topic 和 Frame 後按 Publish，將 Plane 原點與姿態轉換為 ROS2 Pose 的 position 與 orientation。
 
 修改輸入後再次按 Publish，更新發布內容。右鍵選 Bake 可將對應的 Topic 加入 Display，以同一 ROS 連線檢視訂閱結果。按 Stop 釋放此節點所發布的來源。
 

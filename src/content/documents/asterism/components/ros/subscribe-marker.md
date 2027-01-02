@@ -30,7 +30,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。指定 Marker Topic 與所需的 Project Frame，按 Subscribe。接收端會依照 Marker 的 namespace、ID 及更新動作維護收到的幾何。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。指定 Marker Topic 與所需的 Project Frame，按 Subscribe。接收端會依照 Marker 的 namespace、ID 及更新動作維護收到的幾何。
 
 更換 Topic 或輸入參數後再次按 Subscribe，重新建立訂閱。按 Stop 可停止更新。右鍵選 Bake 可將對應 Topic 加入 Display。若要保存目前已解析的幾何資料，可再使用 Bake Geometry 或 Bake Geometry Tree。
 

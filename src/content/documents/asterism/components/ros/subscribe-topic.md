@@ -30,7 +30,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。指定 Topic 與 Message Type，例如 `/chatter` 和 `std_msgs/msg/String`，然後按 Subscribe。接入 Panel 可檢視收到的文字訊息欄位。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。指定 Topic 與 Message Type，例如 `/chatter` 和 `std_msgs/msg/String`，然後按 Subscribe。接入 Panel 可檢視收到的文字訊息欄位。
 
 更換 Topic 或輸入參數後再次按 Subscribe，重新建立訂閱。按 Stop 可停止更新。右鍵選 Bake 可將對應 Topic 加入 Display。
 

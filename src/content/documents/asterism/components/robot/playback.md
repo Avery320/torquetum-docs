@@ -50,7 +50,7 @@ controls:
 
 ## 使用方式
 
-從 Calculate 連接 Result，使用 Play 啟動 Project 的 OLP 播放。若有 [Gripper](../simulation/gripper.md)、[Extruder](../simulation/extruder.md) 或其他 Workcell 定義，將 Device／Process 輸出接到 Devices / Processes，即可同時播放機器人及虛擬設備。
+從 Calculate 連接已完成求解的 Result，使用 Play 啟動 Project 的 OLP 播放。重新開啟專案後，先完成 Graph 求值及 Calculate 元件的 Run。若有 [Gripper](../simulation/gripper.md)、[Extruder](../simulation/extruder.md) 或其他 Workcell 定義，將 Device／Process 輸出接到 Devices / Processes，即可同時播放機器人及虛擬設備。
 
 若使用 Flow，將 Start 的 Action 接到 In，並將 Done 接至下一個 Action 或另一次 Playback。多段程序依序共享同一 Workcell Run 的工件、訊號及時間。使用 Pause、Playback Time 或 OLP Playback 面板檢視既有時間點的機器人與製程狀態。
 

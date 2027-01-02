@@ -21,7 +21,7 @@ controls:
 
 ## 使用方式
 
-先在 Project 建立 ROS2 Bridge 連線。按 Subscribe 後，節點讀取 Project 的 Frame 關係，其中已接收的 /tf 與 /tf_static 會隨資料更新。可透過 Preview 檢視能解析到 Project 的 Frame 座標標註。
+在 Project 建立 ROS2 Bridge 連線。若 Graph 尚待求值，先使用 Run Asterism。按 Subscribe 後，節點讀取 Project 的 Frame 關係，其中已接收的 /tf 與 /tf_static 會隨資料更新。可透過 Preview 檢視能解析到 Project 的 Frame 座標標註。
 
 按 Stop 停止此節點的更新。右鍵 Bake 可將 TF Topic 加入 Display。
 
