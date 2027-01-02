@@ -43,6 +43,6 @@ controls:
 
 ## 使用方式
 
-設定要監聽的 DO 或 DI，使用 Run Flow 開始監聽，再啟動會產生訊號的 Workcell Flow。例如 Sensor 的 DI 2 變化後，將 Value 接到 Boolean Gate，依工件進入／離開感測區域分流。
+設定要監聽的 DO 或 DI，完成 Graph 求值後使用 Run Flow 開始監聽，再啟動會產生訊號的 Workcell Flow。例如 Sensor 的 DI 2 變化後，將 Value 接到 Boolean Gate，依工件進入／離開感測區域分流。
 
 只有實際值變化的 live 事件會觸發 Action。回看已記錄的時間會還原訊號，但歷史事件不會重新觸發動作。

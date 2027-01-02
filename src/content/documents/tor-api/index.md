@@ -9,7 +9,7 @@ Grasshopper 可使用 [Nuncius](https://github.com/Avery320/nuncius) 進行配�
 - **[Geometry Input](../asterism/nodes/exchange/index.html#geometry-input)** — 外部程式發送 Geometry Collection 至指定 ID，Asterism 使用相同 ID 按 Read 取用，必要時再 Bake 到 Station。
 - **[Geometry Output](../asterism/nodes/exchange/index.html#geometry-output)** — 接入幾何後按 Send，外部程式讀取指定 ID 的快照並確認該次接收。
 
-若重新開啟專案後 Asterism 尚待求值，請先按 Run 完成求值，再透過 Send 發送 Graph 的幾何結果。
+若重新開啟專案或取消求值後 Asterism 尚待求值，可先按 Read 接收外部資料，再使用 Run Asterism 更新 Graph。Send 使用已完成求值的幾何結果。
 
 Geometry Collection 使用公尺制的 Project 座標，以分支 Path 與 Items 保存混合幾何。Input／Output 連接埠的 Flatten、Graft、Simplify 會改變求值後的樹結構，外部程式可依原有 Collection 格式接收結果。
 

@@ -26,7 +26,7 @@ controls:
 
 ## 使用方式
 
-將 Expression Parameter 或 Predicate 的輸出接入 Expression，在 Variables 中指定變數名稱（例如 x,y），節點依名稱建立對應輸入。接入有限數值，未接線的變數可引用同名 Constant。
+將 Expression Parameter 或 Predicate 的輸出接入 Expression，在 Variables 中指定變數名稱（例如 x,y），節點依名稱建立對應輸入。每筆算式與變數依 Data Tree 規則配對。變數優先使用對應的接線資料，未取得數值時可引用同文件內啟用的同名 Constant。
 
 ## 輸入限制
 

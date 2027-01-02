@@ -30,4 +30,4 @@ controls:
 
 ## 使用方式
 
-選擇事件類型並使用 Run Flow，於 Workspace 操作後觸發 Action。將 Event 接到 Get Event Data 可取得相應事件資料。
+選擇事件類型，完成 Graph 求值後使用 Run Flow，於 Workspace 操作後觸發 Action。將 Event 接到 Get Event Data 可取得相應事件資料。

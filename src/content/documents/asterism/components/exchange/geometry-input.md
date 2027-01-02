@@ -24,7 +24,7 @@ controls:
 
 以 Grasshopper 為例，先把已配對的 Project 和 Collection 接到 Nuncius 的 Send Geometry。填入 ID，例如 `fixture`，用接到 Send 的 Grasshopper Button 送出。接著在 Asterism 的 Geometry Input 填同一個 ID，按 Read。發送端可以先送達，接收節點之後再建立。
 
-按 Read 會把暫存資料交給節點，並釋放該筆待讀資料。之後可用相同 ID 接收更新。要存成 Station 物件時，再執行 Bake 或 Bake Geometry Tree。
+按 Read 會把暫存資料交給節點，並釋放該筆待讀資料。若 Graph 尚待求值，需要再按 Run Asterism 更新下游結果。之後可用相同 ID 接收更新。要存成 Station 物件時，完成求值後再執行 Bake 或 Bake Geometry Tree。
 
 在此節點的 Geometry 輸出連接埠按右鍵可設定 Flatten、Graft、Simplify，改變接收到的 Data Tree 結構。
 

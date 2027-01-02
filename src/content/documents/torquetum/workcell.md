@@ -39,7 +39,7 @@ Workcell 使用 OLP 計算的關節取樣及共同時間軸。原有碰撞檢查
 | Gripper (Device) → Playback (Devices / Processes) | Playback (Error) → 錯誤處理 |
 | Construct Plane → Move Object (Target Plane) | |
 
-使用 Start 上的 Run Flow 啟動。Robot Program 及 Workcell 狀態使用同一個 Project 播放時間，Playback 的 Done 待該次程序完成後才繼續後方的 Action。多個相連的 Playback 可依序執行各自已求解的程序，共用同一 Run 的工件與 I/O。
+重新開啟專案或取消 Graph 求值後，先使用 Run Asterism 完成求值，再使用 Start 上的 Run Flow 啟動。Robot Program 及 Workcell 狀態使用同一個 Project 播放時間，Playback 的 Done 待該次程序完成後才繼續後方的 Action。多個相連的 Playback 可依序執行各自已求解的程序，共用同一 Run 的工件與 I/O。修改製程參數或接線後，需重新啟動已停止的 Workcell Flow。
 
 設備也可先由 Register Device 註冊，再用 Set Signal、Wait Signal、On Signal Changed 與 Flow 邏輯獨立協調。使用具唯一 ID 的設備定義，同一 Run 內可透過原 ID 持續操作。
 

@@ -14,4 +14,6 @@ YAML frontmatter 以 `---` 起訖。填寫 `title`、`description`、`groupId`�
 
 從讀者要完成的操作開始，交代上游節點、接線方式及預期輸出。需要時補充單位、數值範圍、幾何條件、List／Data Tree 行為及一個可重現的範例。欄位規格放在卡片資料，正文聚焦於操作。相關節點使用相對連結。
 
+共用的 Graph 求值、Canvas、預覽及 Flow 生命週期由 Torquetum 的 [Geometry & Modeling 指南](../../torquetum/geometry-modeling.md) 說明。依賴求值結果的元件應交代使用 Run Asterism 的時機，個別元件聚焦自己的操作條件及輸出。
+
 建置指南時會逐份檢查[網站資料結構](../../../../content.config.ts)。[指南建置方式](../../../../../README.md)

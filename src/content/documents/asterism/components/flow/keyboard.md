@@ -37,4 +37,4 @@ controls:
 
 ## 使用方式
 
-使用 Run Flow 後切回 Workspace，按下或放開指定按鍵。Action 會觸發後續流程。可將 Event 接入 Get Event Data 讀取鍵盤事件資訊。
+完成 Graph 求值後使用 Run Flow，切回 Workspace 並按下或放開指定按鍵。Action 會觸發後續流程。可將 Event 接入 Get Event Data 讀取鍵盤事件資訊。

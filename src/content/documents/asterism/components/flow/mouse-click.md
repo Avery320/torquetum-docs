@@ -38,4 +38,4 @@ controls:
 
 ## 使用方式
 
-使用 Run Flow，於 Workspace 進行所選滑鼠按鍵操作。將 Event 接入 Get Event Data 可以進一步讀取座標與命中點。
+完成 Graph 求值後使用 Run Flow，於 Workspace 進行所選滑鼠按鍵操作。將 Event 接入 Get Event Data 可以進一步讀取座標與命中點。

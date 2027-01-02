@@ -22,7 +22,7 @@ controls:
 
 ## 使用方式
 
-接上要發送的幾何，填入 ID，例如 `result`，按 Send。在 Grasshopper，把已配對的 Project 接到 Nuncius 的 Read Geometry，填入相同 ID，再按接到 Read 的 Grasshopper Button。
+接上要發送的幾何，填入 ID，例如 `result`，確認 Graph 已完成求值再按 Send。重新開啟專案或取消求值後，可先使用 Run Asterism。在 Grasshopper，把已配對的 Project 接到 Nuncius 的 Read Geometry，填入相同 ID，再按接到 Read 的 Grasshopper Button。
 
 每次按 Send 都會發布當下的快照。相同 ID 的新快照會取代待讀的上一筆。接收端確認取用後，該筆待讀資料會釋放。若要讀取改動後的幾何，請再按一次 Send。
 

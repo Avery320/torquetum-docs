@@ -42,4 +42,4 @@ controls:
 
 ## 使用方式
 
-使用 Run Flow 開始監聽，將所需事件分支接到後續 Action。Event 可連接 Get Event Data 讀取事件的座標及命中詳情。
+完成 Graph 求值後使用 Run Flow 開始監聽，將所需事件分支接到後續 Action。Event 可連接 Get Event Data 讀取事件的座標及命中詳情。

@@ -26,7 +26,7 @@ controls:
 
 ## 使用方式
 
-將 Tree 接入。Interval 為 0 時使用 Release 按鈕手動發布；大於 0 時按秒數等待後發布當前暫存資料。在發布之前，下游仍使用上次釋出的 Data Tree。
+將 Tree 接入。Interval 為 0 時使用 Release 按鈕手動發布，大於 0 時按秒數等待後發布當前暫存資料。在發布之前，下游仍使用上次釋出的 Data Tree。重新開啟專案並 Run Asterism 後，Data Dam 依目前的輸入重新建立暫存狀態。
 
 ## 輸入限制
 
